@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "26b92245ed95b6c7647c",
+  "displayName": "Item Performance Distribution",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "pageBinding": {
+    "name": "03a1ee451dca6cbd596f",
+    "type": "Default",
+    "parameters": []
+  },
+  "visualInteractions": [
+    {
+      "source": "488200b2be570a2f5dbf",
+      "target": "1d0cdf69526458a1abaf",
+      "type": "DataFilter"
+    }
+  ]
+}

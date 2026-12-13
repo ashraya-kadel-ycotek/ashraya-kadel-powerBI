@@ -1,0 +1,173 @@
+table DIM_ITEM
+	lineageTag: f7988b34-8dbe-45ee-9d6e-098b24f1957c
+
+	column ITEM_KY
+		dataType: double
+		lineageTag: 212ac296-910a-4db2-aa92-d312d3a62470
+		summarizeBy: sum
+		sourceColumn: ITEM_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ITEM_ID
+		dataType: double
+		lineageTag: 999c5539-9a03-44ec-8f5d-a4942fa5bc23
+		summarizeBy: none
+		sourceColumn: ITEM_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ITEM_NAME
+		dataType: string
+		lineageTag: 5cdde24a-2991-427d-b080-0c25c38cc286
+		summarizeBy: none
+		sourceColumn: ITEM_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column COLOR
+		dataType: string
+		lineageTag: ddc7847a-88fa-4129-94ad-6c9739d41625
+		summarizeBy: none
+		sourceColumn: COLOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column SIZE
+		dataType: string
+		lineageTag: 7a2ead05-635f-40d1-adc3-7438b7a4a184
+		summarizeBy: none
+		sourceColumn: SIZE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASS_KY
+		dataType: double
+		lineageTag: c166d98d-722c-480a-9790-e491a853b7b5
+		summarizeBy: none
+		sourceColumn: CLASS_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REC_INS_TS
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: e05bfbc0-502c-48b2-8624-668e21b0b8bb
+		summarizeBy: none
+		sourceColumn: REC_INS_TS
+
+		variation Variation
+			isDefault
+			relationship: f2080647-34fc-4f19-98be-878a35226b7c
+			defaultHierarchy: LocalDateTable_13de5e7f-822e-4f1c-abe9-db442a18d820.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_UPDT_TS
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 5cad6258-ca3b-4d0f-a1ed-ef55e08aedce
+		summarizeBy: none
+		sourceColumn: REC_UPDT_TS
+
+		variation Variation
+			isDefault
+			relationship: b55e9d71-dca4-41be-8123-6574505f3bc1
+			defaultHierarchy: LocalDateTable_54d440fb-60c8-41e8-b51c-cca41637c667.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SRC_SYS_CD
+		dataType: string
+		isHidden
+		lineageTag: 73cd431b-49a9-42a9-b4d5-472d3cbf5e80
+		summarizeBy: none
+		sourceColumn: SRC_SYS_CD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column BATCH_ID
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: bde5465f-ec11-4805-891e-f9eb276afce2
+		summarizeBy: none
+		sourceColumn: BATCH_ID
+
+		variation Variation
+			isDefault
+			relationship: 8792c54e-a517-4bf9-965a-b4a71ace19b2
+			defaultHierarchy: LocalDateTable_ea4ca2b3-4054-473c-a21d-a29efada3ca2.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_FROM_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1cb0106d-6e0b-47e5-9a73-3cd52ad7cf3b
+		summarizeBy: none
+		sourceColumn: EFF_FROM_DATE
+
+		variation Variation
+			isDefault
+			relationship: 1def6420-88a5-43b5-a8ec-d17a50a8bcf9
+			defaultHierarchy: LocalDateTable_f1418e3a-30ad-42e7-a8cb-aab3b45eba74.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_TO_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f7f3dd1b-a26a-4179-83d9-2ab8efeda343
+		summarizeBy: none
+		sourceColumn: EFF_TO_DATE
+
+		variation Variation
+			isDefault
+			relationship: d274fbae-c366-4bc6-a244-f49bb32edd7c
+			defaultHierarchy: LocalDateTable_ea3eb380-a04a-4d2e-86c4-0d900e717e81.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CURR_FLG
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ebb4901c-4bda-454e-8805-aa947fb37891
+		summarizeBy: none
+		sourceColumn: CURR_FLG
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_ITEM = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("UWXSRSS-VJ54584.snowflakecomputing.com","MODULE2_ETL",[Implementation="2.0"]),
+				    MODULE2_ETL_Database = Source{[Name="MODULE2_ETL",Kind="Database"]}[Data],
+				    GOLD_Schema = MODULE2_ETL_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    DIM_ITEM_Table = GOLD_Schema{[Name="DIM_ITEM",Kind="Table"]}[Data]
+				in
+				    DIM_ITEM_Table
+

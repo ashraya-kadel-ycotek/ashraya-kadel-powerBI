@@ -1,0 +1,100 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-GB
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop","TMDLView_Desktop","CalcGroup"]
+
+annotation PBI_QueryOrder = ["FCT_SALES","DIM_WEEK","DIM_YEAR","DIM_STATE","DIM_QUARTER","DIM_LOCATION","DIM_ITEM","DIM_DISTRICT","DIM_DEPARTMENT","DIM_DAY","DIM_CUSTOMER","DIM_COMPANY","DIM_CLASS"]
+
+ref table FCT_SALES
+ref table DateTableTemplate_b54e2c55-5d7b-4baf-a571-946c5690b079
+ref table LocalDateTable_4193c86f-515d-43d5-ab07-4dc7f999624d
+ref table LocalDateTable_25ffd409-5609-46bc-b624-d2c08f146873
+ref table LocalDateTable_545aa8a6-b960-4874-b669-94a069831c4f
+ref table LocalDateTable_f85f5ac0-0f29-4239-b87d-e5fbd2b48c10
+ref table DIM_WEEK
+ref table LocalDateTable_fd273734-0437-4b5b-8723-0bad27893975
+ref table LocalDateTable_c89c634d-6dc4-4198-a7aa-c7bf6175718a
+ref table LocalDateTable_f964a8ce-2456-40f0-b31e-8110daba4419
+ref table LocalDateTable_8cf4bba7-854a-41e8-951f-d589b49df4ca
+ref table LocalDateTable_43e7dadb-ca2c-4ed0-8df1-84ac5869e8ca
+ref table LocalDateTable_21b88b81-4cd6-40f5-839a-2db94a714eb5
+ref table LocalDateTable_76e9a26c-7c26-42c6-aa96-6b5a5c66ec9e
+ref table DIM_YEAR
+ref table LocalDateTable_fa726b1e-f9d7-4fee-9575-4cbd2b2b9f4c
+ref table LocalDateTable_3909f12d-f94b-4908-b49e-5a351f5bc72c
+ref table LocalDateTable_ec5b6e40-b045-450c-bd3e-b4e4210a4b9a
+ref table LocalDateTable_15d9367f-c6dc-437a-a825-1cd43b223569
+ref table LocalDateTable_36e8430d-6bf0-4295-b33e-767e1d7df799
+ref table LocalDateTable_6ae40605-37c4-4614-8de8-70520ada57a6
+ref table LocalDateTable_d977a779-e514-4f07-aeee-f18101f09f2c
+ref table DIM_STATE
+ref table LocalDateTable_0bc72a5e-6d5c-426d-ac4a-953dd4543c89
+ref table LocalDateTable_d69ecd0c-ba8d-4406-bace-ee89d945c5ba
+ref table LocalDateTable_54e67860-345b-4d43-90eb-34a4bdb579af
+ref table LocalDateTable_638ea027-e299-4467-9328-139ce65ec508
+ref table LocalDateTable_d09a671a-edcd-4948-9da8-75478366124b
+ref table DIM_QUARTER
+ref table LocalDateTable_6344eadc-2f36-4b47-b817-538c3a306eef
+ref table LocalDateTable_078b4a9c-f7e2-427c-bd55-d933edf8b49f
+ref table LocalDateTable_ea795646-d85e-4951-8676-daa2fd548e5b
+ref table LocalDateTable_08afe725-eaea-46aa-95df-0396dd2bc1dd
+ref table LocalDateTable_9d4cb0eb-0095-4f4b-bfbb-414f2c956f38
+ref table LocalDateTable_66dfc2de-61f1-4250-8622-b6c690cb25d4
+ref table LocalDateTable_16dc957a-c2a4-4e02-bc01-28b7afb60494
+ref table DIM_LOCATION
+ref table LocalDateTable_9f5d49b5-389d-43dd-913a-d20980bec2e9
+ref table LocalDateTable_94a1b47a-fd14-4dd6-95b8-22d70f62d2e0
+ref table LocalDateTable_e7849539-e241-4f93-b9b6-927f0bb48357
+ref table LocalDateTable_cb74d09d-80dc-45cf-aa91-ec580b4f8909
+ref table LocalDateTable_382d6ebe-585d-4f97-bace-839de74d51d0
+ref table DIM_ITEM
+ref table LocalDateTable_13de5e7f-822e-4f1c-abe9-db442a18d820
+ref table LocalDateTable_54d440fb-60c8-41e8-b51c-cca41637c667
+ref table LocalDateTable_ea4ca2b3-4054-473c-a21d-a29efada3ca2
+ref table LocalDateTable_f1418e3a-30ad-42e7-a8cb-aab3b45eba74
+ref table LocalDateTable_ea3eb380-a04a-4d2e-86c4-0d900e717e81
+ref table DIM_DISTRICT
+ref table LocalDateTable_7f3b3c91-ddca-44cd-b432-3fc4f780224f
+ref table LocalDateTable_250ffe99-957a-4c3e-9cac-480326fadbc0
+ref table LocalDateTable_205afe66-b805-44f1-80d3-e651dc8b0bf4
+ref table LocalDateTable_201ccdce-fdb7-4c5e-b75c-3ae7e5b5c44f
+ref table LocalDateTable_1c5b39a7-0ca6-4fc7-b64d-1d6df90c1487
+ref table DIM_DEPARTMENT
+ref table LocalDateTable_5d53068c-ee0a-4001-a4c7-dd624b2d869a
+ref table LocalDateTable_f3cd3e14-ceaa-419e-9b9c-f3c9b558610f
+ref table LocalDateTable_8568b465-4507-4fca-be70-d1814dc718e8
+ref table LocalDateTable_ce89e8bf-7e1d-42c7-8b23-186cb0568ef7
+ref table LocalDateTable_0b860141-1ec0-4e4d-b4fe-6ab817d1fece
+ref table DIM_DAY
+ref table DIM_CUSTOMER
+ref table LocalDateTable_edbde8fe-0d86-4b84-9aae-0b4c0c75cf97
+ref table LocalDateTable_0d82af2c-44f5-4699-a934-da56e3928403
+ref table LocalDateTable_6dda3f6a-8e32-4eb0-a556-4f5b82b98871
+ref table LocalDateTable_6b72a008-a4dc-4886-872b-102745a545cb
+ref table LocalDateTable_3f1bfddf-8ee9-42cd-aa6c-ffe920bc559e
+ref table DIM_COMPANY
+ref table LocalDateTable_6e9be591-b99a-4e6d-bf4a-cb7c09f257a4
+ref table LocalDateTable_1679d12b-8730-48b5-bb45-a80d04e0b5ae
+ref table LocalDateTable_e7387c15-8e88-4035-b7f3-b73d138457cf
+ref table LocalDateTable_532c69f2-c4d5-4e12-9ab3-f1bda45e795d
+ref table LocalDateTable_c5d11ea5-dff5-4052-af00-595644bae9f3
+ref table DIM_CLASS
+ref table LocalDateTable_7ecb4502-c169-4dff-ab3e-1cb588360d26
+ref table LocalDateTable_60726885-d0b8-486d-8d9c-42d050adb82b
+ref table LocalDateTable_7b33eda4-e921-466f-aaf7-291b140a606d
+ref table LocalDateTable_e07019db-2109-40df-9248-fce91e176283
+ref table LocalDateTable_47c8ff28-2dbb-4edd-b7f2-8da0baa58dbc
+ref table 'Quarter Selector Table'
+ref table Time
+
+ref cultureInfo en-US
+

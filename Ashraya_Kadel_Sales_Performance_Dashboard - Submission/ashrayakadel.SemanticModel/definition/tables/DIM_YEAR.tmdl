@@ -1,0 +1,208 @@
+table DIM_YEAR
+	lineageTag: cff3fecc-54ca-4368-9a3c-f48a4da73b33
+
+	column YEAR_KY
+		dataType: double
+		lineageTag: 4a11b98d-69d4-4790-ae33-aee37c215826
+		summarizeBy: none
+		sourceColumn: YEAR_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column YEAR_ID
+		dataType: double
+		lineageTag: 181e930d-35da-44e2-9acd-c996104a7af8
+		summarizeBy: count
+		sourceColumn: YEAR_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ISO_YEAR_NUMBER
+		dataType: double
+		lineageTag: f62bc704-7c5a-4088-b922-fbff598ddb2e
+		summarizeBy: sum
+		sourceColumn: ISO_YEAR_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WEEKS_IN_YEAR_NUMBER
+		dataType: double
+		lineageTag: 9c5cc15c-3ae7-4bee-b5d2-a1e71d0b2994
+		summarizeBy: sum
+		sourceColumn: WEEKS_IN_YEAR_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LONG_YEAR_FLG
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: efd4e17b-28dc-4fbe-b104-8f811f30cb16
+		summarizeBy: none
+		sourceColumn: LONG_YEAR_FLG
+
+		annotation SummarizationSetBy = Automatic
+
+	column YEAR_START_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 567ee847-5a98-464a-b7ee-a97af4e4fbd2
+		summarizeBy: none
+		sourceColumn: YEAR_START_DT
+
+		variation Variation
+			isDefault
+			relationship: b8fb2013-f654-4074-ba58-8e4164c2659b
+			defaultHierarchy: LocalDateTable_fa726b1e-f9d7-4fee-9575-4cbd2b2b9f4c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column YEAR_END_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 09b61fa5-f2e3-4b2b-b93a-593b293619c5
+		summarizeBy: none
+		sourceColumn: YEAR_END_DT
+
+		variation Variation
+			isDefault
+			relationship: c635354f-c6b1-4388-b39d-d4a26e3c6a57
+			defaultHierarchy: LocalDateTable_3909f12d-f94b-4908-b49e-5a351f5bc72c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FISCAL_YEAR_LABEL
+		dataType: string
+		lineageTag: 76cd156e-1cfc-4a62-94e5-24e7507070df
+		summarizeBy: none
+		sourceColumn: FISCAL_YEAR_LABEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_INS_TS
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: c8bfbda8-7f71-4dcb-a436-ed739079902a
+		summarizeBy: none
+		sourceColumn: REC_INS_TS
+
+		variation Variation
+			isDefault
+			relationship: fd3e4c8f-1346-4c11-94d7-7f07d4863e45
+			defaultHierarchy: LocalDateTable_ec5b6e40-b045-450c-bd3e-b4e4210a4b9a.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_UPDT_TS
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: a3e7e4b7-b88b-4341-83f5-279cac4b3d65
+		summarizeBy: none
+		sourceColumn: REC_UPDT_TS
+
+		variation Variation
+			isDefault
+			relationship: e4414d32-299a-4258-95cb-878825453003
+			defaultHierarchy: LocalDateTable_15d9367f-c6dc-437a-a825-1cd43b223569.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SRC_SYS_CD
+		dataType: string
+		isHidden
+		lineageTag: a3f7367f-db81-4c2a-a196-b56fdede622b
+		summarizeBy: none
+		sourceColumn: SRC_SYS_CD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column BATCH_ID
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: be9aff4d-7739-4a3c-8d1f-ffd609c6cf6c
+		summarizeBy: none
+		sourceColumn: BATCH_ID
+
+		variation Variation
+			isDefault
+			relationship: f0f74f32-1c4f-4c7c-80c3-eb7dfd3bfbdf
+			defaultHierarchy: LocalDateTable_36e8430d-6bf0-4295-b33e-767e1d7df799.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_FROM_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 71f81955-863b-4e9a-9c6e-d5b4236a3e2e
+		summarizeBy: none
+		sourceColumn: EFF_FROM_DATE
+
+		variation Variation
+			isDefault
+			relationship: 6ff400fb-01c3-4bbc-ad7d-484608fffa34
+			defaultHierarchy: LocalDateTable_6ae40605-37c4-4614-8de8-70520ada57a6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_TO_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e87c41c7-5a32-470a-a953-8a7c9b60ff95
+		summarizeBy: none
+		sourceColumn: EFF_TO_DATE
+
+		variation Variation
+			isDefault
+			relationship: 1dd10340-08df-4456-8039-bd961979a540
+			defaultHierarchy: LocalDateTable_d977a779-e514-4f07-aeee-f18101f09f2c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CURR_FLG
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f345f3a5-b5bf-40ac-981e-b183f1757a05
+		summarizeBy: none
+		sourceColumn: CURR_FLG
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_YEAR = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("UWXSRSS-VJ54584.snowflakecomputing.com","MODULE2_ETL",[Implementation="2.0"]),
+				    MODULE2_ETL_Database = Source{[Name="MODULE2_ETL",Kind="Database"]}[Data],
+				    GOLD_Schema = MODULE2_ETL_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    DIM_YEAR_Table = GOLD_Schema{[Name="DIM_YEAR",Kind="Table"]}[Data]
+				in
+				    DIM_YEAR_Table
+

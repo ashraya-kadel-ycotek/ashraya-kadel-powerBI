@@ -1,0 +1,69 @@
+table 'Universal Drill Parameter'
+	lineageTag: f2590e0a-3a59-48c7-8d41-9adaa95e3dce
+
+	column 'Universal Drill Parameter'
+		lineageTag: 0dbda413-753e-4c1c-9923-c24e68376002
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Universal Drill Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Universal Drill Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Universal Drill Parameter Fields'
+		isHidden
+		lineageTag: 69159575-b88d-4c62-a0e4-6393e3d04d84
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Universal Drill Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Universal Drill Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 59117eb7-19b0-4dc4-a548-0a1f7058ff42
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Universal Drill Parameter' = calculated
+		mode: import
+		source =
+				{
+				    // Company → Department → Class → Item
+				    ("Company", NAMEOF('DIM_COMPANY'[COMPANY_NAME]), 0),
+				    ("Department - Company", NAMEOF('DIM_DEPARTMENT'[DEPARTMENT_NAME]), 1),
+				    ("Class - Company", NAMEOF('DIM_CLASS'[CLASS_NAME]), 2),
+				    ("Item - Company", NAMEOF('DIM_ITEM'[ITEM_NAME]), 3),
+				
+				    // Department → Class → Item
+				    ("Department", NAMEOF('DIM_DEPARTMENT'[DEPARTMENT_NAME]), 4),
+				    ("Class - Department", NAMEOF('DIM_CLASS'[CLASS_NAME]), 5),
+				    ("Item - Department", NAMEOF('DIM_ITEM'[ITEM_NAME]), 6),
+				
+				    // Class → Item
+				    ("Class", NAMEOF('DIM_CLASS'[CLASS_NAME]), 7),
+				    ("Item - Class", NAMEOF('DIM_ITEM'[ITEM_NAME]), 8),
+				
+				    // Standalone dimensions
+				    ("Size", NAMEOF('DIM_ITEM'[SIZE]), 9),
+				    ("Color", NAMEOF('DIM_ITEM'[COLOR]), 10),
+				    ("State", NAMEOF('DIM_STATE'[STATE_NAME]), 11),
+				    ("District", NAMEOF('DIM_DISTRICT'[DISTRICT_NAME]), 12),
+				
+				    // Total — no drill
+				    ("Total", NAMEOF('Total Axis'[Total]), 13)
+				}
+
+	annotation PBI_Id = 8e75e26a301746e1901b35ba65a8b2bf
+

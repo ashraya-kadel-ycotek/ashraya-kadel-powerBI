@@ -1,0 +1,38 @@
+table 'P2 Band Movement Type'
+	lineageTag: 1cbf25e3-6204-488e-bd0a-7dd50a458c1a
+
+	column 'Movement Type'
+		lineageTag: 2a59f9ae-62d6-46a2-b31c-a0e12c960bb6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Movement Type]
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Order'
+		formatString: 0
+		lineageTag: f0161ab9-fde6-485f-b568-08e47f8a3688
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'P2 Band Movement Type' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Movement Type", STRING,
+				    "Sort Order", INTEGER,
+				    {
+				        {"Item Name", 0},
+				        {"Class", 1},
+				        {"From Band", 2},
+				        {"To Band", 3}
+				    }
+				)
+
+	annotation PBI_Id = 0a4eecb7a2a547b9a2d2712388d110ff
+

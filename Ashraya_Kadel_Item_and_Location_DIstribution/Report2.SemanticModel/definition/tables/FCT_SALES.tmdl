@@ -1,0 +1,237 @@
+table FCT_SALES
+	lineageTag: 8089f397-c951-4a81-9a58-845598ad5acb
+
+	column SALES_KY
+		dataType: double
+		lineageTag: 011ac795-75b0-449f-9359-6b2acfae8f71
+		summarizeBy: sum
+		sourceColumn: SALES_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TRANSACTION_ID
+		dataType: int64
+		lineageTag: c6e327eb-497b-49bc-8bcd-a8b7c87341a1
+		summarizeBy: count
+		sourceColumn: TRANSACTION_ID
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TRANSACTION_LINE_NUMBER
+		dataType: int64
+		lineageTag: 1d1840f6-4e18-4db0-9f9a-45ad27168009
+		summarizeBy: sum
+		sourceColumn: TRANSACTION_LINE_NUMBER
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SALES_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 831f02f5-9df5-4ad0-83d7-c0778656e72c
+		summarizeBy: none
+		sourceColumn: SALES_DT
+
+		variation Variation
+			isDefault
+			relationship: bbbe2b61-e437-424d-89ad-7bbf227ded34
+			defaultHierarchy: LocalDateTable_634f14e2-77bd-4e6a-8b44-cb1b3c87bb5a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ITEM_ID
+		dataType: double
+		lineageTag: fd4c5fa7-df2a-4175-89a6-b8d6e32c0eb7
+		summarizeBy: count
+		sourceColumn: ITEM_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCATION_ID
+		dataType: double
+		lineageTag: b9a8c4a9-02bd-4eb4-b618-e510d2a96ffe
+		summarizeBy: count
+		sourceColumn: LOCATION_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CUSTOMER_ID
+		dataType: double
+		lineageTag: 3e4ce00b-c45c-4d8e-8249-2997a7f85ed0
+		summarizeBy: count
+		sourceColumn: CUSTOMER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DAY_KY
+		dataType: double
+		lineageTag: 793b44e4-e10b-4de5-b532-3cbd9b0f238d
+		summarizeBy: none
+		sourceColumn: DAY_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ITEM_KY
+		dataType: double
+		lineageTag: 08d11c16-9637-44b4-8562-76b4b2e104f6
+		summarizeBy: none
+		sourceColumn: ITEM_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCATION_KY
+		dataType: double
+		lineageTag: f8122b3a-2efe-4a72-a3dd-2b0d949ce150
+		summarizeBy: none
+		sourceColumn: LOCATION_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CUSTOMER_KY
+		dataType: double
+		lineageTag: e37ef026-9972-4108-b446-bd521912904c
+		summarizeBy: none
+		sourceColumn: CUSTOMER_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SLS_QTY
+		dataType: double
+		lineageTag: 63f6c408-560e-4ac9-8dd1-9a10d3ce5edd
+		summarizeBy: sum
+		sourceColumn: SLS_QTY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SLS_AMT
+		dataType: double
+		lineageTag: edcea65c-c5fa-485d-b1a7-0ce2424ad5e5
+		summarizeBy: sum
+		sourceColumn: SLS_AMT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DISCOUNT
+		dataType: double
+		lineageTag: 5064c5e4-5b26-47c1-bd0e-fda23d8928c0
+		summarizeBy: sum
+		sourceColumn: DISCOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NET_SALES
+		dataType: double
+		lineageTag: 8bac5539-5ef7-41e2-a588-0be8f7640ed5
+		summarizeBy: sum
+		sourceColumn: NET_SALES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RETURNED_FLG
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f5d812bf-802a-484a-92ba-e1d767a11580
+		summarizeBy: none
+		sourceColumn: RETURNED_FLG
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_INS_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 52176baf-07b1-405b-932b-21ddf26fa2c3
+		summarizeBy: none
+		sourceColumn: REC_INS_TS
+
+		variation Variation
+			isDefault
+			relationship: 81229490-b364-4f92-aa98-f987ad6e4428
+			defaultHierarchy: LocalDateTable_6f3c019b-372d-44a3-8e1c-b803269d5f34.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_UPDT_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5979128f-b931-4a4f-a431-cb714b677f47
+		summarizeBy: none
+		sourceColumn: REC_UPDT_TS
+
+		variation Variation
+			isDefault
+			relationship: 3382c698-0690-407e-8d06-7c101019ad33
+			defaultHierarchy: LocalDateTable_ea016e3a-77fb-4509-b359-d73f20621f61.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SRC_SYS_CD
+		dataType: string
+		lineageTag: d609533a-582b-4f8c-a84b-15c33e8cb212
+		summarizeBy: none
+		sourceColumn: SRC_SYS_CD
+
+		annotation SummarizationSetBy = Automatic
+
+	column BATCH_ID
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0b30ec63-c164-4451-9511-ad027589a674
+		summarizeBy: none
+		sourceColumn: BATCH_ID
+
+		variation Variation
+			isDefault
+			relationship: b25d50d1-d0da-49fd-9b4f-94d49f185072
+			defaultHierarchy: LocalDateTable_bf337d7d-ec91-4c94-935b-cb8e1d0709fa.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FCT_SALES = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("UWXSRSS-VJ54584.snowflakecomputing.com","MODULE2_ETL",[Implementation="2.0"]),
+				    MODULE2_ETL_Database = Source{[Name="MODULE2_ETL",Kind="Database"]}[Data],
+				    GOLD_Schema = MODULE2_ETL_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    FCT_SALES_Table = GOLD_Schema{[Name="FCT_SALES",Kind="Table"]}[Data]
+				in
+				    FCT_SALES_Table
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,36 @@
+table 'Display Mode'
+	lineageTag: bc22a33c-2832-400b-8fe1-2acec0511f31
+
+	column Mode
+		lineageTag: fc4da410-b727-4aab-8b1f-18a6e78ecef0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mode]
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Order'
+		formatString: 0
+		lineageTag: 7150f6ff-89f8-42ff-9010-ea6270073c4f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Display Mode' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Mode", STRING,
+				    "Sort Order", INTEGER,
+				    {
+				        {"Count", 1},
+				        {"%", 2}
+				    }
+				)
+
+	annotation PBI_Id = 10f43ce167d245fda8068030ac4fc784
+

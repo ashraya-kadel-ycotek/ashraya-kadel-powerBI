@@ -1,0 +1,238 @@
+table Time
+	lineageTag: 86955b14-8174-4179-b885-76da4dcaee78
+
+	calculationGroup
+
+		calculationItem Current = ```
+				
+				VAR SelectedQuarter =
+				    SELECTEDVALUE (
+				        'Quarter Selector Table'[QUARTER_KY]
+				    )
+				
+				VAR LatestDay =
+				    [Latest Available Day Number]
+				
+				RETURN
+				IF (
+				    ISSELECTEDMEASURE (
+				        [Test NetSales_YoY_Color],
+				        [Test UnitsSold_YoY_Color],
+				        [Test TransactionCount_YoY_Color],
+				        [Test ABV_YoY_Color],
+				        [Test Discount_YoY_Color],
+				
+				        [Test NetSales_Card_YoY_Color],
+				        [Test UnitsSold_Card_YoY_Color],
+				        [Test TransactionCount_Card_YoY_Color],
+				        [Test ABV_Card_YoY_Color],
+				        [Test Discount_Card_YoY_Color]
+				    ),
+				
+				    SELECTEDMEASURE(),
+				
+				    IF (
+				        ISBLANK ( SelectedQuarter )
+				            || ISBLANK ( LatestDay ),
+				        BLANK (),
+				        CALCULATE (
+				            SELECTEDMEASURE(),
+				
+				            
+				            REMOVEFILTERS ( 'DIM_YEAR' ),
+				
+				            TREATAS (
+				                { SelectedQuarter },
+				                'DIM_QUARTER'[QUARTER_KY]
+				            ),
+				
+				            FILTER (
+				                ALL ( 'DIM_DAY'[Day of Quarter Number] ),
+				                'DIM_DAY'[Day of Quarter Number] <= LatestDay
+				            )
+				        )
+				    )
+				)
+				
+				```
+
+		calculationItem PY =
+				
+				VAR PYQuarterKey =
+				    [PY Quarter Key]
+				
+				VAR LatestDay =
+				    [Latest Available Day Number]
+				
+				RETURN
+				IF (
+				    ISSELECTEDMEASURE (
+				        [Test NetSales_YoY_Color],
+				        [Test UnitsSold_YoY_Color],
+				        [Test TransactionCount_YoY_Color],
+				        [Test ABV_YoY_Color],
+				        [Test Discount_YoY_Color],
+				
+				        [Test NetSales_Card_YoY_Color],
+				        [Test UnitsSold_Card_YoY_Color],
+				        [Test TransactionCount_Card_YoY_Color],
+				        [Test ABV_Card_YoY_Color],
+				        [Test Discount_Card_YoY_Color]
+				    ),
+				
+				    SELECTEDMEASURE(),
+				
+				    IF (
+				        ISBLANK ( PYQuarterKey )
+				            || ISBLANK ( LatestDay ),
+				        BLANK (),
+				        CALCULATE (
+				            SELECTEDMEASURE(),
+				
+				            REMOVEFILTERS ( 'DIM_DAY' ),
+				            REMOVEFILTERS ( 'DIM_WEEK' ),
+				            REMOVEFILTERS ( 'DIM_QUARTER' ),
+				            REMOVEFILTERS ( 'DIM_YEAR' ),
+				
+				            TREATAS (
+				                { PYQuarterKey },
+				                'DIM_QUARTER'[QUARTER_KY]
+				            ),
+				
+				            FILTER (
+				                ALL ( 'DIM_DAY'[Day of Quarter Number] ),
+				                'DIM_DAY'[Day of Quarter Number] <= LatestDay
+				            )
+				        )
+				    )
+				)
+
+		calculationItem YoY =
+				
+				IF (
+				    ISSELECTEDMEASURE (
+				        [Test NetSales_YoY_Color],
+				        [Test UnitsSold_YoY_Color],
+				        [Test TransactionCount_YoY_Color],
+				        [Test ABV_YoY_Color],
+				        [Test Discount_YoY_Color],
+				
+				        [Test NetSales_Card_YoY_Color],
+				        [Test UnitsSold_Card_YoY_Color],
+				        [Test TransactionCount_Card_YoY_Color],
+				        [Test ABV_Card_YoY_Color],
+				        [Test Discount_Card_YoY_Color]
+				    ),
+				
+				    SELECTEDMEASURE(),
+				
+				    VAR CurrentValue =
+				        CALCULATE (
+				            SELECTEDMEASURE(),
+				            'Time'[Time] = "Current"
+				        )
+				
+				    VAR PreviousYearValue =
+				        CALCULATE (
+				            SELECTEDMEASURE(),
+				            'Time'[Time] = "PY"
+				        )
+				
+				    RETURN
+				        CurrentValue - PreviousYearValue
+				)
+
+		calculationItem YoY% =
+				
+				IF (
+				    ISSELECTEDMEASURE (
+				        [Test NetSales_YoY_Color],
+				        [Test UnitsSold_YoY_Color],
+				        [Test TransactionCount_YoY_Color],
+				        [Test ABV_YoY_Color],
+				        [Test Discount_YoY_Color],
+				
+				        [Test NetSales_Card_YoY_Color],
+				        [Test UnitsSold_Card_YoY_Color],
+				        [Test TransactionCount_Card_YoY_Color],
+				        [Test ABV_Card_YoY_Color],
+				        [Test Discount_Card_YoY_Color]
+				    ),
+				
+				    SELECTEDMEASURE(),
+				
+				    VAR CurrentValue =
+				        CALCULATE (
+				            SELECTEDMEASURE(),
+				            'Time'[Time] = "Current"
+				        )
+				
+				    VAR PreviousYearValue =
+				        CALCULATE (
+				            SELECTEDMEASURE(),
+				            'Time'[Time] = "PY"
+				        )
+				
+				    RETURN
+				        DIVIDE (
+				            CurrentValue - PreviousYearValue,
+				            PreviousYearValue
+				        )
+				)
+
+			formatStringDefinition = "+0.00% ▲;-0.00% ▼;0.00%"
+
+		calculationItem 'YoY Color' =
+				VAR CurrentValue =
+				    CALCULATE (
+				        SELECTEDMEASURE(),
+				        'Time'[Time] = "Current"
+				    )
+				
+				VAR PreviousYearValue =
+				    CALCULATE (
+				        SELECTEDMEASURE(),
+				        'Time'[Time] = "PY"
+				    )
+				
+				VAR Difference =
+				    CurrentValue - PreviousYearValue
+				
+				VAR IsDiscount =
+				    ISSELECTEDMEASURE ( [Discount %] )
+				
+				RETURN
+				    SWITCH (
+				        TRUE(),
+				        ISBLANK ( CurrentValue )
+				            || ISBLANK ( PreviousYearValue ), BLANK(),
+				
+				        IsDiscount && Difference > 0, -1,
+				        IsDiscount && Difference < 0, 1,
+				
+				        Difference > 0, 1,
+				        Difference < 0, -1,
+				
+				        0
+				    )
+
+			formatStringDefinition = "0"
+
+	column Time
+		dataType: string
+		lineageTag: de0aff97-c5c6-4b97-ac59-f6b1bae7b25a
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: 472c5391-ad5e-4517-a45a-42a1d15956c5
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

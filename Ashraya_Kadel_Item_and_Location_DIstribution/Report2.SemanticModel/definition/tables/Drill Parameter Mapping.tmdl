@@ -1,0 +1,55 @@
+table 'Drill Parameter Mapping'
+	lineageTag: f7b05d25-e4e9-4bda-8f58-f0048cf2c447
+
+	column 'Master Dimension'
+		lineageTag: 52fb154c-d6d7-4bbf-b5a8-327ad3d59132
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Master Dimension]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Drill Parameter'
+		lineageTag: fec29e62-3808-4bd9-89f2-33f36912e4c5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Drill Parameter]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Drill Parameter Mapping' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Master Dimension", STRING,
+				    "Drill Parameter", STRING,
+				    {
+				        // Company → Department → Class → Item
+				        {"Company", "Company"},
+				        {"Company", "Department - Company"},
+				        {"Company", "Class - Company"},
+				        {"Company", "Item - Company"},
+				
+				        // Department → Class → Item
+				        {"Department", "Department"},
+				        {"Department", "Class - Department"},
+				        {"Department", "Item - Department"},
+				
+				        // Class → Item
+				        {"Class", "Class"},
+				        {"Class", "Item - Class"},
+				
+				        // Standalone dimensions
+				        {"Size", "Size"},
+				        {"Color", "Color"},
+				        {"State", "State"},
+				        {"District", "District"},
+				
+				        // Total — no drill
+				        {"Total", "Total"}
+				    }
+				)
+
+	annotation PBI_Id = bd50cdf8985244a8884c9e3a3d1e63b9
+

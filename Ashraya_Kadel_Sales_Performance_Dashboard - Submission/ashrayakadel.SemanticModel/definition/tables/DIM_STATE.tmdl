@@ -1,0 +1,155 @@
+table DIM_STATE
+	lineageTag: ea0e9747-03c3-48c6-b8ef-730b881c3d87
+
+	column STATE_KY
+		dataType: double
+		lineageTag: 16f3bade-8d0f-4632-a573-e236a1ef4020
+		summarizeBy: none
+		sourceColumn: STATE_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column STATE_ID
+		dataType: double
+		lineageTag: 30d89542-5e03-4b3d-b8b9-2c8892814484
+		summarizeBy: count
+		sourceColumn: STATE_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column STATE_NAME
+		dataType: string
+		lineageTag: 8944a5a4-7c6a-482e-aac3-aecdf6bba059
+		summarizeBy: none
+		sourceColumn: STATE_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATE_CODE
+		dataType: string
+		lineageTag: 1947c9b5-7b19-4795-92ef-f66dfde032f9
+		summarizeBy: none
+		sourceColumn: STATE_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_INS_TS
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 901fdf78-7475-45ad-b674-2334697cff7e
+		summarizeBy: none
+		sourceColumn: REC_INS_TS
+
+		variation Variation
+			isDefault
+			relationship: 310321b1-d004-4e70-91ac-a1462c67a8e3
+			defaultHierarchy: LocalDateTable_0bc72a5e-6d5c-426d-ac4a-953dd4543c89.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_UPDT_TS
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: f07d255e-71d3-438f-9c15-34a2e8c07a32
+		summarizeBy: none
+		sourceColumn: REC_UPDT_TS
+
+		variation Variation
+			isDefault
+			relationship: afe79623-1bc1-4b7d-b769-cbbf5e987a70
+			defaultHierarchy: LocalDateTable_d69ecd0c-ba8d-4406-bace-ee89d945c5ba.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SRC_SYS_CD
+		dataType: string
+		isHidden
+		lineageTag: 10f736c7-0d64-4193-aa7e-8c99f645ce9e
+		summarizeBy: none
+		sourceColumn: SRC_SYS_CD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column BATCH_ID
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 7f2db8d9-1d9b-47c1-8433-0c414958f4fc
+		summarizeBy: none
+		sourceColumn: BATCH_ID
+
+		variation Variation
+			isDefault
+			relationship: fca915d9-b241-46e5-a289-ad8c76591c51
+			defaultHierarchy: LocalDateTable_54e67860-345b-4d43-90eb-34a4bdb579af.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_FROM_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 28747e9a-1141-4812-bd73-bf9da1094b98
+		summarizeBy: none
+		sourceColumn: EFF_FROM_DATE
+
+		variation Variation
+			isDefault
+			relationship: 5cd958cb-a5d6-4cab-90b0-7bf5ce902738
+			defaultHierarchy: LocalDateTable_638ea027-e299-4467-9328-139ce65ec508.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_TO_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2326478e-cb78-4a27-b7c7-5db475fe893c
+		summarizeBy: none
+		sourceColumn: EFF_TO_DATE
+
+		variation Variation
+			isDefault
+			relationship: fdcb1a6f-84cb-4b83-9e8b-e035e11e64c5
+			defaultHierarchy: LocalDateTable_d09a671a-edcd-4948-9da8-75478366124b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CURR_FLG
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d3d82cf3-ceed-435f-8666-98045d280eb5
+		summarizeBy: none
+		sourceColumn: CURR_FLG
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_STATE = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("UWXSRSS-VJ54584.snowflakecomputing.com","MODULE2_ETL",[Implementation="2.0"]),
+				    MODULE2_ETL_Database = Source{[Name="MODULE2_ETL",Kind="Database"]}[Data],
+				    GOLD_Schema = MODULE2_ETL_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    DIM_STATE_Table = GOLD_Schema{[Name="DIM_STATE",Kind="Table"]}[Data]
+				in
+				    DIM_STATE_Table
+

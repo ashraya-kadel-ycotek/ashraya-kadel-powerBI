@@ -1,0 +1,48 @@
+table 'Display Measure Parameter'
+	lineageTag: 3559d1a7-f17d-4d6e-a12b-25fb55bccc62
+
+	column 'Display Measure Parameter'
+		lineageTag: fcf37dfa-64c0-426e-b4af-b8d9fadbe62b
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Display Measure Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Display Measure Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Display Measure Parameter Fields'
+		isHidden
+		lineageTag: fbaf4032-d7bb-464e-bf0f-4161b58e4147
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Display Measure Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Display Measure Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 48a0c713-01f0-4e4d-8d41-338aac2598bb
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Display Measure Parameter' = calculated
+		mode: import
+		source =
+				{
+				    ("Count", NAMEOF('_Measures'[Band Item Count]), 0),
+				    ("%", NAMEOF('_Measures'[Band Item %]), 1)
+				}
+
+	annotation PBI_Id = f18df910820443699c16d0cb4af933a2
+

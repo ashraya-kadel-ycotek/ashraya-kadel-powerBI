@@ -1,0 +1,163 @@
+table DIM_CUSTOMER
+	lineageTag: 232ad49d-d489-431a-870e-a2e6757ca68a
+
+	column CUSTOMER_KY
+		dataType: double
+		lineageTag: 8e94e796-87a8-4b79-ab2b-a35069981d6e
+		summarizeBy: sum
+		sourceColumn: CUSTOMER_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CUSTOMER_ID
+		dataType: double
+		lineageTag: e064190d-9b31-42b6-96ce-beae83c0e248
+		summarizeBy: none
+		sourceColumn: CUSTOMER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CUSTOMER_NAME
+		dataType: string
+		lineageTag: 9a7c19a2-74f6-4ee5-8564-ea9d9cc1e9e9
+		summarizeBy: none
+		sourceColumn: CUSTOMER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_EMAIL
+		dataType: string
+		lineageTag: 92b774f2-9453-47ae-beba-568eddffab7f
+		summarizeBy: none
+		sourceColumn: CUSTOMER_EMAIL
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_PHONE
+		dataType: string
+		lineageTag: 31f86c53-5815-4bdd-afe5-10361f8c8e86
+		summarizeBy: none
+		sourceColumn: CUSTOMER_PHONE
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_INS_TS
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 4c69530d-a73d-4c58-90af-0ea87f5ab279
+		summarizeBy: none
+		sourceColumn: REC_INS_TS
+
+		variation Variation
+			isDefault
+			relationship: 25e9ebdf-a77b-4f78-9455-777b7cde76ef
+			defaultHierarchy: LocalDateTable_edbde8fe-0d86-4b84-9aae-0b4c0c75cf97.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_UPDT_TS
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: cfd9caba-e0b1-4f02-83d5-f424f67ac5ca
+		summarizeBy: none
+		sourceColumn: REC_UPDT_TS
+
+		variation Variation
+			isDefault
+			relationship: 14e94c42-b98f-40a2-bb53-b7b67bfd3ec9
+			defaultHierarchy: LocalDateTable_0d82af2c-44f5-4699-a934-da56e3928403.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SRC_SYS_CD
+		dataType: string
+		isHidden
+		lineageTag: 2334d272-5eb9-474b-8033-f030a22a5200
+		summarizeBy: none
+		sourceColumn: SRC_SYS_CD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column BATCH_ID
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: c6307537-2fe1-46d0-b2de-b914829079aa
+		summarizeBy: none
+		sourceColumn: BATCH_ID
+
+		variation Variation
+			isDefault
+			relationship: 88449ead-72d9-4092-b5a2-2482ed6a3ad4
+			defaultHierarchy: LocalDateTable_6dda3f6a-8e32-4eb0-a556-4f5b82b98871.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_FROM_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9a43aca9-6108-41ed-b223-055614e7ed72
+		summarizeBy: none
+		sourceColumn: EFF_FROM_DATE
+
+		variation Variation
+			isDefault
+			relationship: f892e286-c41e-4e11-9296-0c1fa0338e07
+			defaultHierarchy: LocalDateTable_6b72a008-a4dc-4886-872b-102745a545cb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_TO_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 380b57be-5022-4dc8-aa38-2a6ac4f866e9
+		summarizeBy: none
+		sourceColumn: EFF_TO_DATE
+
+		variation Variation
+			isDefault
+			relationship: 4c9f3528-97d0-415f-b22f-84dd13ab69b1
+			defaultHierarchy: LocalDateTable_3f1bfddf-8ee9-42cd-aa6c-ffe920bc559e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CURR_FLG
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bcf2cb98-9237-476a-bf5c-b976d795d5de
+		summarizeBy: none
+		sourceColumn: CURR_FLG
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_CUSTOMER = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("UWXSRSS-VJ54584.snowflakecomputing.com","MODULE2_ETL",[Implementation="2.0"]),
+				    MODULE2_ETL_Database = Source{[Name="MODULE2_ETL",Kind="Database"]}[Data],
+				    GOLD_Schema = MODULE2_ETL_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    DIM_CUSTOMER_Table = GOLD_Schema{[Name="DIM_CUSTOMER",Kind="Table"]}[Data]
+				in
+				    DIM_CUSTOMER_Table
+

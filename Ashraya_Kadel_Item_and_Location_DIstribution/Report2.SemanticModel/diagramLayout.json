@@ -1,0 +1,400 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 1024.6709256509994,
+        "y": 320.29823420637462
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 342.48580957049251,
+            "y": 673.33612828273544
+          },
+          "nodeIndex": "DIM_CLASS",
+          "nodeLineageTag": "ce0a9ade-258f-43f9-b72e-e0ab2b4b9a15",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 420.764254523207
+          },
+          "nodeIndex": "DIM_COMPANY",
+          "nodeLineageTag": "f122d9d0-edb3-4b47-9bd7-bcabb9eba9e6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 626.44284089881035,
+            "y": 1394.8398556891548
+          },
+          "nodeIndex": "DIM_CUSTOMER",
+          "nodeLineageTag": "64980165-f767-479e-abf3-687b8778b186",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 941.23177790837849,
+            "y": 1034.1003268815853
+          },
+          "nodeIndex": "DIM_DAY",
+          "nodeLineageTag": "67eae951-a81f-413c-b31b-862ae99ff951",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 379.66683411046,
+            "y": 312.0632137576788
+          },
+          "nodeIndex": "DIM_DEPARTMENT",
+          "nodeLineageTag": "49273ccc-4f27-4db3-9cb0-f8829cc44734",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 671.8426564625214,
+            "y": 308.86143853017279
+          },
+          "nodeIndex": "DIM_DISTRICT",
+          "nodeLineageTag": "c492f5c8-d135-477c-a16f-3499fdb3ae1b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 356.47985844358675,
+            "y": 1034.1480443054875
+          },
+          "nodeIndex": "DIM_ITEM",
+          "nodeLineageTag": "2d89ad74-1b79-4896-9100-6a0b9584f6a7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 634.83764113749066,
+            "y": 672.661333563611
+          },
+          "nodeIndex": "DIM_LOCATION",
+          "nodeLineageTag": "6d0b4f81-ec09-4611-9429-2a4e68794904",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 961.38457509132274,
+            "y": 312.46908415855592
+          },
+          "nodeIndex": "DIM_QUARTER",
+          "nodeLineageTag": "4f40422b-1b04-438d-a65f-955334464642",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 686.2710778757646,
+            "y": 0
+          },
+          "nodeIndex": "DIM_STATE",
+          "nodeLineageTag": "a6ac3b3d-f2e5-4fc2-81b8-3531066ac8e2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 927.34142772575524,
+            "y": 673.25073039549727
+          },
+          "nodeIndex": "DIM_WEEK",
+          "nodeLineageTag": "e8c003c3-2a6c-48c4-a742-a8c82bad4688",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1248.1190126528572,
+            "y": 398.15812385214235
+          },
+          "nodeIndex": "DIM_YEAR",
+          "nodeLineageTag": "4976ca79-7f91-4334-8cee-141d20e044db",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 648.75102774343179,
+            "y": 1033.9907814027843
+          },
+          "nodeIndex": "FCT_SALES",
+          "nodeLineageTag": "8089f397-c951-4a81-9a58-845598ad5acb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1716.1190126528572,
+            "y": 772.41992784457739
+          },
+          "nodeIndex": "Display Mode",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1950.1190126528572,
+            "y": 772.41992784457739
+          },
+          "nodeIndex": "Year Selector",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2184.1190126528572,
+            "y": 772.41992784457739
+          },
+          "nodeIndex": "Quarter Selector",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2418.1190126528572,
+            "y": 772.41992784457739
+          },
+          "nodeIndex": "_Measures",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2652.1190126528572,
+            "y": 722.41992784457739
+          },
+          "nodeIndex": "C_BATCH_RECON",
+          "nodeLineageTag": "ad525872-f264-4d73-9c4d-03b7b85a413d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2886.1190126528572,
+            "y": 772.41992784457739
+          },
+          "nodeIndex": "Total Axis",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3120.1190126528572,
+            "y": 796.41992784457739
+          },
+          "nodeIndex": "Dimension Parameter",
+          "nodeLineageTag": "420a20dd-f8c9-4533-9449-b4eed4700143",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3354.1190126528572,
+            "y": 772.41992784457739
+          },
+          "nodeIndex": "Performance Band Selector",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3588.1190126528572,
+            "y": 796.41992784457739
+          },
+          "nodeIndex": "Display Measure Parameter",
+          "nodeLineageTag": "3559d1a7-f17d-4d6e-a12b-25fb55bccc62",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3822.1190126528572,
+            "y": 772.41992784457739
+          },
+          "nodeIndex": "Matrix Column Selector",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4056.1190126528572,
+            "y": 796.41992784457739
+          },
+          "nodeIndex": "Parameter",
+          "nodeLineageTag": "43e0d14e-febf-44c3-81bc-2e36a91019c6",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4992.1190126528572,
+            "y": 796.41992784457739
+          },
+          "nodeIndex": "Item Drill Parameter",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5226.1190126528572,
+            "y": 747.41992784457739
+          },
+          "nodeIndex": "Universal Axis",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5460.1190126528572,
+            "y": 771.41992784457739
+          },
+          "nodeIndex": "Universal Drill Parameter",
+          "nodeLineageTag": "f2590e0a-3a59-48c7-8d41-9adaa95e3dce",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5694.1190126528572,
+            "y": 747.41992784457739
+          },
+          "nodeIndex": "Drill Parameter Mapping",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5928.1190126528572,
+            "y": 747.41992784457739
+          },
+          "nodeIndex": "Quarter Axis",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6162.1190126528572,
+            "y": 0
+          },
+          "nodeIndex": "P2 Band Movement Type",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 56.447393005377833,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

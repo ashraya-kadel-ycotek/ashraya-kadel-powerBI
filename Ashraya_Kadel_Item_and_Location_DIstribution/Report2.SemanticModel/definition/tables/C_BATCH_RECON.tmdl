@@ -1,0 +1,162 @@
+table C_BATCH_RECON
+	lineageTag: ad525872-f264-4d73-9c4d-03b7b85a413d
+
+	column BATCH_ID
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e108ed04-f576-4dbd-836f-cc5c4415f73a
+		summarizeBy: none
+		sourceColumn: BATCH_ID
+
+		variation Variation
+			isDefault
+			relationship: 52fe54ba-d068-4869-98e5-4a9f67a26342
+			defaultHierarchy: LocalDateTable_d26711fa-ff55-4a03-a0b0-42e079ce0d88.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SRC_FILE_NM
+		dataType: string
+		lineageTag: ee84fc47-d42a-4903-8ab8-cc84cb6063b7
+		summarizeBy: none
+		sourceColumn: SRC_FILE_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column TARGET_TABLE
+		dataType: string
+		lineageTag: e3dce8da-0902-4cd7-bb8d-675e1eef41c7
+		summarizeBy: none
+		sourceColumn: TARGET_TABLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column BRONZE_CNT
+		dataType: double
+		lineageTag: 278c190d-9186-4424-94fc-d0bed24ad04c
+		summarizeBy: sum
+		sourceColumn: BRONZE_CNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TMP_CNT
+		dataType: double
+		lineageTag: c6ed6f77-6c05-48b2-8494-70c40779fe4b
+		summarizeBy: sum
+		sourceColumn: TMP_CNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REJ_CNT
+		dataType: double
+		lineageTag: 6b5bc564-7fc2-4558-ad92-539c3433e5a9
+		summarizeBy: sum
+		sourceColumn: REJ_CNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VARIANCE
+		dataType: double
+		lineageTag: e1bb4b96-6778-4ccf-ae8f-9a802e556d90
+		summarizeBy: sum
+		sourceColumn: VARIANCE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column STATUS
+		dataType: string
+		lineageTag: cd63397b-af19-48e1-af41-d13ee093cc2f
+		summarizeBy: none
+		sourceColumn: STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column RECON_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8302e5cb-e76e-4665-a50d-1a4a41978c22
+		summarizeBy: none
+		sourceColumn: RECON_TS
+
+		variation Variation
+			isDefault
+			relationship: 1df9fabc-4a4d-4f16-a5cb-71117c48239a
+			defaultHierarchy: LocalDateTable_1944125f-39da-4c10-93ab-90212dc87910.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHECK_NAME
+		dataType: string
+		lineageTag: d42c878a-1620-4c91-aad2-74656529686c
+		summarizeBy: none
+		sourceColumn: CHECK_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column SOURCE_A_TABLE
+		dataType: string
+		lineageTag: ff74ba83-3080-41ec-8a9a-01065bd934ab
+		summarizeBy: none
+		sourceColumn: SOURCE_A_TABLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SOURCE_A_VAL
+		dataType: double
+		lineageTag: a82ff6d4-e992-412f-9067-05c2b0fe5802
+		summarizeBy: sum
+		sourceColumn: SOURCE_A_VAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SOURCE_B_TABLE
+		dataType: string
+		lineageTag: 521f1a7d-7d0d-4e61-bf22-a10391f7e282
+		summarizeBy: none
+		sourceColumn: SOURCE_B_TABLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SOURCE_B_VAL
+		dataType: double
+		lineageTag: 22ff9ff3-42c2-45dd-b5fa-2476355833e7
+		summarizeBy: sum
+		sourceColumn: SOURCE_B_VAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DIFF_VAL
+		dataType: double
+		lineageTag: d1b243f4-ce76-43a4-a702-2d714242f3eb
+		summarizeBy: sum
+		sourceColumn: DIFF_VAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition C_BATCH_RECON = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("UWXSRSS-VJ54584.snowflakecomputing.com","MODULE2_ETL",[Implementation="2.0"]),
+				    MODULE2_ETL_Database = Source{[Name="MODULE2_ETL",Kind="Database"]}[Data],
+				    CONTROL_Schema = MODULE2_ETL_Database{[Name="CONTROL",Kind="Schema"]}[Data],
+				    C_BATCH_RECON_Table = CONTROL_Schema{[Name="C_BATCH_RECON",Kind="Table"]}[Data]
+				in
+				    C_BATCH_RECON_Table
+

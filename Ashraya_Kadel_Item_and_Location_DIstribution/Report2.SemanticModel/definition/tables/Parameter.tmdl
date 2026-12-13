@@ -1,0 +1,50 @@
+table Parameter
+	lineageTag: 43e0d14e-febf-44c3-81bc-2e36a91019c6
+
+	column Parameter
+		lineageTag: c1cae346-674c-4a77-851f-ffeecc2ac3c4
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: 562c4fca-8ac2-46eb-82fc-40804abb1b55
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: f4b19f05-8dc0-42d8-8d14-57c525a0f358
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Parameter = calculated
+		mode: import
+		source =
+				{
+				    ("Company", NAMEOF('DIM_COMPANY'[COMPANY_NAME]), 0),
+				    ("Department", NAMEOF('DIM_DEPARTMENT'[DEPARTMENT_NAME]), 1),
+				    ("Class", NAMEOF('DIM_CLASS'[CLASS_NAME]), 2),
+				    ("Item", NAMEOF('DIM_ITEM'[ITEM_NAME]), 3)
+				}
+
+	annotation PBI_Id = da9e99d66c2d4d2c840652ff5cfb3927
+

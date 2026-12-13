@@ -1,0 +1,38 @@
+table 'Universal Axis'
+	lineageTag: 91dcfc5e-355f-4dcc-b588-1566868fdfde
+
+	column 'Axis Level'
+		lineageTag: d877bb51-c35d-4ca8-8d2a-a18d53d253fe
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Axis Level]
+		sortByColumn: 'Level Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Level Order'
+		formatString: 0
+		lineageTag: 0fdf9f09-8b1d-43d3-b647-4ceb2306aa80
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Level Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Universal Axis' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Axis Level", STRING,
+				    "Level Order", INTEGER,
+				    {
+				        {"Level 1", 1},
+				        {"Level 2", 2},
+				        {"Level 3", 3},
+				        {"Level 4", 4}
+				    }
+				)
+
+	annotation PBI_Id = 60f41169bf7b4b57993426950f92b2db
+

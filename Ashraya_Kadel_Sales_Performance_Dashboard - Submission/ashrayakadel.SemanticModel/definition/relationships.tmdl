@@ -1,0 +1,373 @@
+relationship 76180562-6618-481e-8315-a752a2599442
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FCT_SALES.SALES_DT
+	toColumn: LocalDateTable_4193c86f-515d-43d5-ab07-4dc7f999624d.Date
+
+relationship d7e6385f-7d76-4760-a6b1-693a48391a64
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FCT_SALES.REC_INS_TS
+	toColumn: LocalDateTable_25ffd409-5609-46bc-b624-d2c08f146873.Date
+
+relationship 1dc41d65-2efc-45a2-8cc1-fc6d876e71c7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FCT_SALES.REC_UPDT_TS
+	toColumn: LocalDateTable_545aa8a6-b960-4874-b669-94a069831c4f.Date
+
+relationship 4491f0e9-67ab-4f73-bbd1-5d1b84765023
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FCT_SALES.BATCH_ID
+	toColumn: LocalDateTable_f85f5ac0-0f29-4239-b87d-e5fbd2b48c10.Date
+
+relationship 2f486610-c887-4b53-9517-8befd4e8bb45
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_WEEK.WEEK_START_DT
+	toColumn: LocalDateTable_fd273734-0437-4b5b-8723-0bad27893975.Date
+
+relationship 69b0b277-6d08-4328-b438-9464f5fc72a2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_WEEK.WEEK_END_DT
+	toColumn: LocalDateTable_c89c634d-6dc4-4198-a7aa-c7bf6175718a.Date
+
+relationship 95edb403-5ff5-4724-9006-0a7039c86d4f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_WEEK.REC_INS_TS
+	toColumn: LocalDateTable_f964a8ce-2456-40f0-b31e-8110daba4419.Date
+
+relationship 27951a41-a1a1-4194-a18c-8b92c7e6cdf7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_WEEK.REC_UPDT_TS
+	toColumn: LocalDateTable_8cf4bba7-854a-41e8-951f-d589b49df4ca.Date
+
+relationship 6931a724-8024-4e7c-b7c6-3d214b92b462
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_WEEK.BATCH_ID
+	toColumn: LocalDateTable_43e7dadb-ca2c-4ed0-8df1-84ac5869e8ca.Date
+
+relationship 14c0cc6b-92f0-43e3-ae20-dabee1f88011
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_WEEK.EFF_FROM_DATE
+	toColumn: LocalDateTable_21b88b81-4cd6-40f5-839a-2db94a714eb5.Date
+
+relationship a9d21cb7-b773-4553-aa77-7357d8b00836
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_WEEK.EFF_TO_DATE
+	toColumn: LocalDateTable_76e9a26c-7c26-42c6-aa96-6b5a5c66ec9e.Date
+
+relationship b8fb2013-f654-4074-ba58-8e4164c2659b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_YEAR.YEAR_START_DT
+	toColumn: LocalDateTable_fa726b1e-f9d7-4fee-9575-4cbd2b2b9f4c.Date
+
+relationship c635354f-c6b1-4388-b39d-d4a26e3c6a57
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_YEAR.YEAR_END_DT
+	toColumn: LocalDateTable_3909f12d-f94b-4908-b49e-5a351f5bc72c.Date
+
+relationship fd3e4c8f-1346-4c11-94d7-7f07d4863e45
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_YEAR.REC_INS_TS
+	toColumn: LocalDateTable_ec5b6e40-b045-450c-bd3e-b4e4210a4b9a.Date
+
+relationship e4414d32-299a-4258-95cb-878825453003
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_YEAR.REC_UPDT_TS
+	toColumn: LocalDateTable_15d9367f-c6dc-437a-a825-1cd43b223569.Date
+
+relationship f0f74f32-1c4f-4c7c-80c3-eb7dfd3bfbdf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_YEAR.BATCH_ID
+	toColumn: LocalDateTable_36e8430d-6bf0-4295-b33e-767e1d7df799.Date
+
+relationship 6ff400fb-01c3-4bbc-ad7d-484608fffa34
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_YEAR.EFF_FROM_DATE
+	toColumn: LocalDateTable_6ae40605-37c4-4614-8de8-70520ada57a6.Date
+
+relationship 1dd10340-08df-4456-8039-bd961979a540
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_YEAR.EFF_TO_DATE
+	toColumn: LocalDateTable_d977a779-e514-4f07-aeee-f18101f09f2c.Date
+
+relationship 310321b1-d004-4e70-91ac-a1462c67a8e3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_STATE.REC_INS_TS
+	toColumn: LocalDateTable_0bc72a5e-6d5c-426d-ac4a-953dd4543c89.Date
+
+relationship afe79623-1bc1-4b7d-b769-cbbf5e987a70
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_STATE.REC_UPDT_TS
+	toColumn: LocalDateTable_d69ecd0c-ba8d-4406-bace-ee89d945c5ba.Date
+
+relationship fca915d9-b241-46e5-a289-ad8c76591c51
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_STATE.BATCH_ID
+	toColumn: LocalDateTable_54e67860-345b-4d43-90eb-34a4bdb579af.Date
+
+relationship 5cd958cb-a5d6-4cab-90b0-7bf5ce902738
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_STATE.EFF_FROM_DATE
+	toColumn: LocalDateTable_638ea027-e299-4467-9328-139ce65ec508.Date
+
+relationship fdcb1a6f-84cb-4b83-9e8b-e035e11e64c5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_STATE.EFF_TO_DATE
+	toColumn: LocalDateTable_d09a671a-edcd-4948-9da8-75478366124b.Date
+
+relationship 3d0e135c-8f56-4ac5-a252-4c2e199dd075
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_QUARTER.QUARTER_START_DT
+	toColumn: LocalDateTable_6344eadc-2f36-4b47-b817-538c3a306eef.Date
+
+relationship 6e9b1e2e-2519-4244-b612-02435716fa63
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_QUARTER.QUARTER_END_DT
+	toColumn: LocalDateTable_078b4a9c-f7e2-427c-bd55-d933edf8b49f.Date
+
+relationship 4bcb6b75-3924-43b5-881c-18dfddeb8986
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_QUARTER.REC_INS_TS
+	toColumn: LocalDateTable_ea795646-d85e-4951-8676-daa2fd548e5b.Date
+
+relationship 9ebaedd4-10cc-4479-878d-013a1adeb90d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_QUARTER.REC_UPDT_TS
+	toColumn: LocalDateTable_08afe725-eaea-46aa-95df-0396dd2bc1dd.Date
+
+relationship 3e6dec00-d5f2-498c-bf06-09fb4c6aa941
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_QUARTER.BATCH_ID
+	toColumn: LocalDateTable_9d4cb0eb-0095-4f4b-bfbb-414f2c956f38.Date
+
+relationship 937289af-6f6d-4ca7-bc5c-ad6ca22e14d7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_QUARTER.EFF_FROM_DATE
+	toColumn: LocalDateTable_66dfc2de-61f1-4250-8622-b6c690cb25d4.Date
+
+relationship 3b089932-5018-4bb3-a350-57f55c50600b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_QUARTER.EFF_TO_DATE
+	toColumn: LocalDateTable_16dc957a-c2a4-4e02-bc01-28b7afb60494.Date
+
+relationship 024d815a-21c0-4384-a87a-ca01fd35161a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_LOCATION.REC_INS_TS
+	toColumn: LocalDateTable_9f5d49b5-389d-43dd-913a-d20980bec2e9.Date
+
+relationship 7a9c631d-d70e-461b-b7d0-d9a7facb2b2b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_LOCATION.REC_UPDT_TS
+	toColumn: LocalDateTable_94a1b47a-fd14-4dd6-95b8-22d70f62d2e0.Date
+
+relationship 12526452-936f-4e2a-9b8e-14ebaff5118e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_LOCATION.BATCH_ID
+	toColumn: LocalDateTable_e7849539-e241-4f93-b9b6-927f0bb48357.Date
+
+relationship 28407bb7-3cdb-47aa-a221-65b8c1a59cf8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_LOCATION.EFF_FROM_DATE
+	toColumn: LocalDateTable_cb74d09d-80dc-45cf-aa91-ec580b4f8909.Date
+
+relationship 294e45e8-b242-4d69-912a-be36c1a3f3a9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_LOCATION.EFF_TO_DATE
+	toColumn: LocalDateTable_382d6ebe-585d-4f97-bace-839de74d51d0.Date
+
+relationship f2080647-34fc-4f19-98be-878a35226b7c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_ITEM.REC_INS_TS
+	toColumn: LocalDateTable_13de5e7f-822e-4f1c-abe9-db442a18d820.Date
+
+relationship b55e9d71-dca4-41be-8123-6574505f3bc1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_ITEM.REC_UPDT_TS
+	toColumn: LocalDateTable_54d440fb-60c8-41e8-b51c-cca41637c667.Date
+
+relationship 8792c54e-a517-4bf9-965a-b4a71ace19b2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_ITEM.BATCH_ID
+	toColumn: LocalDateTable_ea4ca2b3-4054-473c-a21d-a29efada3ca2.Date
+
+relationship 1def6420-88a5-43b5-a8ec-d17a50a8bcf9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_ITEM.EFF_FROM_DATE
+	toColumn: LocalDateTable_f1418e3a-30ad-42e7-a8cb-aab3b45eba74.Date
+
+relationship d274fbae-c366-4bc6-a244-f49bb32edd7c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_ITEM.EFF_TO_DATE
+	toColumn: LocalDateTable_ea3eb380-a04a-4d2e-86c4-0d900e717e81.Date
+
+relationship 1e574dac-86f1-4519-a895-a00d6be45a76
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_DISTRICT.REC_INS_TS
+	toColumn: LocalDateTable_7f3b3c91-ddca-44cd-b432-3fc4f780224f.Date
+
+relationship 58fadf75-d00d-4383-9edd-a4fb0cdc30d5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_DISTRICT.REC_UPDT_TS
+	toColumn: LocalDateTable_250ffe99-957a-4c3e-9cac-480326fadbc0.Date
+
+relationship 4304ecf7-ddae-4244-9420-0c13e33223ff
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_DISTRICT.BATCH_ID
+	toColumn: LocalDateTable_205afe66-b805-44f1-80d3-e651dc8b0bf4.Date
+
+relationship cf569b3b-ae8c-4594-b7bf-8abbfa7516ef
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_DISTRICT.EFF_FROM_DATE
+	toColumn: LocalDateTable_201ccdce-fdb7-4c5e-b75c-3ae7e5b5c44f.Date
+
+relationship aa6b6a41-6b99-4fc3-b931-aa90b430cc59
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_DISTRICT.EFF_TO_DATE
+	toColumn: LocalDateTable_1c5b39a7-0ca6-4fc7-b64d-1d6df90c1487.Date
+
+relationship 9467ba75-0c00-4776-87e3-9242ca81b180
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_DEPARTMENT.REC_INS_TS
+	toColumn: LocalDateTable_5d53068c-ee0a-4001-a4c7-dd624b2d869a.Date
+
+relationship 4fb03982-997a-4813-9ee0-c7febea56273
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_DEPARTMENT.REC_UPDT_TS
+	toColumn: LocalDateTable_f3cd3e14-ceaa-419e-9b9c-f3c9b558610f.Date
+
+relationship 1fd2b685-42c9-4f9f-8b56-73fe74842e87
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_DEPARTMENT.BATCH_ID
+	toColumn: LocalDateTable_8568b465-4507-4fca-be70-d1814dc718e8.Date
+
+relationship 69d6f5e5-b7b6-4441-a3c2-82a37be0d50d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_DEPARTMENT.EFF_FROM_DATE
+	toColumn: LocalDateTable_ce89e8bf-7e1d-42c7-8b23-186cb0568ef7.Date
+
+relationship 27509d51-9a80-4365-a80b-e106b98bd41f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_DEPARTMENT.EFF_TO_DATE
+	toColumn: LocalDateTable_0b860141-1ec0-4e4d-b4fe-6ab817d1fece.Date
+
+relationship 25e9ebdf-a77b-4f78-9455-777b7cde76ef
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_CUSTOMER.REC_INS_TS
+	toColumn: LocalDateTable_edbde8fe-0d86-4b84-9aae-0b4c0c75cf97.Date
+
+relationship 14e94c42-b98f-40a2-bb53-b7b67bfd3ec9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_CUSTOMER.REC_UPDT_TS
+	toColumn: LocalDateTable_0d82af2c-44f5-4699-a934-da56e3928403.Date
+
+relationship 88449ead-72d9-4092-b5a2-2482ed6a3ad4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_CUSTOMER.BATCH_ID
+	toColumn: LocalDateTable_6dda3f6a-8e32-4eb0-a556-4f5b82b98871.Date
+
+relationship f892e286-c41e-4e11-9296-0c1fa0338e07
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_CUSTOMER.EFF_FROM_DATE
+	toColumn: LocalDateTable_6b72a008-a4dc-4886-872b-102745a545cb.Date
+
+relationship 4c9f3528-97d0-415f-b22f-84dd13ab69b1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_CUSTOMER.EFF_TO_DATE
+	toColumn: LocalDateTable_3f1bfddf-8ee9-42cd-aa6c-ffe920bc559e.Date
+
+relationship c15fb0e7-01c4-407f-be7d-7c14732fffea
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_COMPANY.REC_INS_TS
+	toColumn: LocalDateTable_6e9be591-b99a-4e6d-bf4a-cb7c09f257a4.Date
+
+relationship 6e9172cd-9474-4b51-b1ce-697b7e420567
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_COMPANY.REC_UPDT_TS
+	toColumn: LocalDateTable_1679d12b-8730-48b5-bb45-a80d04e0b5ae.Date
+
+relationship c72c28a4-00c3-4314-9ab8-f342d16f560e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_COMPANY.BATCH_ID
+	toColumn: LocalDateTable_e7387c15-8e88-4035-b7f3-b73d138457cf.Date
+
+relationship 157f4212-da40-436f-a5aa-f921cc07739f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_COMPANY.EFF_FROM_DATE
+	toColumn: LocalDateTable_532c69f2-c4d5-4e12-9ab3-f1bda45e795d.Date
+
+relationship fcf06080-2e46-4f0c-b41e-60a10ba62acc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_COMPANY.EFF_TO_DATE
+	toColumn: LocalDateTable_c5d11ea5-dff5-4052-af00-595644bae9f3.Date
+
+relationship 21918045-fb84-4975-b7dc-de06a3c9466e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_CLASS.REC_INS_TS
+	toColumn: LocalDateTable_7ecb4502-c169-4dff-ab3e-1cb588360d26.Date
+
+relationship 2bc28c15-896b-47b3-b8cb-9d58f972e074
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_CLASS.REC_UPDT_TS
+	toColumn: LocalDateTable_60726885-d0b8-486d-8d9c-42d050adb82b.Date
+
+relationship a7abb5ac-b66a-43f4-9916-f58686aeb170
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_CLASS.BATCH_ID
+	toColumn: LocalDateTable_7b33eda4-e921-466f-aaf7-291b140a606d.Date
+
+relationship 4335898a-183a-4192-8e3a-41a68cbf0734
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_CLASS.EFF_FROM_DATE
+	toColumn: LocalDateTable_e07019db-2109-40df-9248-fce91e176283.Date
+
+relationship 0d8da2c9-6688-4c51-94b1-49389f33cbaf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_CLASS.EFF_TO_DATE
+	toColumn: LocalDateTable_47c8ff28-2dbb-4edd-b7f2-8da0baa58dbc.Date
+
+relationship AutoDetected_50a73297-8358-4269-92ef-8405266a47c6
+	fromColumn: FCT_SALES.ITEM_ID
+	toColumn: DIM_ITEM.ITEM_ID
+
+relationship AutoDetected_4aba3865-a877-4959-bdef-b2c07c43d35d
+	fromColumn: FCT_SALES.CUSTOMER_ID
+	toColumn: DIM_CUSTOMER.CUSTOMER_ID
+
+relationship AutoDetected_7df6c526-c40e-4c97-8972-83bb1690796e
+	fromColumn: FCT_SALES.DAY_KY
+	toColumn: DIM_DAY.DAY_KY
+
+relationship AutoDetected_16ec66d9-8f5f-4aef-ad42-f0c1fb6b81f4
+	fromColumn: FCT_SALES.LOCATION_KY
+	toColumn: DIM_LOCATION.LOCATION_KY
+
+relationship AutoDetected_0599dd0c-e216-4dc7-8b78-711135e1a50b
+	fromColumn: DIM_DAY.WEEK_KY
+	toColumn: DIM_WEEK.WEEK_KY
+
+relationship AutoDetected_be5c5812-e2fe-4409-83ff-4e4d08e65cbd
+	fromColumn: DIM_WEEK.QUARTER_KY
+	toColumn: DIM_QUARTER.QUARTER_KY
+
+relationship AutoDetected_c965584b-fc1e-4cc7-a36d-cab5668224aa
+	fromColumn: DIM_QUARTER.YEAR_KY
+	toColumn: DIM_YEAR.YEAR_KY
+
+relationship AutoDetected_be57e3bc-1724-4ed7-a41b-7270574055db
+	fromColumn: DIM_DISTRICT.STATE_KY
+	toColumn: DIM_STATE.STATE_KY
+
+relationship AutoDetected_3db9ce19-8600-447a-866d-a6e05a52697a
+	fromColumn: DIM_LOCATION.DISTRICT_KY
+	toColumn: DIM_DISTRICT.DISTRICT_KY
+
+relationship AutoDetected_c4287581-cf56-4df4-867e-f8282136747b
+	fromColumn: DIM_ITEM.CLASS_KY
+	toColumn: DIM_CLASS.CLASS_KY
+
+relationship AutoDetected_57d1c0ce-9aca-4437-b760-17b7222c447a
+	fromColumn: DIM_CLASS.DEPARTMENT_KY
+	toColumn: DIM_DEPARTMENT.DEPARTMENT_KY
+
+relationship AutoDetected_f3615dc7-1373-4723-bce2-77d6c52007e9
+	fromColumn: DIM_DEPARTMENT.COMPANY_KY
+	toColumn: DIM_COMPANY.COMPANY_KY
+

@@ -1,0 +1,254 @@
+table DIM_DAY
+	lineageTag: 614efa3c-202c-4ebc-ae20-b33fb9cb2417
+	dataCategory: Time
+
+	column DAY_KY
+		dataType: double
+		lineageTag: 483f829e-6617-43ff-8c1e-ff8f00e4d50f
+		summarizeBy: none
+		sourceColumn: DAY_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DAY_ID
+		dataType: double
+		lineageTag: 830920b6-3f6f-4658-b60c-8b65597f6ede
+		summarizeBy: count
+		sourceColumn: DAY_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CALENDAR_DT
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 0a2bfeab-ece4-4388-bf6f-36aeb48e9243
+		summarizeBy: none
+		sourceColumn: CALENDAR_DT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DAY_OF_WEEK_NUMBER
+		dataType: double
+		lineageTag: afdb8d00-0825-45b6-9092-5401e3767a5d
+		summarizeBy: sum
+		sourceColumn: DAY_OF_WEEK_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DAY_OF_MONTH_NUMBER
+		dataType: double
+		lineageTag: 42009894-799f-4fe4-957d-b90fd1aaad58
+		summarizeBy: sum
+		sourceColumn: DAY_OF_MONTH_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WEEKEND_FLG
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 325b11c7-750e-4d19-89c5-f6b7abe764f5
+		summarizeBy: none
+		sourceColumn: WEEKEND_FLG
+
+		annotation SummarizationSetBy = Automatic
+
+	column WEEK_KY
+		dataType: double
+		lineageTag: 36d6d8f0-f7a2-496f-be0c-aec65609fe6d
+		summarizeBy: none
+		sourceColumn: WEEK_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REC_INS_TS
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 652ef898-4018-4ab7-ac67-90b49fadfe54
+		summarizeBy: none
+		sourceColumn: REC_INS_TS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_UPDT_TS
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: dc31884a-852c-4baf-b2a8-a16856545374
+		summarizeBy: none
+		sourceColumn: REC_UPDT_TS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SRC_SYS_CD
+		dataType: string
+		isHidden
+		lineageTag: 02ad1bd7-9017-4837-a9f5-20d1a527a5ad
+		summarizeBy: none
+		sourceColumn: SRC_SYS_CD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column BATCH_ID
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8e5ff474-f418-4cec-a49b-538fd1a386ec
+		summarizeBy: none
+		sourceColumn: BATCH_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_FROM_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 80d7aa53-a269-4fd1-9648-8e5c00bf02cd
+		summarizeBy: none
+		sourceColumn: EFF_FROM_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_TO_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: abbb2b8f-0224-4d12-80b5-18a07d5df6a5
+		summarizeBy: none
+		sourceColumn: EFF_TO_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CURR_FLG
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 170f0dbd-d66a-49b2-911b-260a58f2d4cf
+		summarizeBy: none
+		sourceColumn: CURR_FLG
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT(DIM_DAY[CALENDAR_DT], "MMM YYYY")
+		lineageTag: 78d8b773-60e7-4b9c-ae4f-40ae1e9f102c
+		summarizeBy: none
+		sortByColumn: 'Month Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Sort' = YEAR(DIM_DAY[CALENDAR_DT]) * 100 + MONTH(DIM_DAY[CALENDAR_DT])
+		formatString: 0
+		lineageTag: 59d478d9-ffc0-496d-8d03-2cf72da88abb
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column PY_DATE = DATE(YEAR('DIM_DAY'[CALENDAR_DT]) - 1, MONTH('DIM_DAY'[CALENDAR_DT]), DAY('DIM_DAY'[CALENDAR_DT]))
+		formatString: Long Date
+		lineageTag: 2982826b-4d9d-454a-98c3-4661d72fe209
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Day of Quarter Number' =
+			
+			VAR CurrentQuarterKey =
+			    RELATED ( 'DIM_WEEK'[QUARTER_KY] )
+			
+			VAR CurrentDate =
+			    'DIM_DAY'[CALENDAR_DT]
+			
+			VAR QuarterStart =
+			    MINX (
+			        FILTER (
+			            ALL ( 'DIM_DAY' ),
+			            RELATED ( 'DIM_WEEK'[QUARTER_KY] )
+			                = CurrentQuarterKey
+			        ),
+			        'DIM_DAY'[CALENDAR_DT]
+			    )
+			
+			RETURN
+			    DATEDIFF (
+			        QuarterStart,
+			        CurrentDate,
+			        DAY
+			    ) + 1
+		formatString: 0
+		lineageTag: ed80a7cb-1cce-4f15-90d2-a4efdeae147a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Month' = FORMAT(DIM_DAY[CALENDAR_DT], "dd mmm")
+		lineageTag: 737fe71e-e54f-404d-a1f6-fcd0972ba3a4
+		summarizeBy: none
+		sortByColumn: 'Day Month Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Month Sort' =
+			
+			MONTH(DIM_DAY[CALENDAR_DT]) * 100
+			    + DAY(DIM_DAY[CALENDAR_DT])
+		formatString: 0
+		lineageTag: bf7239b5-bb0c-4661-8625-b3a2555fcd88
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Quarter Label' =
+			
+			"Day "
+			    & FORMAT ( 'DIM_DAY'[Day of Quarter Number], "0" )
+			    & " ("
+			    & FORMAT ( 'DIM_DAY'[CALENDAR_DT], "dd MMM" )
+			    & ")"
+		lineageTag: e678cd49-7d0f-4caa-9188-b471ce375246
+		summarizeBy: none
+		sortByColumn: 'Day of Quarter Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_DAY = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("UWXSRSS-VJ54584.snowflakecomputing.com","MODULE2_ETL",[Implementation="2.0"]),
+				    MODULE2_ETL_Database = Source{[Name="MODULE2_ETL",Kind="Database"]}[Data],
+				    GOLD_Schema = MODULE2_ETL_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    DIM_DAY_Table = GOLD_Schema{[Name="DIM_DAY",Kind="Table"]}[Data]
+				in
+				    DIM_DAY_Table
+

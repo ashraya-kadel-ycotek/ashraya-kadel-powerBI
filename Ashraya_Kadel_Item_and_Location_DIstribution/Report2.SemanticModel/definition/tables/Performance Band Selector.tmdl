@@ -1,0 +1,48 @@
+table 'Performance Band Selector'
+	lineageTag: 53b1abc6-745f-49da-87dd-4fc5e4062847
+
+	column Band
+		lineageTag: 04a5fafc-8dfa-4114-9977-0ace4c2fc006
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Band]
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Order'
+		formatString: 0
+		lineageTag: 97725057-0597-476f-a356-d0324b52bae1
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Band Label'
+		lineageTag: c78cc181-3513-4014-8838-1baf3d64218c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Band Label]
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Performance Band Selector' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Band", STRING,
+				    "Band Label", STRING,
+				    "Sort Order", INTEGER,
+				    {
+				        {"A", "Band A", 1},
+				        {"B", "Band B", 2},
+				        {"C", "Band C", 3},
+				        {"D", "Band D", 4}
+				    }
+				)
+
+	annotation PBI_Id = df959f31c157433f85c805f748ff2899
+

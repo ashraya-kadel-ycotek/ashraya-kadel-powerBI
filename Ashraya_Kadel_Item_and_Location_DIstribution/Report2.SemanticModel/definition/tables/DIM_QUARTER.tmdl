@@ -1,0 +1,202 @@
+table DIM_QUARTER
+	lineageTag: 4f40422b-1b04-438d-a65f-955334464642
+
+	column QUARTER_KY
+		dataType: double
+		lineageTag: 4e1e5dbb-8667-4e0e-aea4-9d499c8c8572
+		summarizeBy: none
+		sourceColumn: QUARTER_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUARTER_ID
+		dataType: double
+		lineageTag: 175916a7-049a-4782-93e8-08b03ea0675d
+		summarizeBy: count
+		sourceColumn: QUARTER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUARTER_NUMBER
+		dataType: double
+		lineageTag: e7378a19-6b59-4075-a03a-9e45f20b7b4e
+		summarizeBy: sum
+		sourceColumn: QUARTER_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUARTER_NAME
+		dataType: string
+		lineageTag: 93579cd1-2411-4b21-bd6d-6d5da1faccf1
+		summarizeBy: none
+		sourceColumn: QUARTER_NAME
+		sortByColumn: QUARTER_ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUARTER_START_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e9578f82-3c64-480f-8d2b-a65b32710930
+		summarizeBy: none
+		sourceColumn: QUARTER_START_DT
+
+		variation Variation
+			isDefault
+			relationship: eb3408f3-5ea2-4d55-9a08-0be3667dde03
+			defaultHierarchy: LocalDateTable_1748b38e-4ea7-4320-91f4-b5cc89de53d4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column QUARTER_END_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 23b2ccb4-a914-4808-b33b-3f9ce2c2bfab
+		summarizeBy: none
+		sourceColumn: QUARTER_END_DT
+
+		variation Variation
+			isDefault
+			relationship: bcd9bb17-a052-49c0-953b-d04e093079fb
+			defaultHierarchy: LocalDateTable_4ba81756-01c6-4916-9c31-59c51aa6751b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column WEEKS_IN_QUARTER_NUMBER
+		dataType: double
+		lineageTag: 3770d096-d8d1-4bc7-b744-604e0059ac84
+		summarizeBy: sum
+		sourceColumn: WEEKS_IN_QUARTER_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column YEAR_KY
+		dataType: double
+		lineageTag: 2f7065a3-5692-44f3-b758-d5df1d3122c6
+		summarizeBy: none
+		sourceColumn: YEAR_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REC_INS_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 54248608-6faa-42a5-b983-dc1f897b941c
+		summarizeBy: none
+		sourceColumn: REC_INS_TS
+
+		variation Variation
+			isDefault
+			relationship: 7ceac336-02f0-46d2-87ed-2300c80eaf6d
+			defaultHierarchy: LocalDateTable_db85ab13-f9b4-40e7-a505-e7f9c7e496eb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_UPDT_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0fceebfc-c30a-436b-8b33-588a8bf3a15c
+		summarizeBy: none
+		sourceColumn: REC_UPDT_TS
+
+		variation Variation
+			isDefault
+			relationship: 847a808d-91e9-4b73-bb25-01b974caa408
+			defaultHierarchy: LocalDateTable_17504778-a5bb-463a-bedd-aec27506c068.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SRC_SYS_CD
+		dataType: string
+		lineageTag: a3f2e6f3-631b-40e4-98ea-e6c196013d6a
+		summarizeBy: none
+		sourceColumn: SRC_SYS_CD
+
+		annotation SummarizationSetBy = Automatic
+
+	column BATCH_ID
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ddc0e971-aace-419f-9889-0a0658104339
+		summarizeBy: none
+		sourceColumn: BATCH_ID
+
+		variation Variation
+			isDefault
+			relationship: e89c8eab-9ffd-478d-a8ef-82326d28a595
+			defaultHierarchy: LocalDateTable_b2e64a4d-fca9-41ad-9220-59ecc4d09fcc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_FROM_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f6792d72-7297-4cd6-9891-8d92a87360c1
+		summarizeBy: none
+		sourceColumn: EFF_FROM_DATE
+
+		variation Variation
+			isDefault
+			relationship: 284a086b-1805-41d3-a78c-c0b310a1f890
+			defaultHierarchy: LocalDateTable_a8510ea6-4add-4140-ad50-d85c5842c199.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_TO_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f9aab36f-9c74-4a30-895b-5e0c45635bae
+		summarizeBy: none
+		sourceColumn: EFF_TO_DATE
+
+		variation Variation
+			isDefault
+			relationship: 8cf004e4-1daa-4adf-82d8-177bc2b3f1a9
+			defaultHierarchy: LocalDateTable_8674fa87-686d-4026-9f7a-100e85c203ac.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CURR_FLG
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cdfcd117-4812-481c-9427-99fb23ffab2e
+		summarizeBy: none
+		sourceColumn: CURR_FLG
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_QUARTER = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("UWXSRSS-VJ54584.snowflakecomputing.com","MODULE2_ETL",[Implementation="2.0"]),
+				    MODULE2_ETL_Database = Source{[Name="MODULE2_ETL",Kind="Database"]}[Data],
+				    GOLD_Schema = MODULE2_ETL_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    DIM_QUARTER_Table = GOLD_Schema{[Name="DIM_QUARTER",Kind="Table"]}[Data]
+				in
+				    DIM_QUARTER_Table
+
+	annotation PBI_ResultType = Table
+

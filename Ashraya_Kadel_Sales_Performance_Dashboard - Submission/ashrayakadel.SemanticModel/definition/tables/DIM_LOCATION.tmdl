@@ -1,0 +1,173 @@
+table DIM_LOCATION
+	lineageTag: 3f5c127e-cbe2-49c6-ba81-a15192de562a
+
+	column LOCATION_KY
+		dataType: double
+		lineageTag: db19aa14-f6f4-4fce-bd09-03b4014279d8
+		summarizeBy: none
+		sourceColumn: LOCATION_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCATION_ID
+		dataType: double
+		lineageTag: 8f2049a3-1686-49a9-8ee8-e126e2e2cfdf
+		summarizeBy: count
+		sourceColumn: LOCATION_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCATION_NAME
+		dataType: string
+		lineageTag: 5807ad74-9469-41a5-9101-118f6061b039
+		summarizeBy: none
+		sourceColumn: LOCATION_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADDRESS_LINE
+		dataType: string
+		lineageTag: 8a03fcab-3c51-4cd4-a8d8-fae79ec0a326
+		summarizeBy: none
+		sourceColumn: ADDRESS_LINE
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOCATION_TYPE
+		dataType: string
+		lineageTag: a5a4a140-ef54-4177-8718-539df1325f81
+		summarizeBy: none
+		sourceColumn: LOCATION_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DISTRICT_KY
+		dataType: double
+		lineageTag: c1aa1ced-857d-477c-b6b4-9789295cec4c
+		summarizeBy: none
+		sourceColumn: DISTRICT_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REC_INS_TS
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: dcb5e0db-0277-4335-86fb-5e02c492142c
+		summarizeBy: none
+		sourceColumn: REC_INS_TS
+
+		variation Variation
+			isDefault
+			relationship: 024d815a-21c0-4384-a87a-ca01fd35161a
+			defaultHierarchy: LocalDateTable_9f5d49b5-389d-43dd-913a-d20980bec2e9.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_UPDT_TS
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 552cfdfc-8dbf-429c-9673-48d62b3709d3
+		summarizeBy: none
+		sourceColumn: REC_UPDT_TS
+
+		variation Variation
+			isDefault
+			relationship: 7a9c631d-d70e-461b-b7d0-d9a7facb2b2b
+			defaultHierarchy: LocalDateTable_94a1b47a-fd14-4dd6-95b8-22d70f62d2e0.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SRC_SYS_CD
+		dataType: string
+		isHidden
+		lineageTag: edc82612-db5c-48a4-b852-4e5dc65430f9
+		summarizeBy: none
+		sourceColumn: SRC_SYS_CD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column BATCH_ID
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: cba4076c-dfc0-4018-bdcf-3c6aef8deafb
+		summarizeBy: none
+		sourceColumn: BATCH_ID
+
+		variation Variation
+			isDefault
+			relationship: 12526452-936f-4e2a-9b8e-14ebaff5118e
+			defaultHierarchy: LocalDateTable_e7849539-e241-4f93-b9b6-927f0bb48357.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_FROM_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e97f349f-c3a4-4a23-a638-163dc3c64921
+		summarizeBy: none
+		sourceColumn: EFF_FROM_DATE
+
+		variation Variation
+			isDefault
+			relationship: 28407bb7-3cdb-47aa-a221-65b8c1a59cf8
+			defaultHierarchy: LocalDateTable_cb74d09d-80dc-45cf-aa91-ec580b4f8909.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_TO_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 66e6cdd3-3d72-43a2-9753-ec52e8a7ce11
+		summarizeBy: none
+		sourceColumn: EFF_TO_DATE
+
+		variation Variation
+			isDefault
+			relationship: 294e45e8-b242-4d69-912a-be36c1a3f3a9
+			defaultHierarchy: LocalDateTable_382d6ebe-585d-4f97-bace-839de74d51d0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CURR_FLG
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b7ba3217-eb71-4a05-b725-a475f582a5a1
+		summarizeBy: none
+		sourceColumn: CURR_FLG
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_LOCATION = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("UWXSRSS-VJ54584.snowflakecomputing.com","MODULE2_ETL",[Implementation="2.0"]),
+				    MODULE2_ETL_Database = Source{[Name="MODULE2_ETL",Kind="Database"]}[Data],
+				    GOLD_Schema = MODULE2_ETL_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    DIM_LOCATION_Table = GOLD_Schema{[Name="DIM_LOCATION",Kind="Table"]}[Data]
+				in
+				    DIM_LOCATION_Table
+

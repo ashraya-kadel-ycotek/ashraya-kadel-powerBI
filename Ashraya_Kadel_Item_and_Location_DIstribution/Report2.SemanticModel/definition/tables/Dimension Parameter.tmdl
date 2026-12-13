@@ -1,0 +1,54 @@
+table 'Dimension Parameter'
+	lineageTag: 420a20dd-f8c9-4533-9449-b4eed4700143
+
+	column 'Dimension Parameter'
+		lineageTag: 48a07214-88a3-4ade-903a-955a5ff9488a
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Dimension Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Dimension Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dimension Parameter Fields'
+		isHidden
+		lineageTag: a230dfba-9dd0-43b4-9616-70f81e63845a
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Dimension Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dimension Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 7eae80d4-e6cd-46c2-a86a-2a3772326ab5
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dimension Parameter' = calculated
+		mode: import
+		source =
+				{
+				    ("Total", NAMEOF('Total Axis'[Total]), 0),
+				    ("Company", NAMEOF('DIM_COMPANY'[COMPANY_NAME]), 1),
+				    ("Department", NAMEOF('DIM_DEPARTMENT'[DEPARTMENT_NAME]), 2),
+				    ("Class", NAMEOF('DIM_CLASS'[CLASS_NAME]), 3),
+				    ("Size", NAMEOF('DIM_ITEM'[SIZE]), 4),
+				    ("Color", NAMEOF('DIM_ITEM'[COLOR]), 5),
+				    ("State", NAMEOF('DIM_STATE'[STATE_NAME]), 6),
+				    ("District", NAMEOF('DIM_DISTRICT'[DISTRICT_NAME]), 7)
+				}
+
+	annotation PBI_Id = 5e86c32e66bd451c9cbe11bc92081c0b
+

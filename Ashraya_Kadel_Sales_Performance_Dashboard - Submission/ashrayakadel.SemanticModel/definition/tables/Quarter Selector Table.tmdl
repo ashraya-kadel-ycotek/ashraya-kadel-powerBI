@@ -1,0 +1,1354 @@
+table 'Quarter Selector Table'
+	lineageTag: 8ea2fd11-50b5-42ae-a66b-faaf081d3d54
+
+	measure 'Selected Quarter' =
+			
+			SELECTEDVALUE(
+			    'Quarter Selector Table'[Quarter Selector]
+			)
+		lineageTag: ae169f18-f9a3-41aa-8fce-0db028200379
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Current Quarter Filter' =
+			
+			VAR _Selected = [Selected Quarter]
+			
+			VAR _Current =
+			    SELECTEDVALUE(
+			        DIM_QUARTER[Quarter Selector]
+			    )
+			
+			RETURN
+			    IF(
+			        _Current = _Selected,
+			        1,
+			        0
+			    )
+		formatString: 0
+		lineageTag: 33b0cc44-f555-4a09-b148-771e3f1a9e0f
+
+	measure 'Previous 2 Quarters Filter' =
+			
+			VAR _SelectedQuarter =
+			    SELECTEDVALUE(
+			        'Quarter Selector Table'[QUARTER_KY]
+			    )
+			
+			VAR _Previous1 = _SelectedQuarter - 1
+			VAR _Previous2 = _SelectedQuarter - 2
+			
+			VAR _CurrentRow =
+			    SELECTEDVALUE(
+			        DIM_QUARTER[QUARTER_KY]
+			    )
+			
+			RETURN
+			    IF(
+			        _CurrentRow = _Previous1
+			            || _CurrentRow = _Previous2,
+			        1,
+			        0
+			    )
+		formatString: 0
+		lineageTag: 5ebebac2-5953-4e86-897d-2afe0b0014ad
+
+	measure 'Net Sales - Selected Quarter' =
+			
+			VAR _SelectedQuarter =
+			    [Selected Quarter]
+			RETURN
+			    CALCULATE(
+			        [Net Sales],
+			        REMOVEFILTERS(DIM_DAY),
+			        FILTER(
+			            ALL(DIM_QUARTER),
+			            DIM_QUARTER[Quarter Selector] = _SelectedQuarter
+			        )
+			    )
+		lineageTag: 4dbbf3b3-6fbe-4dbb-85cf-eb313f37abe5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Units Sold - Selected Quarter' =
+			
+			VAR _SelectedQuarter = [Selected Quarter]
+			RETURN
+			    CALCULATE(
+			        [Units Sold],
+			        REMOVEFILTERS(DIM_DAY),
+			        FILTER(
+			            ALL(DIM_QUARTER),
+			            DIM_QUARTER[Quarter Selector] = _SelectedQuarter
+			        )
+			    )
+		lineageTag: a0ca3f0e-2f6f-4b1c-9258-910cd1236338
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ABV - Selected Quarter' =
+			
+			VAR _SelectedQuarter = [Selected Quarter]
+			RETURN
+			    CALCULATE(
+			        [ABV],
+			        REMOVEFILTERS(DIM_DAY),
+			        FILTER(
+			            ALL(DIM_QUARTER),
+			            DIM_QUARTER[Quarter Selector] = _SelectedQuarter
+			        )
+			    )
+		formatString: 0
+		lineageTag: ff29d604-7717-4fc4-a195-f7dc70060c92
+
+	measure 'Transaction Count - Selected Quarter' =
+			
+			VAR _SelectedQuarter = [Selected Quarter]
+			RETURN
+			    CALCULATE(
+			        [Transaction Count],
+			        REMOVEFILTERS(DIM_DAY),
+			        FILTER(
+			            ALL(DIM_QUARTER),
+			            DIM_QUARTER[Quarter Selector] = _SelectedQuarter
+			        )
+			    )
+		formatString: 0
+		lineageTag: 082dfdac-bf19-4f61-989f-ce8eb6a4c854
+
+	measure 'Discount - Selected Quarter' =
+			
+			VAR _SelectedQuarter = [Selected Quarter]
+			RETURN
+			    CALCULATE(
+			        [Discount %],
+			        REMOVEFILTERS(DIM_DAY),
+			        FILTER(
+			            ALL(DIM_QUARTER),
+			            DIM_QUARTER[Quarter Selector] = _SelectedQuarter
+			        )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3d82b73d-27ff-440a-8fd3-63455894d984
+
+	measure 'PY Net Sales - Selected Quarter' =
+			
+			VAR _SelectedQuarter = [Selected Quarter]
+			
+			VAR _PYDates =
+			    CALCULATETABLE(
+			        VALUES(DIM_DAY[PY_DATE]),
+			        FILTER(
+			            ALL(DIM_QUARTER),
+			            DIM_QUARTER[Quarter Selector] = _SelectedQuarter
+			        )
+			    )
+			
+			RETURN
+			    CALCULATE(
+			        [Net Sales],
+			        REMOVEFILTERS(DIM_DAY),
+			        REMOVEFILTERS(DIM_QUARTER),
+			        TREATAS(
+			            _PYDates,
+			            DIM_DAY[CALENDAR_DT]
+			        )
+			    )
+		lineageTag: a1f918c6-60d2-445e-ab3b-2816a87acc19
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PY Units Sold - Selected Quarter' =
+			
+			VAR _SelectedQuarter = [Selected Quarter]
+			
+			VAR _PYDates =
+			    CALCULATETABLE(
+			        VALUES(DIM_DAY[PY_DATE]),
+			        FILTER(
+			            ALL(DIM_QUARTER),
+			            DIM_QUARTER[Quarter Selector] = _SelectedQuarter
+			        )
+			    )
+			
+			RETURN
+			    CALCULATE(
+			        [Units Sold],
+			        REMOVEFILTERS(DIM_DAY),
+			        REMOVEFILTERS(DIM_QUARTER),
+			        TREATAS(
+			            _PYDates,
+			            DIM_DAY[CALENDAR_DT]
+			        )
+			    )
+		lineageTag: 927b4964-23da-4603-a70c-8d91c766656a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PY Transaction Count - Selected Quarter' =
+			
+			VAR _SelectedQuarter = [Selected Quarter]
+			
+			VAR _PYDates =
+			    CALCULATETABLE(
+			        VALUES(DIM_DAY[PY_DATE]),
+			        FILTER(
+			            ALL(DIM_QUARTER),
+			            DIM_QUARTER[Quarter Selector] = _SelectedQuarter
+			        )
+			    )
+			
+			RETURN
+			    CALCULATE(
+			        [Transaction Count],
+			        REMOVEFILTERS(DIM_DAY),
+			        REMOVEFILTERS(DIM_QUARTER),
+			        TREATAS(
+			            _PYDates,
+			            DIM_DAY[CALENDAR_DT]
+			        )
+			    )
+		formatString: 0
+		lineageTag: 45b66680-524f-4fa3-9476-2b4fad6a6159
+
+	measure 'PY ABV - Selected Quarter' =
+			
+			VAR _SelectedQuarter = [Selected Quarter]
+			
+			VAR _PYDates =
+			    CALCULATETABLE(
+			        VALUES(DIM_DAY[PY_DATE]),
+			        FILTER(
+			            ALL(DIM_QUARTER),
+			            DIM_QUARTER[Quarter Selector] = _SelectedQuarter
+			        )
+			    )
+			
+			RETURN
+			    CALCULATE(
+			        [ABV],
+			        REMOVEFILTERS(DIM_DAY),
+			        REMOVEFILTERS(DIM_QUARTER),
+			        TREATAS(
+			            _PYDates,
+			            DIM_DAY[CALENDAR_DT]
+			        )
+			    )
+		lineageTag: a9263a3a-8edf-42b7-a605-a64db1c8f15e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PY Discount - Selected Quarter' =
+			
+			VAR _SelectedQuarter = [Selected Quarter]
+			
+			VAR _PYDates =
+			    CALCULATETABLE(
+			        VALUES(DIM_DAY[PY_DATE]),
+			        FILTER(
+			            ALL(DIM_QUARTER),
+			            DIM_QUARTER[Quarter Selector] = _SelectedQuarter
+			        )
+			    )
+			
+			RETURN
+			    CALCULATE(
+			        [Discount %],
+			        REMOVEFILTERS(DIM_DAY),
+			        REMOVEFILTERS(DIM_QUARTER),
+			        TREATAS(
+			            _PYDates,
+			            DIM_DAY[CALENDAR_DT]
+			        )
+			    )
+		lineageTag: fc78bf2a-7a37-4810-98fa-e18b8b990147
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Sales YoY%' =
+			
+			DIVIDE(
+			    [Card CY Net Sales] - [Card PY Net Sales],
+			    [Card PY Net Sales]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e8e4c65b-3140-4b6c-b993-532cf97a5625
+
+	measure 'Units Sold YoY%' =
+			
+			DIVIDE(
+			    [Card CY Units Sold] - [Card PY Units Sold],
+			    [Card PY Units Sold]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 50723678-7138-4141-8a31-a08c1a98476c
+
+	measure 'Transaction Count YoY%' =
+			
+			DIVIDE(
+			    [Card CY Transaction Count] - [Card PY Transaction Count],
+			    [Card PY Transaction Count]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5d4c25e5-2671-4f5b-9ae5-d1f376a5bed4
+
+	measure 'ABV YoY%' =
+			
+			DIVIDE(
+			    [Card CY ABV] - [Card PY ABV],
+			    [Card PY ABV]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d9527536-5b39-4c18-bd58-88f4cbd6b5c7
+
+	measure 'Discount YoY%' =
+			
+			DIVIDE(
+			    [Card CY Discount] - [Card PY Discount],
+			    [Card PY Discount]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: eaf4f4da-f932-4f17-aa8d-1ebf6eb7ddfb
+
+	measure 'Net Sales CY Running Total' =
+			
+			VAR _SelectedQuarter = [Selected Quarter]
+			VAR _QuarterStart =
+			    CALCULATE(
+			        MIN(DIM_DAY[CALENDAR_DT]),
+			        REMOVEFILTERS(DIM_DAY),
+			        FILTER(
+			            ALL(DIM_QUARTER),
+			            DIM_QUARTER[Quarter Selector] = _SelectedQuarter
+			        )
+			    )
+			VAR _DayNumber = MAX(DIM_DAY[Day of Quarter Number])
+			VAR _AxisDate = _QuarterStart + _DayNumber - 1
+			VAR _LatestDate = [Latest Sales Date]
+			
+			RETURN
+			    IF(
+			        ISBLANK(_SelectedQuarter)
+			            || ISBLANK(_DayNumber)
+			            || _AxisDate > _LatestDate,
+			        BLANK(),
+			        CALCULATE(
+			            [Net Sales],
+			            REMOVEFILTERS(DIM_DAY),
+			            FILTER(
+			                ALL(DIM_DAY),
+			                DIM_DAY[CALENDAR_DT] >= _QuarterStart
+			                    && DIM_DAY[CALENDAR_DT] <= _AxisDate
+			            ),
+			            FILTER(
+			                ALL(DIM_QUARTER),
+			                DIM_QUARTER[Quarter Selector] = _SelectedQuarter
+			            )
+			        )
+			    )
+		lineageTag: f64d090c-c32e-458d-9e37-7cbfe3b00a9c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Sales PY Running Total' =
+			
+			VAR _SelectedQuarter = [Selected Quarter]
+			VAR _QuarterStart =
+			    CALCULATE(
+			        MIN(DIM_DAY[CALENDAR_DT]),
+			        REMOVEFILTERS(DIM_DAY),
+			        FILTER(
+			            ALL(DIM_QUARTER),
+			            DIM_QUARTER[Quarter Selector] = _SelectedQuarter
+			        )
+			    )
+			VAR _DayNumber = MAX(DIM_DAY[Day of Quarter Number])
+			VAR _AxisDate = _QuarterStart + _DayNumber - 1
+			VAR _LatestDate = [Latest Sales Date]
+			VAR _EndDate = MIN(_AxisDate, _LatestDate)
+			
+			VAR _CurrentDates =
+			    FILTER(
+			        ALL(DIM_DAY),
+			        DIM_DAY[CALENDAR_DT] >= _QuarterStart
+			            && DIM_DAY[CALENDAR_DT] <= _EndDate
+			    )
+			
+			VAR _PYDates =
+			    SELECTCOLUMNS(
+			        FILTER(
+			            _CurrentDates,
+			            NOT ISBLANK(DIM_DAY[PY_DATE])
+			        ),
+			        "PYDate", DIM_DAY[PY_DATE]
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(_SelectedQuarter)
+			            || ISBLANK(_DayNumber)
+			            || _AxisDate > _LatestDate,
+			        BLANK(),
+			        CALCULATE(
+			            [Net Sales],
+			            REMOVEFILTERS(DIM_DAY),
+			            REMOVEFILTERS(DIM_QUARTER),
+			            TREATAS(
+			                _PYDates,
+			                DIM_DAY[CALENDAR_DT]
+			            )
+			        )
+			    )
+		lineageTag: 6b063edf-db1a-4b06-92a4-b83d32924ae8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Units CY Running Total' =
+			
+			VAR _SelectedQuarter = [Selected Quarter]
+			VAR _QuarterStart =
+			    CALCULATE(
+			        MIN(DIM_DAY[CALENDAR_DT]),
+			        REMOVEFILTERS(DIM_DAY),
+			        FILTER(
+			            ALL(DIM_QUARTER),
+			            DIM_QUARTER[Quarter Selector] = _SelectedQuarter
+			        )
+			    )
+			VAR _DayNumber = MAX(DIM_DAY[Day of Quarter Number])
+			VAR _AxisDate = _QuarterStart + _DayNumber - 1
+			VAR _LatestDate = [Latest Sales Date]
+			
+			RETURN
+			    IF(
+			        ISBLANK(_SelectedQuarter)
+			            || ISBLANK(_DayNumber)
+			            || _AxisDate > _LatestDate,
+			        BLANK(),
+			        CALCULATE(
+			            [Units Sold],
+			            REMOVEFILTERS(DIM_DAY),
+			            FILTER(
+			                ALL(DIM_DAY),
+			                DIM_DAY[CALENDAR_DT] >= _QuarterStart
+			                    && DIM_DAY[CALENDAR_DT] <= _AxisDate
+			            ),
+			            FILTER(
+			                ALL(DIM_QUARTER),
+			                DIM_QUARTER[Quarter Selector] = _SelectedQuarter
+			            )
+			        )
+			    )
+		lineageTag: 56f51498-d773-468f-96a7-87eb34edc72d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Units PY Running Total' =
+			
+			VAR _SelectedQuarter = [Selected Quarter]
+			VAR _QuarterStart =
+			    CALCULATE(
+			        MIN(DIM_DAY[CALENDAR_DT]),
+			        REMOVEFILTERS(DIM_DAY),
+			        FILTER(
+			            ALL(DIM_QUARTER),
+			            DIM_QUARTER[Quarter Selector] = _SelectedQuarter
+			        )
+			    )
+			VAR _DayNumber = MAX(DIM_DAY[Day of Quarter Number])
+			VAR _AxisDate = _QuarterStart + _DayNumber - 1
+			VAR _LatestDate = [Latest Sales Date]
+			VAR _EndDate = MIN(_AxisDate, _LatestDate)
+			
+			VAR _CurrentDates =
+			    FILTER(
+			        ALL(DIM_DAY),
+			        DIM_DAY[CALENDAR_DT] >= _QuarterStart
+			            && DIM_DAY[CALENDAR_DT] <= _EndDate
+			    )
+			
+			VAR _PYDates =
+			    SELECTCOLUMNS(
+			        FILTER(
+			            _CurrentDates,
+			            NOT ISBLANK(DIM_DAY[PY_DATE])
+			        ),
+			        "PYDate", DIM_DAY[PY_DATE]
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(_SelectedQuarter)
+			            || ISBLANK(_DayNumber)
+			            || _AxisDate > _LatestDate,
+			        BLANK(),
+			        CALCULATE(
+			            [Units Sold],
+			            REMOVEFILTERS(DIM_DAY),
+			            REMOVEFILTERS(DIM_QUARTER),
+			            TREATAS(
+			                _PYDates,
+			                DIM_DAY[CALENDAR_DT]
+			            )
+			        )
+			    )
+		lineageTag: 9dcffea2-6901-42d1-a2a5-90f5b376d31a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Show Quarter Dates' =
+			
+			VAR SelectedQuarter =
+			    SELECTEDVALUE (
+			        'Quarter Selector Table'[QUARTER_KY]
+			    )
+			
+			VAR QuarterMatches =
+			    CALCULATE (
+			        COUNTROWS ( 'DIM_DAY' ),
+			        TREATAS (
+			            { SelectedQuarter },
+			            'DIM_QUARTER'[QUARTER_KY]
+			        )
+			    )
+			
+			RETURN
+			    IF ( QuarterMatches > 0, 1, 0 )
+		formatString: 0
+		lineageTag: eb57a422-86bc-4eed-8a75-ddb73d50e92c
+
+	measure 'CY Value' =
+			
+			VAR SelectedQuarter =
+			    SELECTEDVALUE (
+			        'Quarter Selector Table'[QUARTER_KY]
+			    )
+			
+			RETURN
+			CALCULATE (
+			    [Net Sales],
+			    TREATAS (
+			        { SelectedQuarter },
+			        'DIM_QUARTER'[QUARTER_KY]
+			    )
+			)
+		lineageTag: f775884c-08aa-4302-94a8-39e4535c3fe1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CY RunTotal' =
+			
+			VAR SelectedQuarter =
+			    SELECTEDVALUE (
+			        'Quarter Selector Table'[QUARTER_KY]
+			    )
+			
+			VAR CurrentDayNumber =
+			    CALCULATE (
+			        MAX ( 'DIM_DAY'[Day of Quarter Number] ),
+			        TREATAS (
+			            { SelectedQuarter },
+			            'DIM_QUARTER'[QUARTER_KY]
+			        )
+			    )
+			
+			RETURN
+			IF (
+			    ISBLANK ( SelectedQuarter )
+			        || ISBLANK ( CurrentDayNumber ),
+			    BLANK (),
+			    CALCULATE (
+			        [Net Sales],
+			
+			        REMOVEFILTERS ( 'DIM_DAY' ),
+			        REMOVEFILTERS ( 'DIM_WEEK' ),
+			        REMOVEFILTERS ( 'DIM_QUARTER' ),
+			
+			        TREATAS (
+			            { SelectedQuarter },
+			            'DIM_QUARTER'[QUARTER_KY]
+			        ),
+			
+			        FILTER (
+			            ALL ( 'DIM_DAY'[Day of Quarter Number] ),
+			            'DIM_DAY'[Day of Quarter Number]
+			                <= CurrentDayNumber
+			        )
+			    )
+			)
+		lineageTag: fa35e9c1-0558-47d0-b516-6016350f223e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PY RunTotal' =
+			
+			VAR PYQuarterKey =
+			    [PY Quarter Key]
+			
+			VAR CurrentDayNumber =
+			    MAX ( 'DIM_DAY'[Day of Quarter Number] )
+			
+			RETURN
+			IF (
+			    ISBLANK ( PYQuarterKey )
+			        || ISBLANK ( CurrentDayNumber ),
+			    BLANK (),
+			    CALCULATE (
+			        [Net Sales],
+			        REMOVEFILTERS ( 'DIM_DAY' ),
+			        REMOVEFILTERS ( 'DIM_WEEK' ),
+			        REMOVEFILTERS ( 'DIM_QUARTER' ),
+			        REMOVEFILTERS ( 'DIM_YEAR' ),
+			        TREATAS (
+			            { PYQuarterKey },
+			            'DIM_QUARTER'[QUARTER_KY]
+			        ),
+			        FILTER (
+			            ALL ( 'DIM_DAY'[Day of Quarter Number] ),
+			            'DIM_DAY'[Day of Quarter Number] <= CurrentDayNumber
+			        )
+			    )
+			)
+		lineageTag: 660e4220-4db6-42e1-90da-bf0872e578a4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PY Quarter Key' =
+			
+			VAR SelectedQuarter =
+			    SELECTEDVALUE (
+			        'Quarter Selector Table'[QUARTER_KY]
+			    )
+			
+			VAR CurrentQuarterNumber =
+			    LOOKUPVALUE (
+			        'DIM_QUARTER'[QUARTER_NUMBER],
+			        'DIM_QUARTER'[QUARTER_KY], SelectedQuarter
+			    )
+			
+			VAR CurrentYearKY =
+			    LOOKUPVALUE (
+			        'DIM_QUARTER'[YEAR_KY],
+			        'DIM_QUARTER'[QUARTER_KY], SelectedQuarter
+			    )
+			
+			VAR CurrentISOYear =
+			    LOOKUPVALUE (
+			        'DIM_YEAR'[ISO_YEAR_NUMBER],
+			        'DIM_YEAR'[YEAR_KY], CurrentYearKY
+			    )
+			
+			VAR PreviousYearKY =
+			    LOOKUPVALUE (
+			        'DIM_YEAR'[YEAR_KY],
+			        'DIM_YEAR'[ISO_YEAR_NUMBER], CurrentISOYear - 1
+			    )
+			
+			RETURN
+			CALCULATE (
+			    MAX ( 'DIM_QUARTER'[QUARTER_KY] ),
+			    REMOVEFILTERS ( 'DIM_QUARTER' ),
+			    REMOVEFILTERS ( 'DIM_YEAR' ),
+			    'DIM_QUARTER'[YEAR_KY] = PreviousYearKY,
+			    'DIM_QUARTER'[QUARTER_NUMBER] = CurrentQuarterNumber
+			)
+		lineageTag: ee8d5c06-8003-459a-b31e-0aef63d85203
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PY Value' =
+			
+			VAR PYQuarterKey =
+			    [PY Quarter Key]
+			
+			VAR CurrentDayNumber =
+			    MAX ( 'DIM_DAY'[Day of Quarter Number] )
+			
+			RETURN
+			IF (
+			    ISBLANK ( PYQuarterKey )
+			        || ISBLANK ( CurrentDayNumber ),
+			    BLANK (),
+			    CALCULATE (
+			        [Net Sales],
+			        REMOVEFILTERS ( 'DIM_DAY' ),
+			        REMOVEFILTERS ( 'DIM_WEEK' ),
+			        REMOVEFILTERS ( 'DIM_QUARTER' ),
+			        REMOVEFILTERS ( 'DIM_YEAR' ),
+			        TREATAS (
+			            { PYQuarterKey },
+			            'DIM_QUARTER'[QUARTER_KY]
+			        ),
+			        TREATAS (
+			            { CurrentDayNumber },
+			            'DIM_DAY'[Day of Quarter Number]
+			        )
+			    )
+			)
+		lineageTag: 79316b43-5edf-4df9-8272-9b4958859248
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY% rt' =
+			
+			DIVIDE (
+			    [CY RunTotal] - [PY RunTotal],
+			    [PY RunTotal]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: bacb1ef0-5998-4afe-ac52-cb1aa1c11ea0
+
+	measure 'YoY Color rt' =
+			
+			SWITCH (
+			    TRUE (),
+			    [YoY% RT] > 0, "#008000",
+			    [YoY% rt] < 0, "#FF0000",
+			    "#808080"
+			)
+		lineageTag: bae460c9-c0d9-475b-894f-fc774ccefe45
+
+	measure 'CY Units Sold' =
+			
+			VAR SelectedQuarter =
+			    SELECTEDVALUE (
+			        'Quarter Selector Table'[QUARTER_KY]
+			    )
+			
+			RETURN
+			CALCULATE (
+			    [Units Sold],
+			    TREATAS (
+			        { SelectedQuarter },
+			        'DIM_QUARTER'[QUARTER_KY]
+			    )
+			)
+		lineageTag: 9ab390fc-816f-42e5-9dab-674f7ecd9f59
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CY Units RunTotal' =
+			
+			VAR SelectedQuarter =
+			    SELECTEDVALUE (
+			        'Quarter Selector Table'[QUARTER_KY]
+			    )
+			
+			VAR CurrentDayNumber =
+			    CALCULATE (
+			        MAX ( 'DIM_DAY'[Day of Quarter Number] ),
+			        TREATAS (
+			            { SelectedQuarter },
+			            'DIM_QUARTER'[QUARTER_KY]
+			        )
+			    )
+			
+			RETURN
+			IF (
+			    ISBLANK ( SelectedQuarter )
+			        || ISBLANK ( CurrentDayNumber ),
+			    BLANK (),
+			    CALCULATE (
+			        [Units Sold],
+			        REMOVEFILTERS ( 'DIM_DAY' ),
+			        REMOVEFILTERS ( 'DIM_WEEK' ),
+			        REMOVEFILTERS ( 'DIM_QUARTER' ),
+			        TREATAS (
+			            { SelectedQuarter },
+			            'DIM_QUARTER'[QUARTER_KY]
+			        ),
+			        FILTER (
+			            ALL ( 'DIM_DAY'[Day of Quarter Number] ),
+			            'DIM_DAY'[Day of Quarter Number]
+			                <= CurrentDayNumber
+			        )
+			    )
+			)
+		lineageTag: b8b3a5a6-0a50-49c3-9d7e-50d241e27100
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PY Units Sold Value' =
+			
+			VAR PYQuarterKey =
+			    [PY Quarter Key]
+			
+			VAR CurrentDayNumber =
+			    MAX ( 'DIM_DAY'[Day of Quarter Number] )
+			
+			RETURN
+			IF (
+			    ISBLANK ( PYQuarterKey )
+			        || ISBLANK ( CurrentDayNumber ),
+			    BLANK (),
+			    CALCULATE (
+			        [Units Sold],
+			        REMOVEFILTERS ( 'DIM_DAY' ),
+			        REMOVEFILTERS ( 'DIM_WEEK' ),
+			        REMOVEFILTERS ( 'DIM_QUARTER' ),
+			        REMOVEFILTERS ( 'DIM_YEAR' ),
+			        TREATAS (
+			            { PYQuarterKey },
+			            'DIM_QUARTER'[QUARTER_KY]
+			        ),
+			        TREATAS (
+			            { CurrentDayNumber },
+			            'DIM_DAY'[Day of Quarter Number]
+			        )
+			    )
+			)
+		lineageTag: 13602a2a-e2b3-4c4b-be35-f4dd35f96264
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PY Units RunTotal' =
+			
+			VAR PYQuarterKey =
+			    [PY Quarter Key]
+			
+			VAR CurrentDayNumber =
+			    MAX ( 'DIM_DAY'[Day of Quarter Number] )
+			
+			RETURN
+			IF (
+			    ISBLANK ( PYQuarterKey )
+			        || ISBLANK ( CurrentDayNumber ),
+			    BLANK (),
+			    CALCULATE (
+			        [Units Sold],
+			        REMOVEFILTERS ( 'DIM_DAY' ),
+			        REMOVEFILTERS ( 'DIM_WEEK' ),
+			        REMOVEFILTERS ( 'DIM_QUARTER' ),
+			        REMOVEFILTERS ( 'DIM_YEAR' ),
+			        TREATAS (
+			            { PYQuarterKey },
+			            'DIM_QUARTER'[QUARTER_KY]
+			        ),
+			        FILTER (
+			            ALL ( 'DIM_DAY'[Day of Quarter Number] ),
+			            'DIM_DAY'[Day of Quarter Number]
+			                <= CurrentDayNumber
+			        )
+			    )
+			)
+		lineageTag: aa8c9157-004d-4889-bc83-e9ac50224644
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY% Units RT' =
+			
+			DIVIDE (
+			    [CY Units RunTotal] - [PY Units RunTotal],
+			    [PY Units RunTotal]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9368050a-bdd9-4376-aa6a-a80bb1a178aa
+
+	measure 'YoY Units Color' =
+			
+			SWITCH (
+			    TRUE (),
+			    [YoY% Units RT] > 0, "#008000",
+			    [YoY% Units RT] < 0, "#FF0000",
+			    "#808080"
+			)
+		lineageTag: bc45b38f-ced5-45de-b05e-c59ab63d44e2
+
+	measure 'Latest Data Date' =
+			
+			VAR SelectedQuarter =
+			    SELECTEDVALUE (
+			        'Quarter Selector Table'[QUARTER_KY]
+			    )
+			
+			RETURN
+			CALCULATE (
+			    MAX ( 'DIM_DAY'[CALENDAR_DT] ),
+			
+			    REMOVEFILTERS ( 'DIM_DAY' ),
+			    REMOVEFILTERS ( 'DIM_WEEK' ),
+			    REMOVEFILTERS ( 'DIM_QUARTER' ),
+			    REMOVEFILTERS ( 'DIM_YEAR' ),
+			
+			    TREATAS (
+			        { SelectedQuarter },
+			        'DIM_QUARTER'[QUARTER_KY]
+			    ),
+			
+			    FILTER (
+			        ALL ( 'DIM_DAY'[CALENDAR_DT] ),
+			        CALCULATE (
+			            COUNTROWS ( 'FCT_SALES' )
+			        ) > 0
+			    )
+			)
+		formatString: General Date
+		lineageTag: 12c9a834-bece-41c4-b448-098c94ff4f2f
+
+	measure 'Show Dates Through Latest Data' =
+			
+			VAR LatestDate =
+			    [Latest Data Date]
+			
+			VAR CurrentDate =
+			    MAX ( 'DIM_DAY'[CALENDAR_DT] )
+			
+			RETURN
+			IF (
+			    NOT ISBLANK ( LatestDate )
+			        && CurrentDate <= LatestDate,
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: 3cef77e1-4e4d-4100-a76f-0192b40b77bd
+
+	measure 'Show Line Chart Through Latest Data' =
+			
+			VAR LatestDate =
+			    [Latest Data Date]
+			
+			VAR LatestDayNumber =
+			    CALCULATE (
+			        MAX ( 'DIM_DAY'[Day of Quarter Number] ),
+			        REMOVEFILTERS ( 'DIM_DAY' ),
+			        REMOVEFILTERS ( 'DIM_WEEK' ),
+			        REMOVEFILTERS ( 'DIM_QUARTER' ),
+			        REMOVEFILTERS ( 'DIM_YEAR' ),
+			        TREATAS (
+			            {
+			                SELECTEDVALUE (
+			                    'Quarter Selector Table'[QUARTER_KY]
+			                )
+			            },
+			            'DIM_QUARTER'[QUARTER_KY]
+			        ),
+			        'DIM_DAY'[CALENDAR_DT] = LatestDate
+			    )
+			
+			VAR CurrentDayNumber =
+			    MAX ( 'DIM_DAY'[Day of Quarter Number] )
+			
+			RETURN
+			IF (
+			    NOT ISBLANK ( LatestDayNumber )
+			        && CurrentDayNumber <= LatestDayNumber,
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: 684172df-f8db-44bc-be4c-183464e09035
+
+	measure 'Latest Available Day Number' =
+			
+			VAR SelectedQuarter =
+			    SELECTEDVALUE (
+			        'Quarter Selector Table'[QUARTER_KY]
+			    )
+			VAR QuarterEndDate =
+			    CALCULATE (
+			        MAX ( 'DIM_DAY'[CALENDAR_DT] ),
+			        REMOVEFILTERS ( 'DIM_DAY' ),
+			        REMOVEFILTERS ( 'DIM_WEEK' ),
+			        REMOVEFILTERS ( 'DIM_QUARTER' ),
+			        REMOVEFILTERS ( 'DIM_YEAR' ),
+			        TREATAS (
+			            { SelectedQuarter },
+			            'DIM_QUARTER'[QUARTER_KY]
+			        )
+			    )
+			VAR LatestDate =
+			    [Latest Data Date]
+			RETURN
+			IF (
+			    ISBLANK ( SelectedQuarter ),
+			    BLANK (),
+			    IF (
+			        LatestDate >= QuarterEndDate,
+			        CALCULATE (
+			            MAX ( 'DIM_DAY'[Day of Quarter Number] ),
+			            REMOVEFILTERS ( 'DIM_DAY' ),
+			            REMOVEFILTERS ( 'DIM_WEEK' ),
+			            REMOVEFILTERS ( 'DIM_QUARTER' ),
+			            REMOVEFILTERS ( 'DIM_YEAR' ),
+			            TREATAS (
+			                { SelectedQuarter },
+			                'DIM_QUARTER'[QUARTER_KY]
+			            )
+			        ),
+			        CALCULATE (
+			            MAX ( 'DIM_DAY'[Day of Quarter Number] ),
+			            REMOVEFILTERS ( 'DIM_DAY' ),
+			            REMOVEFILTERS ( 'DIM_WEEK' ),
+			            REMOVEFILTERS ( 'DIM_QUARTER' ),
+			            REMOVEFILTERS ( 'DIM_YEAR' ),
+			            TREATAS (
+			                { SelectedQuarter },
+			                'DIM_QUARTER'[QUARTER_KY]
+			            ),
+			            'DIM_DAY'[CALENDAR_DT] = LatestDate
+			        )
+			    )
+			)
+		formatString: 0
+		lineageTag: 56ffc9bf-1648-496c-906a-0c4693fb8853
+
+	measure 'Card PY Net Sales' =
+			
+			VAR PYQuarterKey =
+			    [PY Quarter Key]
+			
+			VAR LatestDay =
+			    [Latest Available Day Number]
+			
+			RETURN
+			IF (
+			    ISBLANK ( PYQuarterKey )
+			        || ISBLANK ( LatestDay ),
+			    BLANK (),
+			    CALCULATE (
+			        [Net Sales],
+			        REMOVEFILTERS ( 'DIM_DAY' ),
+			        REMOVEFILTERS ( 'DIM_WEEK' ),
+			        REMOVEFILTERS ( 'DIM_QUARTER' ),
+			        REMOVEFILTERS ( 'DIM_YEAR' ),
+			        TREATAS (
+			            { PYQuarterKey },
+			            'DIM_QUARTER'[QUARTER_KY]
+			        ),
+			        FILTER (
+			            ALL ( 'DIM_DAY'[Day of Quarter Number] ),
+			            'DIM_DAY'[Day of Quarter Number] <= LatestDay
+			        )
+			    )
+			)
+		lineageTag: 094a455d-8b9f-4beb-82dc-91d9e68c784c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Card PY Units Sold' =
+			
+			VAR PYQuarterKey =
+			    [PY Quarter Key]
+			
+			VAR LatestDay =
+			    [Latest Available Day Number]
+			
+			RETURN
+			IF (
+			    ISBLANK ( PYQuarterKey )
+			        || ISBLANK ( LatestDay ),
+			    BLANK (),
+			    CALCULATE (
+			        [Units Sold],
+			        REMOVEFILTERS ( 'DIM_DAY' ),
+			        REMOVEFILTERS ( 'DIM_WEEK' ),
+			        REMOVEFILTERS ( 'DIM_QUARTER' ),
+			        REMOVEFILTERS ( 'DIM_YEAR' ),
+			        TREATAS (
+			            { PYQuarterKey },
+			            'DIM_QUARTER'[QUARTER_KY]
+			        ),
+			        FILTER (
+			            ALL ( 'DIM_DAY'[Day of Quarter Number] ),
+			            'DIM_DAY'[Day of Quarter Number] <= LatestDay
+			        )
+			    )
+			)
+		lineageTag: 8fde8a5b-8c23-4fd3-bd66-fd392d1c770f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Card PY Transaction Count' =
+			
+			VAR PYQuarterKey =
+			    [PY Quarter Key]
+			
+			VAR LatestDay =
+			    [Latest Available Day Number]
+			
+			RETURN
+			IF (
+			    ISBLANK ( PYQuarterKey )
+			        || ISBLANK ( LatestDay ),
+			    BLANK (),
+			    CALCULATE (
+			        [Transaction Count],
+			        REMOVEFILTERS ( 'DIM_DAY' ),
+			        REMOVEFILTERS ( 'DIM_WEEK' ),
+			        REMOVEFILTERS ( 'DIM_QUARTER' ),
+			        REMOVEFILTERS ( 'DIM_YEAR' ),
+			        TREATAS (
+			            { PYQuarterKey },
+			            'DIM_QUARTER'[QUARTER_KY]
+			        ),
+			        FILTER (
+			            ALL ( 'DIM_DAY'[Day of Quarter Number] ),
+			            'DIM_DAY'[Day of Quarter Number] <= LatestDay
+			        )
+			    )
+			)
+		formatString: 0
+		lineageTag: cef28d87-255c-48eb-90dd-c5b4b1404a64
+
+	measure 'Card PY ABV' =
+			
+			VAR PYQuarterKey =
+			    [PY Quarter Key]
+			
+			VAR LatestDay =
+			    [Latest Available Day Number]
+			
+			RETURN
+			IF (
+			    ISBLANK ( PYQuarterKey )
+			        || ISBLANK ( LatestDay ),
+			    BLANK (),
+			    CALCULATE (
+			        [ABV],
+			        REMOVEFILTERS ( 'DIM_DAY' ),
+			        REMOVEFILTERS ( 'DIM_WEEK' ),
+			        REMOVEFILTERS ( 'DIM_QUARTER' ),
+			        REMOVEFILTERS ( 'DIM_YEAR' ),
+			        TREATAS (
+			            { PYQuarterKey },
+			            'DIM_QUARTER'[QUARTER_KY]
+			        ),
+			        FILTER (
+			            ALL ( 'DIM_DAY'[Day of Quarter Number] ),
+			            'DIM_DAY'[Day of Quarter Number] <= LatestDay
+			        )
+			    )
+			)
+		lineageTag: d3b09688-8822-40c0-8d71-7e7a5c7c7825
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Card PY Discount' =
+			
+			VAR PYQuarterKey =
+			    [PY Quarter Key]
+			
+			VAR LatestDay =
+			    [Latest Available Day Number]
+			
+			RETURN
+			IF (
+			    ISBLANK ( PYQuarterKey )
+			        || ISBLANK ( LatestDay ),
+			    BLANK (),
+			    CALCULATE (
+			        [Discount %],
+			        REMOVEFILTERS ( 'DIM_DAY' ),
+			        REMOVEFILTERS ( 'DIM_WEEK' ),
+			        REMOVEFILTERS ( 'DIM_QUARTER' ),
+			        REMOVEFILTERS ( 'DIM_YEAR' ),
+			        TREATAS (
+			            { PYQuarterKey },
+			            'DIM_QUARTER'[QUARTER_KY]
+			        ),
+			        FILTER (
+			            ALL ( 'DIM_DAY'[Day of Quarter Number] ),
+			            'DIM_DAY'[Day of Quarter Number] <= LatestDay
+			        )
+			    )
+			)
+		lineageTag: 426d1588-5fa5-47a0-a69a-c0c6a657fdac
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Card CY Net Sales' =
+			
+			VAR SelectedQuarter =
+			    SELECTEDVALUE ( 'Quarter Selector Table'[QUARTER_KY] )
+			VAR LatestDay =
+			    [Latest Available Day Number]
+			RETURN
+			IF (
+			    ISBLANK ( SelectedQuarter ) || ISBLANK ( LatestDay ),
+			    BLANK (),
+			    CALCULATE (
+			        [Net Sales],
+			        REMOVEFILTERS ( 'DIM_DAY' ),
+			        REMOVEFILTERS ( 'DIM_WEEK' ),
+			        REMOVEFILTERS ( 'DIM_QUARTER' ),
+			        REMOVEFILTERS ( 'DIM_YEAR' ),
+			        TREATAS ( { SelectedQuarter }, 'DIM_QUARTER'[QUARTER_KY] ),
+			        FILTER (
+			            ALL ( 'DIM_DAY'[Day of Quarter Number] ),
+			            'DIM_DAY'[Day of Quarter Number] <= LatestDay
+			        )
+			    )
+			)
+		lineageTag: b6cb5943-29d2-4202-89b2-3d9d25791dfc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Card CY Units Sold' =
+			
+			VAR SelectedQuarter =
+			    SELECTEDVALUE ( 'Quarter Selector Table'[QUARTER_KY] )
+			VAR LatestDay =
+			    [Latest Available Day Number]
+			RETURN
+			IF (
+			    ISBLANK ( SelectedQuarter ) || ISBLANK ( LatestDay ),
+			    BLANK (),
+			    CALCULATE (
+			        [Units Sold],
+			        REMOVEFILTERS ( 'DIM_DAY' ),
+			        REMOVEFILTERS ( 'DIM_WEEK' ),
+			        REMOVEFILTERS ( 'DIM_QUARTER' ),
+			        REMOVEFILTERS ( 'DIM_YEAR' ),
+			        TREATAS ( { SelectedQuarter }, 'DIM_QUARTER'[QUARTER_KY] ),
+			        FILTER (
+			            ALL ( 'DIM_DAY'[Day of Quarter Number] ),
+			            'DIM_DAY'[Day of Quarter Number] <= LatestDay
+			        )
+			    )
+			)
+		lineageTag: 51d9908a-0ac9-496d-b090-135176110a5d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Card CY Transaction Count' =
+			
+			VAR SelectedQuarter =
+			    SELECTEDVALUE ( 'Quarter Selector Table'[QUARTER_KY] )
+			VAR LatestDay =
+			    [Latest Available Day Number]
+			RETURN
+			IF (
+			    ISBLANK ( SelectedQuarter ) || ISBLANK ( LatestDay ),
+			    BLANK (),
+			    CALCULATE (
+			        [Transaction Count],
+			        REMOVEFILTERS ( 'DIM_DAY' ),
+			        REMOVEFILTERS ( 'DIM_WEEK' ),
+			        REMOVEFILTERS ( 'DIM_QUARTER' ),
+			        REMOVEFILTERS ( 'DIM_YEAR' ),
+			        TREATAS ( { SelectedQuarter }, 'DIM_QUARTER'[QUARTER_KY] ),
+			        FILTER (
+			            ALL ( 'DIM_DAY'[Day of Quarter Number] ),
+			            'DIM_DAY'[Day of Quarter Number] <= LatestDay
+			        )
+			    )
+			)
+		formatString: 0
+		lineageTag: 4d9847a8-6238-4235-b824-173dd19efde4
+
+	measure 'Card CY ABV' =
+			
+			VAR SelectedQuarter =
+			    SELECTEDVALUE ( 'Quarter Selector Table'[QUARTER_KY] )
+			VAR LatestDay =
+			    [Latest Available Day Number]
+			RETURN
+			IF (
+			    ISBLANK ( SelectedQuarter ) || ISBLANK ( LatestDay ),
+			    BLANK (),
+			    CALCULATE (
+			        [ABV],
+			        REMOVEFILTERS ( 'DIM_DAY' ),
+			        REMOVEFILTERS ( 'DIM_WEEK' ),
+			        REMOVEFILTERS ( 'DIM_QUARTER' ),
+			        REMOVEFILTERS ( 'DIM_YEAR' ),
+			        TREATAS ( { SelectedQuarter }, 'DIM_QUARTER'[QUARTER_KY] ),
+			        FILTER (
+			            ALL ( 'DIM_DAY'[Day of Quarter Number] ),
+			            'DIM_DAY'[Day of Quarter Number] <= LatestDay
+			        )
+			    )
+			)
+		lineageTag: a16b8251-dc6c-4187-adce-966a17936f19
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Card CY Discount' =
+			
+			VAR SelectedQuarter =
+			    SELECTEDVALUE (
+			        'Quarter Selector Table'[QUARTER_KY]
+			    )
+			VAR LatestDay =
+			    [Latest Available Day Number]
+			RETURN
+			IF (
+			    ISBLANK ( SelectedQuarter )
+			        || ISBLANK ( LatestDay ),
+			    BLANK (),
+			    CALCULATE (
+			        [Discount %],
+			        REMOVEFILTERS ( 'DIM_DAY' ),
+			        REMOVEFILTERS ( 'DIM_WEEK' ),
+			        REMOVEFILTERS ( 'DIM_QUARTER' ),
+			        REMOVEFILTERS ( 'DIM_YEAR' ),
+			        TREATAS (
+			            { SelectedQuarter },
+			            'DIM_QUARTER'[QUARTER_KY]
+			        ),
+			        FILTER (
+			            ALL ( 'DIM_DAY'[Day of Quarter Number] ),
+			            'DIM_DAY'[Day of Quarter Number] <= LatestDay
+			        )
+			    )
+			)
+		lineageTag: 590b9c5c-d877-4718-8cd0-8eea41ab4355
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Quarter Name'
+		lineageTag: bf9a2ab3-e279-47d2-9e10-565961338d20
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter Name]
+		sortByColumn: 'Quarter Selector'
+
+		annotation SummarizationSetBy = Automatic
+
+	column YEAR_KY
+		lineageTag: 9e550f9d-2e0b-4c31-95f7-8a134e3be192
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [YEAR_KY]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUARTER_KY
+		lineageTag: 79b78572-e531-499d-b0c2-47cb896f49fa
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [QUARTER_KY]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Quarter Selector'
+		lineageTag: 10739e6c-7963-4c96-b5c8-d953a2529c7d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quarter Selector]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Quarter Selector Table' = calculated
+		mode: import
+		source =
+				
+				SELECTCOLUMNS(
+				    DIM_QUARTER,
+				    "Quarter Name", DIM_QUARTER[QUARTER_NAME],
+				    "YEAR_KY", DIM_QUARTER[YEAR_KY],
+				    "QUARTER_KY", DIM_QUARTER[QUARTER_KY],
+				    "Quarter Selector",
+				        DIM_QUARTER[YEAR_KY] * 10
+				        + DIM_QUARTER[QUARTER_KY]
+				)
+
+	annotation PBI_Id = d1f9bf643d17499c918989aa365f4062
+

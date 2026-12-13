@@ -1,0 +1,157 @@
+table DIM_DEPARTMENT
+	lineageTag: 49273ccc-4f27-4db3-9cb0-f8829cc44734
+
+	column DEPARTMENT_KY
+		dataType: double
+		lineageTag: 28f0b5cc-6bee-4bf2-91cd-f8d1b65bc3b9
+		summarizeBy: none
+		sourceColumn: DEPARTMENT_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DEPARTMENT_ID
+		dataType: double
+		lineageTag: 27ac463d-d2c1-4912-a2d0-b241f3138f29
+		summarizeBy: count
+		sourceColumn: DEPARTMENT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DEPARTMENT_NAME
+		dataType: string
+		lineageTag: b249393e-d723-4922-a1c6-9058b61f69a7
+		summarizeBy: none
+		sourceColumn: DEPARTMENT_NAME
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DEPARTMENT_MANAGER_NAME
+		dataType: string
+		lineageTag: 0c2cd081-b9e9-44e1-9296-394da063346a
+		summarizeBy: none
+		sourceColumn: DEPARTMENT_MANAGER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPANY_KY
+		dataType: double
+		lineageTag: 690a80e0-0272-4c96-bbf8-86c3fdc2e6b4
+		summarizeBy: none
+		sourceColumn: COMPANY_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REC_INS_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0e665af4-c091-4a73-886a-9060b43e89b1
+		summarizeBy: none
+		sourceColumn: REC_INS_TS
+
+		variation Variation
+			isDefault
+			relationship: a00a9c93-bfc7-497f-a3f9-ea6bcb88461b
+			defaultHierarchy: LocalDateTable_98a68450-c30b-4cc0-99a3-edc84d069b3f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_UPDT_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 29a53438-b21a-4086-a43a-86beb689a61a
+		summarizeBy: none
+		sourceColumn: REC_UPDT_TS
+
+		variation Variation
+			isDefault
+			relationship: 9755510e-6d72-4381-91c2-8310cad0c293
+			defaultHierarchy: LocalDateTable_44e983c9-6bff-41d5-988d-569bb0b76387.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SRC_SYS_CD
+		dataType: string
+		lineageTag: e97f50ab-ed79-4c98-a033-fd99add4a8cc
+		summarizeBy: none
+		sourceColumn: SRC_SYS_CD
+
+		annotation SummarizationSetBy = Automatic
+
+	column BATCH_ID
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ff134922-79c4-4b38-a02f-11f877dbd0d8
+		summarizeBy: none
+		sourceColumn: BATCH_ID
+
+		variation Variation
+			isDefault
+			relationship: ddf5b280-a552-4a26-b7d4-416e3a1d14f0
+			defaultHierarchy: LocalDateTable_81b7468e-d4f3-47c0-9874-99a869a06e7c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_FROM_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8b55dd09-ee95-4720-8700-06ea0da6246b
+		summarizeBy: none
+		sourceColumn: EFF_FROM_DATE
+
+		variation Variation
+			isDefault
+			relationship: fe838643-10e9-4cbc-a396-f26eba527682
+			defaultHierarchy: LocalDateTable_eab9da94-77cb-47ac-9a6e-2b059d24e721.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_TO_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b39cc9d2-e81e-4a15-9264-b4575f89064a
+		summarizeBy: none
+		sourceColumn: EFF_TO_DATE
+
+		variation Variation
+			isDefault
+			relationship: e8622709-2606-4b6d-b749-48658813b1b9
+			defaultHierarchy: LocalDateTable_e02fc96c-df97-4815-a03d-b3a27a81eb6a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CURR_FLG
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 42bb93b5-c255-4c4b-88d8-274f4bf7c8f1
+		summarizeBy: none
+		sourceColumn: CURR_FLG
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_DEPARTMENT = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("UWXSRSS-VJ54584.snowflakecomputing.com","MODULE2_ETL",[Implementation="2.0"]),
+				    MODULE2_ETL_Database = Source{[Name="MODULE2_ETL",Kind="Database"]}[Data],
+				    GOLD_Schema = MODULE2_ETL_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    DIM_DEPARTMENT_Table = GOLD_Schema{[Name="DIM_DEPARTMENT",Kind="Table"]}[Data]
+				in
+				    DIM_DEPARTMENT_Table
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,2512 @@
+# Validation of Report 2
+
+| Title | Definition |SQL Result (See Queries Below) | Power BI Result | Difference |  Status |
+|---|---|---|---|---|---|
+| T01 | Total Band A Count in 2026 Q3 |132 | 132 | 0 | PASSED✅|
+| T02 | Total Band B Count in 2026 Q3 |60 | 60 | 0 | PASSED✅ |
+| T03 | Total Band C Count in 2026 Q3 | 38 | 38 | 0 | PASSED✅ |
+| T04 [Details](#t01-04--bands-total-item-count) | Total Band D Count in 2026 Q3 | 20 | 20 | 0 | PASSED✅ |
+| T05 | Total Band A% in 2026 Q3 | 52.80% | 52.80% | 0 | PASSED✅ |
+| T06 | Total Band B% in 2026 Q3 |24% | 24% | 0 | PASSED✅ |
+| T07 | Total Band C% in 2026 Q3 |15.20% | 15.20% | 0 | PASSED✅ |
+| T08 [Details](#t05-08---bands-total-) | Total Band D% in 2026 Q3 |8% | 8% | 0 | PASSED✅ |
+| T09 | Total Band Count for Accessories in 2026 Q3 | A:47, B:15, C:8, D:2 | A:47, B:15, C:8, D:2 | 0,0,0,0 | PASSED✅ |
+| T10 | Total Band Count for Apparel in 2026 Q3 | A:50, B:21, C:13, D:8 | A:50, B:21, C:13, D:8 | 0,0,0,0 | PASSED✅ |
+| T11 [Details](#t09-11---departmentwise-band-item-count)| Total Band Count for Footwear in 2026 Q3 | A:46, B:20, C:10, D:10 | A:46, B:20, C:10, D:10 | 0,0,0,0 | PASSED✅ |
+| T12 | Total Band % for Accessories in 2026 Q3 | A:65.28%, B:20.83%, C:11.11%, D:2.78% | A:65.28%, B:20.83%, C:11.11%, D:2.78% | 0,0,0,0 | PASSED✅ |
+| T13 | Total Band % for Apparel in 2026 Q3 | A:54.35%, B:22.83%, C:14.13%, D:8.70% | A:54.35%, B:22.83%, C:14.13%, D:8.70% | 0,0,0,0|PASSED✅ |
+| T14 [Details](#t12-14---departmentwise-band-)| Total Band % for Footwear in 2026 Q3 | A:53.49%, B:23.26%, C:11.63%, D:11.63% | A:53.49%, B:23.26%, C:11.63%, D:11.63% | 0,0,0,0 | PASSED✅ |
+| T15 | Total Band Count for Bags in 2026 Q3 | A:30, B:8, C:4, D:2 |  A:30, B:8, C:4, D:2  | 0,0,0,0 | PASSED✅ |
+| T16 | Total Band Count for Causal Shoes in 2026 Q3 | A:29, B:10, C:5, D:5 |  A:29, B:10, C:5, D:5 | 0,0,0,0 | PASSED✅ |
+| T17 | Total Band Count for Formal Shoes in 2026 Q3 | A:19, B:8, C:5, D:5 | A:19, B:8, C:5, D:5 | 0,0,0,0 | PASSED✅ |
+| T18 | Total Band Count for Mens Wear in 2026 Q3 | A:19, B:11, C:6, D:3 |  A:19, B:11, C:6, D:3| 0,0,0,0 | PASSED✅ |
+| T19 | Total Band Count for Watches in 2026 Q3 | A:18, B:7, C:3, D:0 |  A:18, B:7, C:3, D:0 | 0,0,0,0 | PASSED✅ |
+| T20 [Details](#t15-20-classwise-band-count)| Total Band Count for Womens Wear in 2026 Q3 | A:31, B:11, C:6, D:5 | A:31, B:11, C:6, D:5 | 0,0,0,0 | PASSED✅ |
+| T21 | Total Band % for Bags in 2026 Q3 | A:68.18%, B:18.18%, C:9.09%, D:4.55% |A:68.18%, B:18.18%, C:9.09%, D:4.55% | 0,0,0,0 | PASSED✅ |
+| T22 | Total Band % for Casual Shoes in 2026 Q3 | A:59.18%, B:20.41%, C:10.20%, D:10.20% | A:59.18%, B:20.41%, C:10.20%, D:10.20%% | 0,0,0,0 | PASSED✅ |
+| T23 | Total Band % for Formal Shoes in 2026 Q3 | A:51.35%, B:21.62%, C:13.51%, D:13.51% | A:51.35%, B:21.62%, C:13.51%, D:13.51% | 0,0,0,0 | PASSED✅ |
+| T24 | Total Band % for Mens Wear in 2026 Q3 | A:48.72% , B:28.21%, C:15.38%, D:7.69%| A:48.72%, B:28.21%, C:15.38%, D:7.69%| 0,0,0,0 | PASSED✅ |
+| T25 | Total Band % for Watches in 2026 Q3 | A:64.29%, B: 25.00%, C:10.71%, D:0.00% | A:64.29%, B: 25.00%, C:10.71%, D:0.00%| 0,0,0,0 | PASSED✅ |
+| T26 [Details](#t21-26-classwise-band-)| Total Band % for Womens Wear in 2026 Q3 | A:58.49%, B:20.75%, C:11.32%, D:9.43% | A:58.49%, B:20.75%, C:11.32%, D:9.43%| 0,0,0,0 | PASSED✅ |
+| T27 | Total Band Count for Bagmati State in 2026 Q3 | A:132, B:60, C:38, D:20 | A:132, B:60, C:38, D:20  | 0,0,0,0 | PASSED✅ |
+| T28 | Total Band Count for Gandaki Province in 2026 Q3 | A:67, B:30, C:19, D:134 |  A:67, B:30, C:19, D:134 | 0,0,0,0 | PASSED✅ |
+| T29 [Details](#t27---29-statewise-band-distribution-count)| Total Band Count for Koshi Province in 2026 Q3 | A:65, B:30, C:19, D:136| A:65, B:30, C:19, D:136 | 0,0,0,0 | PASSED✅ |
+| T30 | Total Band % for Bagmati State in 2026 Q3 | A:52.80%, B:24%, C:15.20%, D:8% | A:52.80%, B:24%, C:15.20%, D:8%  | 0,0,0,0 | PASSED✅ |
+| T31 | Total Band % for Gandaki Province in 2026 Q3 | A:26.80%, B:12%, C:7.60%, D:53.60% |  A:26.80%, B:12%, C:7.60%, D:53.60%| 0,0,0,0 | PASSED✅ |
+| T32 [Details](#t30---32-statewise-band-distribution-)| Total Band % for Koshi Province in 2026 Q3 | A:26%, B:12%, C:7.60, D:54.40%| A:26%, B:12%, C:7.60, D:54.40% | 0,0,0,0 | PASSED✅ |
+| T33 | Total Band Count for Bhaktapur in 2026 Q3 | A:34, B:16, C:8, D:192 | A:34, B:16, C:8, D:192 | 0,0,0,0 | PASSED✅ |
+| T34 | Total Band Count for Kaski in 2026 Q3 | A:67, B:30, C:19, D:134 |  A:67, B:30, C:19, D:143 | 0,0,0,0 | PASSED✅ |
+| T35 | Total Band Count for Kathmandu in 2026 Q3 | A:69, B:28, C:18, D:135|  A:69, B:28, C:18, D:135 | 0,0,0,0 | PASSED✅ |
+| T36 | Total Band Count for Lalitpur in 2026 Q3 | A:31, B:16, C:10, D:193 | A:31, B:16, C:10, D:193 | 0,0,0,0 | PASSED✅ |
+| T37 | Total Band Count for Morang in 2026 Q3 | A:35, B:14, C:8, D:193 |  A:35, B:14, C:8, D:193 | 0,0,0,0 | PASSED✅ |
+| T38 [Details](#t33-38-districtwise-band-distribution-count)| Total Band Count for Sunsari in 2026 Q3 | A:31, B:16, C:10, D:193| A:31, B:16, C:10, D:193 | 0,0,0,0 | PASSED✅ |
+| T39 | Total Band % for Bhaktapur in 2026 Q3 | A:13.60%, B:6.40%, C:3.20%, D:76.80% | A:13.60%, B:6.40%, C:3.20%, D:76.80% | 0,0,0,0 | PASSED✅ |
+| T40 | Total Band % for Kaski in 2026 Q3 | A:26.80%, B:12%, C:7.60%, D:53.60% |  A:26.80%, B:12%, C:7.60%, D:53.60% | 0,0,0,0 | PASSED✅ |
+| T41 | Total Band % for Kathmandu in 2026 Q3 | A:27.60%, B:11.20%, C:6.40%, D:4%| A:27.60%, B:11.20%, C:6.40%, D:4% | 0,0,0,0 | PASSED✅ |
+| T42 | Total Band % for Lalitpur in 2026 Q3 | A:12.40%, B:6.40%, C:4%, D:77.20% | A:12.40%, B:6.40%, C:4%, D:77.20% | 0,0,0,0 | PASSED✅ |
+| T43 | Total Band % for Morang in 2026 Q3 | A:14%, B:5.60%, C:3.20%, D:77.20% | A:14%, B:5.60%, C:3.20%, D:77.20% | 0,0,0,0 | PASSED✅ |
+| T44 [Details](#t39-44-districtwise-band-distribution-)| Total Band % for Sunsari in 2026 Q3 | A:12.40%, B:6.40%, C:4%, D:77.20%| A:12.40%, B:6.40%, C:4%, D:77.20% | 0,0,0,0 | PASSED✅ |
+| T45 [Details](#t45-drill-down-company---department---class---item)| Drill-down Implementation: Company -> Department -> Class -> Item | -|- | - | PASSED✅ |
+| T46 [Details](#t46-drill-down-department---class---item)| Drill-down Implementation: Department -> Class -> Item | -|- | - | PASSED✅ |
+| T47 [Details](#t47-drill-down-class---item)| Drill-down Implementation: Class -> Item | -|- | - | PASSED✅ |
+| T48 [Details](#t48-net-sales-and-units-mix-)| Net Sales and Units Mix For 2026 Q3 {Band: Net Sales (Units Mix%)}|A: 983,531,604 (65.65%), B:182,599,466(21.78%) , C:60,496,641(12.57%) , D:0 (0.00%)  |A: 983,531,604 (65.65%), B:182,599,466(21.78%) , C:60,496,641(12.57%) , D:0 (0.00%) | 0(0),0(0),0(0),0(0) | PASSED✅ |
+| T49(a) | Band Item Count for 2026 Q2 | A:111, B:55, C:34, D:50 | A:111, B:55, C:34, D:50 | 0,0,0,0 | PASSED✅ |
+| T49(b) | Band Item Count for 2026 Q1 | A:92, B:47, C:31, D:80 | A:92, B:47, C:31, D:80 | 0,0,0,0 | PASSED✅ |
+| T49(c)[Details](#t49-band-count-of-last-4-quarters) | Band Item Count for 2025 Q4 | A:72, B:38, C:30, D:110 | A:72, B:38, C:30, D:110 | 0,0,0,0 | PASSED✅ |
+| T50(a) | Band Item % for 2026 Q2 | A:44.40%, B:22.00%, C:13.60%, D:20% | A:44.40%, B:22.00%, C:13.60%, D:20% | 0,0,0,0 | PASSED✅ |
+| T50(b) | Band Item % for 2026 Q1 | A:36.80%, B:18.80%, C:12.40%, D:32% | A:36.80%, B:18.80%, C:12.40%, D:32% | 0,0,0,0 | PASSED✅ |
+| T50(c)[Details](#t50-band-count--of-last-4-quarters) | Band Item % for 2025 Q4 | A:28.80%, B:15.20%, C:12%, D:44% | A:28.80%, B:15.20%, C:12%, D:44% | 0,0,0,0 | PASSED✅ |
+| T51[Details](#t51-items-that-changed-band-in-4-quarter-range) | Item Band Change from 2025 Q4 to 2026 Q3 | - | - | - | PASSED✅ |
+| T52[Details](#t52---drill-through-implementation) | Drill Through Implementation using Item Number | - | - | - | PASSED✅ |
+| T53[Details](#t53---measures-checks-in-item-sales-detail-page) | Net Sales, Transaction Count, Units Sold, Band Movement, Average Sales per Transaction | 4,328,279 , 669, 1209, B -> A, 6469.77 | 4.33M, 669, 1.21K, B -> A, 6.47K | 0,0,0,-,0 (Round-off Difference) | PASSED✅ |
+### T01-04 – Bands Total Item Count
+
+**SQL Query:**
+
+```sql
+WITH SELECTED_DATES AS
+(
+    SELECT D.DAY_KY
+    FROM MODULE2_ETL.GOLD.DIM_DAY D
+    JOIN MODULE2_ETL.GOLD.DIM_WEEK W
+        ON D.WEEK_KY = W.WEEK_KY
+    WHERE W.QUARTER_KY =
+    (
+        SELECT QUARTER_KY
+        FROM MODULE2_ETL.GOLD.DIM_QUARTER
+        WHERE QUARTER_ID = 20263
+    )
+),
+
+ITEM_SALES AS
+(
+    SELECT
+        I.ITEM_KY,
+        COALESCE(SUM(F.NET_SALES), 0) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.DIM_ITEM I
+    LEFT JOIN MODULE2_ETL.GOLD.FCT_SALES F
+        ON I.ITEM_KY = F.ITEM_KY
+       AND F.DAY_KY IN (SELECT DAY_KY FROM SELECTED_DATES)
+    GROUP BY I.ITEM_KY
+),
+
+POSITIVE_ITEM_SALES AS
+(
+    SELECT ITEM_KY, ITEM_NET_SALES
+    FROM ITEM_SALES
+    WHERE ITEM_NET_SALES > 0
+),
+
+SALES_GROUPS AS
+(
+    SELECT
+        ITEM_NET_SALES,
+        SUM(ITEM_NET_SALES) AS GROUP_NET_SALES
+    FROM POSITIVE_ITEM_SALES
+    GROUP BY ITEM_NET_SALES
+),
+
+GROUP_RUNNING AS
+(
+    SELECT
+        ITEM_NET_SALES,
+        SUM(GROUP_NET_SALES) OVER (
+            ORDER BY ITEM_NET_SALES DESC
+            ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
+        ) AS PREVIOUS_RUNNING_SALES
+    FROM SALES_GROUPS
+),
+
+TOTAL_POSITIVE_SALES AS
+(
+    SELECT SUM(ITEM_NET_SALES) AS TOTAL_NET_SALES
+    FROM POSITIVE_ITEM_SALES
+),
+
+ITEM_BANDS AS
+(
+    SELECT
+        I.ITEM_KY,
+        CASE
+            WHEN I.ITEM_NET_SALES <= 0 THEN 'D'
+            WHEN COALESCE(G.PREVIOUS_RUNNING_SALES, 0)
+                 / NULLIF(T.TOTAL_NET_SALES, 0) < 0.80 THEN 'A'
+            WHEN COALESCE(G.PREVIOUS_RUNNING_SALES, 0)
+                 / NULLIF(T.TOTAL_NET_SALES, 0) < 0.95 THEN 'B'
+            ELSE 'C'
+        END AS PERFORMANCE_BAND
+    FROM ITEM_SALES I
+    LEFT JOIN GROUP_RUNNING G
+        ON I.ITEM_NET_SALES = G.ITEM_NET_SALES
+    CROSS JOIN TOTAL_POSITIVE_SALES T
+)
+
+SELECT
+    PERFORMANCE_BAND,
+    COUNT(*) AS ITEM_COUNT
+FROM ITEM_BANDS
+GROUP BY PERFORMANCE_BAND
+ORDER BY PERFORMANCE_BAND;
+```
+![](./Evidence/SQLT01-04.png) 
+![](./Evidence/BIT01-04.png)
+
+### T05-08 - Bands Total % 
+
+**SQL QUERY**
+```sql
+WITH SELECTED_DATES AS
+(
+    SELECT D.DAY_KY
+    FROM MODULE2_ETL.GOLD.DIM_DAY D
+    JOIN MODULE2_ETL.GOLD.DIM_WEEK W
+        ON D.WEEK_KY = W.WEEK_KY
+    WHERE W.QUARTER_KY =
+    (
+        SELECT QUARTER_KY
+        FROM MODULE2_ETL.GOLD.DIM_QUARTER
+        WHERE QUARTER_ID = 20263
+    )
+),
+
+ITEM_SALES AS
+(
+    SELECT
+        I.ITEM_KY,
+        COALESCE(SUM(F.NET_SALES), 0) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.DIM_ITEM I
+    LEFT JOIN MODULE2_ETL.GOLD.FCT_SALES F
+        ON I.ITEM_KY = F.ITEM_KY
+       AND F.DAY_KY IN (SELECT DAY_KY FROM SELECTED_DATES)
+    GROUP BY I.ITEM_KY
+),
+
+POSITIVE_ITEM_SALES AS
+(
+    SELECT ITEM_KY, ITEM_NET_SALES
+    FROM ITEM_SALES
+    WHERE ITEM_NET_SALES > 0
+),
+
+SALES_GROUPS AS
+(
+    SELECT
+        ITEM_NET_SALES,
+        SUM(ITEM_NET_SALES) AS GROUP_NET_SALES
+    FROM POSITIVE_ITEM_SALES
+    GROUP BY ITEM_NET_SALES
+),
+
+GROUP_RUNNING AS
+(
+    SELECT
+        ITEM_NET_SALES,
+        SUM(GROUP_NET_SALES) OVER (
+            ORDER BY ITEM_NET_SALES DESC
+            ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
+        ) AS PREVIOUS_RUNNING_SALES
+    FROM SALES_GROUPS
+),
+
+TOTAL_POSITIVE_SALES AS
+(
+    SELECT SUM(ITEM_NET_SALES) AS TOTAL_NET_SALES
+    FROM POSITIVE_ITEM_SALES
+),
+
+ITEM_BANDS AS
+(
+    SELECT
+        I.ITEM_KY,
+        CASE
+            WHEN I.ITEM_NET_SALES <= 0 THEN 'D'
+            WHEN COALESCE(G.PREVIOUS_RUNNING_SALES, 0)
+                 / NULLIF(T.TOTAL_NET_SALES, 0) < 0.80 THEN 'A'
+            WHEN COALESCE(G.PREVIOUS_RUNNING_SALES, 0)
+                 / NULLIF(T.TOTAL_NET_SALES, 0) < 0.95 THEN 'B'
+            ELSE 'C'
+        END AS PERFORMANCE_BAND
+    FROM ITEM_SALES I
+    LEFT JOIN GROUP_RUNNING G
+        ON I.ITEM_NET_SALES = G.ITEM_NET_SALES
+    CROSS JOIN TOTAL_POSITIVE_SALES T
+),
+
+BAND_COUNTS AS
+(
+    SELECT
+        PERFORMANCE_BAND,
+        COUNT(*) AS ITEM_COUNT
+    FROM ITEM_BANDS
+    GROUP BY PERFORMANCE_BAND
+)
+
+SELECT
+    B.PERFORMANCE_BAND,
+    COALESCE(C.ITEM_COUNT, 0) AS ITEM_COUNT,
+    ROUND(
+        COALESCE(C.ITEM_COUNT, 0) * 100.0
+        / NULLIF((SELECT COUNT(*) FROM MODULE2_ETL.GOLD.DIM_ITEM), 0),
+        2
+    ) AS ITEM_PERCENTAGE
+FROM (
+    SELECT 'A' AS PERFORMANCE_BAND
+    UNION ALL SELECT 'B'
+    UNION ALL SELECT 'C'
+    UNION ALL SELECT 'D'
+) B
+LEFT JOIN BAND_COUNTS C
+    ON B.PERFORMANCE_BAND = C.PERFORMANCE_BAND
+ORDER BY B.PERFORMANCE_BAND;
+```
+![](./Evidence/SQLT05-08.png)
+![](./Evidence/BIT05-08.png)
+
+
+### T09-11 - Departmentwise Band Item Count
+
+**SQL QUERY**
+
+
+```sql
+WITH LATEST_BATCH AS (
+    SELECT MAX(BATCH_ID) AS LATEST_BATCH_DATE
+    FROM (
+        SELECT BATCH_ID
+        FROM MODULE2_ETL.CONTROL.C_BATCH_RECON
+        WHERE STATUS = 'PASSED'
+          AND SRC_FILE_NM IN (
+              'RECON:NET_SLS_WEEKLY',
+              'RECON:NET_SLS_BY_DATE',
+              'RECON:NET_SLS_FCT_VS_POS'
+          )
+        GROUP BY BATCH_ID
+        HAVING COUNT(DISTINCT SRC_FILE_NM) = 3
+    )
+),
+
+SELECTED_QUARTER AS (
+    SELECT QUARTER_KY
+    FROM MODULE2_ETL.GOLD.DIM_QUARTER
+    WHERE QUARTER_ID = 20263
+),
+
+QUARTER_ITEM_SALES AS (
+    SELECT
+        F.ITEM_KY,
+        SUM(F.NET_SALES) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.FCT_SALES F
+    INNER JOIN MODULE2_ETL.GOLD.DIM_DAY DD
+        ON F.DAY_KY = DD.DAY_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_WEEK W
+        ON DD.WEEK_KY = W.WEEK_KY
+    INNER JOIN SELECTED_QUARTER Q
+        ON W.QUARTER_KY = Q.QUARTER_KY
+    CROSS JOIN LATEST_BATCH B
+    WHERE DD.CALENDAR_DT <= B.LATEST_BATCH_DATE
+    GROUP BY
+        F.ITEM_KY
+),
+
+ITEM_SALES AS (
+    SELECT
+        I.ITEM_KY,
+        D.DEPARTMENT_NAME,
+        COALESCE(S.ITEM_NET_SALES, 0) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.DIM_ITEM I
+    INNER JOIN MODULE2_ETL.GOLD.DIM_CLASS C
+        ON I.CLASS_KY = C.CLASS_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_DEPARTMENT D
+        ON C.DEPARTMENT_KY = D.DEPARTMENT_KY
+    LEFT JOIN QUARTER_ITEM_SALES S
+        ON I.ITEM_KY = S.ITEM_KY
+    WHERE D.DEPARTMENT_NAME IN (
+        'Accessories',
+        'Apparel',
+        'Footwear'
+    )
+),
+
+ITEM_PERCENTAGES AS (
+    SELECT
+        I.ITEM_KY,
+        I.DEPARTMENT_NAME,
+        I.ITEM_NET_SALES,
+
+        COALESCE(
+            SUM(
+                CASE
+                    WHEN P.ITEM_NET_SALES > I.ITEM_NET_SALES
+                     AND P.ITEM_NET_SALES > 0
+                    THEN P.ITEM_NET_SALES
+                    ELSE 0
+                END
+            ),
+            0
+        ) AS PREVIOUS_RUNNING_SALES,
+
+        SUM(
+            CASE
+                WHEN I.ITEM_NET_SALES > 0
+                THEN I.ITEM_NET_SALES
+                ELSE 0
+            END
+        ) OVER (
+            PARTITION BY I.DEPARTMENT_NAME
+        ) AS TOTAL_POSITIVE_SALES
+
+    FROM ITEM_SALES I
+    LEFT JOIN ITEM_SALES P
+        ON P.DEPARTMENT_NAME = I.DEPARTMENT_NAME
+       AND P.ITEM_NET_SALES > I.ITEM_NET_SALES
+       AND P.ITEM_NET_SALES > 0
+
+    GROUP BY
+        I.ITEM_KY,
+        I.DEPARTMENT_NAME,
+        I.ITEM_NET_SALES
+),
+
+ITEM_BANDS AS (
+    SELECT
+        DEPARTMENT_NAME,
+        ITEM_KY,
+        CASE
+            WHEN ITEM_NET_SALES <= 0 THEN 'D'
+
+            WHEN PREVIOUS_RUNNING_SALES
+                 / NULLIF(TOTAL_POSITIVE_SALES, 0) < 0.80
+                THEN 'A'
+
+            WHEN PREVIOUS_RUNNING_SALES
+                 / NULLIF(TOTAL_POSITIVE_SALES, 0) < 0.95
+                THEN 'B'
+
+            ELSE 'C'
+        END AS PERFORMANCE_BAND
+    FROM ITEM_PERCENTAGES
+)
+
+SELECT
+    DEPARTMENT_NAME,
+    COUNT(DISTINCT ITEM_KY) AS TOTAL_ITEMS,
+
+    COUNT(DISTINCT CASE
+        WHEN PERFORMANCE_BAND = 'A' THEN ITEM_KY
+    END) AS BAND_A_COUNT,
+
+    COUNT(DISTINCT CASE
+        WHEN PERFORMANCE_BAND = 'B' THEN ITEM_KY
+    END) AS BAND_B_COUNT,
+
+    COUNT(DISTINCT CASE
+        WHEN PERFORMANCE_BAND = 'C' THEN ITEM_KY
+    END) AS BAND_C_COUNT,
+
+    COUNT(DISTINCT CASE
+        WHEN PERFORMANCE_BAND = 'D' THEN ITEM_KY
+    END) AS BAND_D_COUNT
+
+FROM ITEM_BANDS
+GROUP BY
+    DEPARTMENT_NAME
+ORDER BY
+    CASE DEPARTMENT_NAME
+        WHEN 'Accessories' THEN 1
+        WHEN 'Apparel' THEN 2
+        WHEN 'Footwear' THEN 3
+    END;
+
+```
+![](./Evidence/SQLT09-11.png)
+![](./Evidence/BIT09-11.png)
+
+
+### T12-14 - Departmentwise Band %
+
+**SQL QUERY**
+
+```sql
+WITH LATEST_BATCH AS (
+    SELECT MAX(BATCH_ID) AS LATEST_BATCH_DATE
+    FROM (
+        SELECT BATCH_ID
+        FROM MODULE2_ETL.CONTROL.C_BATCH_RECON
+        WHERE STATUS = 'PASSED'
+          AND SRC_FILE_NM IN (
+              'RECON:NET_SLS_WEEKLY',
+              'RECON:NET_SLS_BY_DATE',
+              'RECON:NET_SLS_FCT_VS_POS'
+          )
+        GROUP BY BATCH_ID
+        HAVING COUNT(DISTINCT SRC_FILE_NM) = 3
+    )
+),
+
+SELECTED_QUARTER AS (
+    SELECT QUARTER_KY
+    FROM MODULE2_ETL.GOLD.DIM_QUARTER
+    WHERE QUARTER_ID = 20263
+),
+
+QUARTER_ITEM_SALES AS (
+    SELECT
+        F.ITEM_KY,
+        SUM(F.NET_SALES) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.FCT_SALES F
+    INNER JOIN MODULE2_ETL.GOLD.DIM_DAY DD
+        ON F.DAY_KY = DD.DAY_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_WEEK W
+        ON DD.WEEK_KY = W.WEEK_KY
+    INNER JOIN SELECTED_QUARTER Q
+        ON W.QUARTER_KY = Q.QUARTER_KY
+    CROSS JOIN LATEST_BATCH B
+    WHERE DD.CALENDAR_DT <= B.LATEST_BATCH_DATE
+    GROUP BY F.ITEM_KY
+),
+
+ITEM_SALES AS (
+    SELECT
+        I.ITEM_KY,
+        D.DEPARTMENT_NAME,
+        COALESCE(S.ITEM_NET_SALES, 0) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.DIM_ITEM I
+    INNER JOIN MODULE2_ETL.GOLD.DIM_CLASS C
+        ON I.CLASS_KY = C.CLASS_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_DEPARTMENT D
+        ON C.DEPARTMENT_KY = D.DEPARTMENT_KY
+    LEFT JOIN QUARTER_ITEM_SALES S
+        ON I.ITEM_KY = S.ITEM_KY
+    WHERE D.DEPARTMENT_NAME IN (
+        'Accessories',
+        'Apparel',
+        'Footwear'
+    )
+),
+
+ITEM_PERCENTAGES AS (
+    SELECT
+        I.ITEM_KY,
+        I.DEPARTMENT_NAME,
+        I.ITEM_NET_SALES,
+
+        COALESCE(
+            SUM(
+                CASE
+                    WHEN P.ITEM_NET_SALES > I.ITEM_NET_SALES
+                     AND P.ITEM_NET_SALES > 0
+                    THEN P.ITEM_NET_SALES
+                    ELSE 0
+                END
+            ),
+            0
+        ) AS PREVIOUS_RUNNING_SALES,
+
+        SUM(
+            CASE
+                WHEN I.ITEM_NET_SALES > 0
+                THEN I.ITEM_NET_SALES
+                ELSE 0
+            END
+        ) OVER (
+            PARTITION BY I.DEPARTMENT_NAME
+        ) AS TOTAL_POSITIVE_SALES
+
+    FROM ITEM_SALES I
+    LEFT JOIN ITEM_SALES P
+        ON P.DEPARTMENT_NAME = I.DEPARTMENT_NAME
+       AND P.ITEM_NET_SALES > I.ITEM_NET_SALES
+       AND P.ITEM_NET_SALES > 0
+
+    GROUP BY
+        I.ITEM_KY,
+        I.DEPARTMENT_NAME,
+        I.ITEM_NET_SALES
+),
+
+ITEM_BANDS AS (
+    SELECT
+        DEPARTMENT_NAME,
+        ITEM_KY,
+        CASE
+            WHEN ITEM_NET_SALES <= 0 THEN 'D'
+
+            WHEN PREVIOUS_RUNNING_SALES
+                 / NULLIF(TOTAL_POSITIVE_SALES, 0) < 0.80
+                THEN 'A'
+
+            WHEN PREVIOUS_RUNNING_SALES
+                 / NULLIF(TOTAL_POSITIVE_SALES, 0) < 0.95
+                THEN 'B'
+
+            ELSE 'C'
+        END AS PERFORMANCE_BAND
+    FROM ITEM_PERCENTAGES
+),
+
+DEPARTMENT_COUNTS AS (
+    SELECT
+        DEPARTMENT_NAME,
+        COUNT(DISTINCT ITEM_KY) AS TOTAL_ITEMS,
+
+        COUNT(DISTINCT CASE
+            WHEN PERFORMANCE_BAND = 'A' THEN ITEM_KY
+        END) AS BAND_A_COUNT,
+
+        COUNT(DISTINCT CASE
+            WHEN PERFORMANCE_BAND = 'B' THEN ITEM_KY
+        END) AS BAND_B_COUNT,
+
+        COUNT(DISTINCT CASE
+            WHEN PERFORMANCE_BAND = 'C' THEN ITEM_KY
+        END) AS BAND_C_COUNT,
+
+        COUNT(DISTINCT CASE
+            WHEN PERFORMANCE_BAND = 'D' THEN ITEM_KY
+        END) AS BAND_D_COUNT
+
+    FROM ITEM_BANDS
+    GROUP BY DEPARTMENT_NAME
+)
+
+SELECT
+    DEPARTMENT_NAME,
+    TOTAL_ITEMS,
+
+    ROUND(BAND_A_COUNT * 100.0 / NULLIF(TOTAL_ITEMS, 0), 2)
+        AS BAND_A_PERCENT,
+
+    ROUND(BAND_B_COUNT * 100.0 / NULLIF(TOTAL_ITEMS, 0), 2)
+        AS BAND_B_PERCENT,
+
+    ROUND(BAND_C_COUNT * 100.0 / NULLIF(TOTAL_ITEMS, 0), 2)
+        AS BAND_C_PERCENT,
+
+    ROUND(BAND_D_COUNT * 100.0 / NULLIF(TOTAL_ITEMS, 0), 2)
+        AS BAND_D_PERCENT
+
+FROM DEPARTMENT_COUNTS
+ORDER BY
+    CASE DEPARTMENT_NAME
+        WHEN 'Accessories' THEN 1
+        WHEN 'Apparel' THEN 2
+        WHEN 'Footwear' THEN 3
+    END;
+```
+
+![](./Evidence/SQLT12-14.png)
+![](./Evidence/BIT12-14.png)
+
+### T15-20 CLasswise Band Count
+
+**SQL Query**
+
+```sql
+WITH LATEST_BATCH AS (
+    SELECT MAX(BATCH_ID) AS LATEST_BATCH_DATE
+    FROM (
+        SELECT BATCH_ID
+        FROM MODULE2_ETL.CONTROL.C_BATCH_RECON
+        WHERE STATUS = 'PASSED'
+          AND SRC_FILE_NM IN (
+              'RECON:NET_SLS_WEEKLY',
+              'RECON:NET_SLS_BY_DATE',
+              'RECON:NET_SLS_FCT_VS_POS'
+          )
+        GROUP BY BATCH_ID
+        HAVING COUNT(DISTINCT SRC_FILE_NM) = 3
+    )
+),
+
+SELECTED_QUARTER AS (
+    SELECT QUARTER_KY
+    FROM MODULE2_ETL.GOLD.DIM_QUARTER
+    WHERE QUARTER_ID = 20263
+),
+
+QUARTER_ITEM_SALES AS (
+    SELECT
+        F.ITEM_KY,
+        SUM(F.NET_SALES) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.FCT_SALES F
+    INNER JOIN MODULE2_ETL.GOLD.DIM_DAY DD
+        ON F.DAY_KY = DD.DAY_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_WEEK W
+        ON DD.WEEK_KY = W.WEEK_KY
+    INNER JOIN SELECTED_QUARTER Q
+        ON W.QUARTER_KY = Q.QUARTER_KY
+    CROSS JOIN LATEST_BATCH B
+    WHERE DD.CALENDAR_DT <= B.LATEST_BATCH_DATE
+    GROUP BY F.ITEM_KY
+),
+
+ITEM_SALES AS (
+    SELECT
+        I.ITEM_KY,
+        C.CLASS_NAME,
+        COALESCE(S.ITEM_NET_SALES, 0) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.DIM_ITEM I
+    INNER JOIN MODULE2_ETL.GOLD.DIM_CLASS C
+        ON I.CLASS_KY = C.CLASS_KY
+    LEFT JOIN QUARTER_ITEM_SALES S
+        ON I.ITEM_KY = S.ITEM_KY
+),
+
+ITEM_PERCENTAGES AS (
+    SELECT
+        I.ITEM_KY,
+        I.CLASS_NAME,
+        I.ITEM_NET_SALES,
+
+        COALESCE(
+            SUM(
+                CASE
+                    WHEN P.ITEM_NET_SALES > I.ITEM_NET_SALES
+                     AND P.ITEM_NET_SALES > 0
+                    THEN P.ITEM_NET_SALES
+                    ELSE 0
+                END
+            ),
+            0
+        ) AS PREVIOUS_RUNNING_SALES,
+
+        SUM(
+            CASE
+                WHEN I.ITEM_NET_SALES > 0
+                THEN I.ITEM_NET_SALES
+                ELSE 0
+            END
+        ) OVER (
+            PARTITION BY I.CLASS_NAME
+        ) AS TOTAL_POSITIVE_SALES
+
+    FROM ITEM_SALES I
+    LEFT JOIN ITEM_SALES P
+        ON P.CLASS_NAME = I.CLASS_NAME
+       AND P.ITEM_NET_SALES > I.ITEM_NET_SALES
+       AND P.ITEM_NET_SALES > 0
+
+    GROUP BY
+        I.ITEM_KY,
+        I.CLASS_NAME,
+        I.ITEM_NET_SALES
+),
+
+ITEM_BANDS AS (
+    SELECT
+        CLASS_NAME,
+        ITEM_KY,
+        CASE
+            WHEN ITEM_NET_SALES <= 0 THEN 'D'
+
+            WHEN PREVIOUS_RUNNING_SALES
+                 / NULLIF(TOTAL_POSITIVE_SALES, 0) < 0.80
+                THEN 'A'
+
+            WHEN PREVIOUS_RUNNING_SALES
+                 / NULLIF(TOTAL_POSITIVE_SALES, 0) < 0.95
+                THEN 'B'
+
+            ELSE 'C'
+        END AS PERFORMANCE_BAND
+    FROM ITEM_PERCENTAGES
+)
+
+SELECT
+    CLASS_NAME,
+    COUNT(DISTINCT ITEM_KY) AS TOTAL_ITEMS,
+
+    COUNT(DISTINCT CASE
+        WHEN PERFORMANCE_BAND = 'A' THEN ITEM_KY
+    END) AS BAND_A_COUNT,
+
+    COUNT(DISTINCT CASE
+        WHEN PERFORMANCE_BAND = 'B' THEN ITEM_KY
+    END) AS BAND_B_COUNT,
+
+    COUNT(DISTINCT CASE
+        WHEN PERFORMANCE_BAND = 'C' THEN ITEM_KY
+    END) AS BAND_C_COUNT,
+
+    COUNT(DISTINCT CASE
+        WHEN PERFORMANCE_BAND = 'D' THEN ITEM_KY
+    END) AS BAND_D_COUNT
+
+FROM ITEM_BANDS
+GROUP BY CLASS_NAME
+ORDER BY CLASS_NAME;
+```
+
+![](./Evidence/SQLT14-20.png)
+![](./Evidence/BI14-20.png)
+
+
+### T21-26 Classwise Band %
+
+**SQL QUERY**
+
+```sql
+WITH LATEST_BATCH AS (
+    SELECT MAX(BATCH_ID) AS LATEST_BATCH_DATE
+    FROM (
+        SELECT BATCH_ID
+        FROM MODULE2_ETL.CONTROL.C_BATCH_RECON
+        WHERE STATUS = 'PASSED'
+          AND SRC_FILE_NM IN (
+              'RECON:NET_SLS_WEEKLY',
+              'RECON:NET_SLS_BY_DATE',
+              'RECON:NET_SLS_FCT_VS_POS'
+          )
+        GROUP BY BATCH_ID
+        HAVING COUNT(DISTINCT SRC_FILE_NM) = 3
+    )
+),
+
+SELECTED_QUARTER AS (
+    SELECT QUARTER_KY
+    FROM MODULE2_ETL.GOLD.DIM_QUARTER
+    WHERE QUARTER_ID = 20263
+),
+
+QUARTER_ITEM_SALES AS (
+    SELECT
+        F.ITEM_KY,
+        SUM(F.NET_SALES) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.FCT_SALES F
+    INNER JOIN MODULE2_ETL.GOLD.DIM_DAY DD
+        ON F.DAY_KY = DD.DAY_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_WEEK W
+        ON DD.WEEK_KY = W.WEEK_KY
+    INNER JOIN SELECTED_QUARTER Q
+        ON W.QUARTER_KY = Q.QUARTER_KY
+    CROSS JOIN LATEST_BATCH B
+    WHERE DD.CALENDAR_DT <= B.LATEST_BATCH_DATE
+    GROUP BY F.ITEM_KY
+),
+
+ITEM_SALES AS (
+    SELECT
+        I.ITEM_KY,
+        C.CLASS_NAME,
+        COALESCE(S.ITEM_NET_SALES, 0) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.DIM_ITEM I
+    INNER JOIN MODULE2_ETL.GOLD.DIM_CLASS C
+        ON I.CLASS_KY = C.CLASS_KY
+    LEFT JOIN QUARTER_ITEM_SALES S
+        ON I.ITEM_KY = S.ITEM_KY
+),
+
+ITEM_PERCENTAGES AS (
+    SELECT
+        I.ITEM_KY,
+        I.CLASS_NAME,
+        I.ITEM_NET_SALES,
+
+        COALESCE(
+            SUM(
+                CASE
+                    WHEN P.ITEM_NET_SALES > I.ITEM_NET_SALES
+                     AND P.ITEM_NET_SALES > 0
+                    THEN P.ITEM_NET_SALES
+                    ELSE 0
+                END
+            ),
+            0
+        ) AS PREVIOUS_RUNNING_SALES,
+
+        SUM(
+            CASE
+                WHEN I.ITEM_NET_SALES > 0
+                THEN I.ITEM_NET_SALES
+                ELSE 0
+            END
+        ) OVER (
+            PARTITION BY I.CLASS_NAME
+        ) AS TOTAL_POSITIVE_SALES
+
+    FROM ITEM_SALES I
+    LEFT JOIN ITEM_SALES P
+        ON P.CLASS_NAME = I.CLASS_NAME
+       AND P.ITEM_NET_SALES > I.ITEM_NET_SALES
+       AND P.ITEM_NET_SALES > 0
+
+    GROUP BY
+        I.ITEM_KY,
+        I.CLASS_NAME,
+        I.ITEM_NET_SALES
+),
+
+ITEM_BANDS AS (
+    SELECT
+        CLASS_NAME,
+        ITEM_KY,
+        CASE
+            WHEN ITEM_NET_SALES <= 0 THEN 'D'
+
+            WHEN PREVIOUS_RUNNING_SALES
+                 / NULLIF(TOTAL_POSITIVE_SALES, 0) < 0.80
+                THEN 'A'
+
+            WHEN PREVIOUS_RUNNING_SALES
+                 / NULLIF(TOTAL_POSITIVE_SALES, 0) < 0.95
+                THEN 'B'
+
+            ELSE 'C'
+        END AS PERFORMANCE_BAND
+    FROM ITEM_PERCENTAGES
+),
+
+CLASS_COUNTS AS (
+    SELECT
+        CLASS_NAME,
+        COUNT(DISTINCT ITEM_KY) AS TOTAL_ITEMS,
+
+        COUNT(DISTINCT CASE
+            WHEN PERFORMANCE_BAND = 'A' THEN ITEM_KY
+        END) AS BAND_A_COUNT,
+
+        COUNT(DISTINCT CASE
+            WHEN PERFORMANCE_BAND = 'B' THEN ITEM_KY
+        END) AS BAND_B_COUNT,
+
+        COUNT(DISTINCT CASE
+            WHEN PERFORMANCE_BAND = 'C' THEN ITEM_KY
+        END) AS BAND_C_COUNT,
+
+        COUNT(DISTINCT CASE
+            WHEN PERFORMANCE_BAND = 'D' THEN ITEM_KY
+        END) AS BAND_D_COUNT
+
+    FROM ITEM_BANDS
+    GROUP BY CLASS_NAME
+)
+
+SELECT
+    CLASS_NAME,
+    TOTAL_ITEMS,
+
+    ROUND(BAND_A_COUNT * 100.0 / NULLIF(TOTAL_ITEMS, 0), 2)
+        AS BAND_A_PERCENT,
+
+    ROUND(BAND_B_COUNT * 100.0 / NULLIF(TOTAL_ITEMS, 0), 2)
+        AS BAND_B_PERCENT,
+
+    ROUND(BAND_C_COUNT * 100.0 / NULLIF(TOTAL_ITEMS, 0), 2)
+        AS BAND_C_PERCENT,
+
+    ROUND(BAND_D_COUNT * 100.0 / NULLIF(TOTAL_ITEMS, 0), 2)
+        AS BAND_D_PERCENT
+
+FROM CLASS_COUNTS
+ORDER BY CLASS_NAME;
+```
+
+![](./Evidence/SQLT21-26.png)
+![](./Evidence/BIT21-26.png)
+
+### T27 - 29 Statewise Band Distribution Count
+**SQL Query**
+```sql
+WITH LATEST_BATCH AS (
+    SELECT MAX(BATCH_ID) AS LATEST_BATCH_DATE
+    FROM (
+        SELECT BATCH_ID
+        FROM MODULE2_ETL.CONTROL.C_BATCH_RECON
+        WHERE STATUS = 'PASSED'
+          AND SRC_FILE_NM IN (
+              'RECON:NET_SLS_WEEKLY',
+              'RECON:NET_SLS_BY_DATE',
+              'RECON:NET_SLS_FCT_VS_POS'
+          )
+        GROUP BY BATCH_ID
+        HAVING COUNT(DISTINCT SRC_FILE_NM) = 3
+    )
+),
+
+SELECTED_QUARTER AS (
+    SELECT QUARTER_KY
+    FROM MODULE2_ETL.GOLD.DIM_QUARTER
+    WHERE QUARTER_ID = 20263
+),
+
+STATE_LIST AS (
+    SELECT DISTINCT STATE_NAME
+    FROM MODULE2_ETL.GOLD.DIM_STATE
+),
+
+QUARTER_ITEM_STATE_SALES AS (
+    SELECT
+        F.ITEM_KY,
+        S.STATE_NAME,
+        SUM(F.NET_SALES) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.FCT_SALES F
+    INNER JOIN MODULE2_ETL.GOLD.DIM_DAY DD
+        ON F.DAY_KY = DD.DAY_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_WEEK W
+        ON DD.WEEK_KY = W.WEEK_KY
+    INNER JOIN SELECTED_QUARTER Q
+        ON W.QUARTER_KY = Q.QUARTER_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_LOCATION L
+        ON F.LOCATION_KY = L.LOCATION_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_DISTRICT D
+        ON L.DISTRICT_KY = D.DISTRICT_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_STATE S
+        ON D.STATE_KY = S.STATE_KY
+    CROSS JOIN LATEST_BATCH B
+    WHERE DD.CALENDAR_DT <= B.LATEST_BATCH_DATE
+    GROUP BY
+        F.ITEM_KY,
+        S.STATE_NAME
+),
+
+ITEM_SALES AS (
+    SELECT
+        I.ITEM_KY,
+        G.STATE_NAME,
+        COALESCE(S.ITEM_NET_SALES, 0) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.DIM_ITEM I
+    CROSS JOIN STATE_LIST G
+    LEFT JOIN QUARTER_ITEM_STATE_SALES S
+        ON I.ITEM_KY = S.ITEM_KY
+       AND G.STATE_NAME = S.STATE_NAME
+),
+
+ITEM_PERCENTAGES AS (
+    SELECT
+        I.ITEM_KY,
+        I.STATE_NAME,
+        I.ITEM_NET_SALES,
+
+        COALESCE(
+            SUM(
+                CASE
+                    WHEN P.ITEM_NET_SALES > I.ITEM_NET_SALES
+                     AND P.ITEM_NET_SALES > 0
+                    THEN P.ITEM_NET_SALES
+                    ELSE 0
+                END
+            ),
+            0
+        ) AS PREVIOUS_RUNNING_SALES,
+
+        SUM(
+            CASE
+                WHEN I.ITEM_NET_SALES > 0
+                THEN I.ITEM_NET_SALES
+                ELSE 0
+            END
+        ) OVER (
+            PARTITION BY I.STATE_NAME
+        ) AS TOTAL_POSITIVE_SALES
+
+    FROM ITEM_SALES I
+    LEFT JOIN ITEM_SALES P
+        ON P.STATE_NAME = I.STATE_NAME
+       AND P.ITEM_NET_SALES > I.ITEM_NET_SALES
+       AND P.ITEM_NET_SALES > 0
+
+    GROUP BY
+        I.ITEM_KY,
+        I.STATE_NAME,
+        I.ITEM_NET_SALES
+),
+
+ITEM_BANDS AS (
+    SELECT
+        STATE_NAME,
+        ITEM_KY,
+        CASE
+            WHEN ITEM_NET_SALES <= 0 THEN 'D'
+
+            WHEN PREVIOUS_RUNNING_SALES
+                 / NULLIF(TOTAL_POSITIVE_SALES, 0) < 0.80
+                THEN 'A'
+
+            WHEN PREVIOUS_RUNNING_SALES
+                 / NULLIF(TOTAL_POSITIVE_SALES, 0) < 0.95
+                THEN 'B'
+
+            ELSE 'C'
+        END AS PERFORMANCE_BAND
+    FROM ITEM_PERCENTAGES
+)
+
+SELECT
+    STATE_NAME,
+    COUNT(DISTINCT ITEM_KY) AS TOTAL_ITEMS,
+
+    COUNT(DISTINCT CASE
+        WHEN PERFORMANCE_BAND = 'A' THEN ITEM_KY
+    END) AS BAND_A_COUNT,
+
+    COUNT(DISTINCT CASE
+        WHEN PERFORMANCE_BAND = 'B' THEN ITEM_KY
+    END) AS BAND_B_COUNT,
+
+    COUNT(DISTINCT CASE
+        WHEN PERFORMANCE_BAND = 'C' THEN ITEM_KY
+    END) AS BAND_C_COUNT,
+
+    COUNT(DISTINCT CASE
+        WHEN PERFORMANCE_BAND = 'D' THEN ITEM_KY
+    END) AS BAND_D_COUNT
+
+FROM ITEM_BANDS
+GROUP BY STATE_NAME
+ORDER BY STATE_NAME;
+```
+![](./Evidence/SQLT27-29.png)
+![](./Evidence/BIT27-29.png)
+
+
+### T30 - 32 Statewise Band Distribution %
+
+**SQL Query**
+```sql
+WITH LATEST_BATCH AS (
+    SELECT MAX(BATCH_ID) AS LATEST_BATCH_DATE
+    FROM (
+        SELECT BATCH_ID
+        FROM MODULE2_ETL.CONTROL.C_BATCH_RECON
+        WHERE STATUS = 'PASSED'
+          AND SRC_FILE_NM IN (
+              'RECON:NET_SLS_WEEKLY',
+              'RECON:NET_SLS_BY_DATE',
+              'RECON:NET_SLS_FCT_VS_POS'
+          )
+        GROUP BY BATCH_ID
+        HAVING COUNT(DISTINCT SRC_FILE_NM) = 3
+    )
+),
+
+SELECTED_QUARTER AS (
+    SELECT QUARTER_KY
+    FROM MODULE2_ETL.GOLD.DIM_QUARTER
+    WHERE QUARTER_ID = 20263
+),
+
+STATE_LIST AS (
+    SELECT DISTINCT STATE_NAME
+    FROM MODULE2_ETL.GOLD.DIM_STATE
+),
+
+QUARTER_ITEM_STATE_SALES AS (
+    SELECT
+        F.ITEM_KY,
+        S.STATE_NAME,
+        SUM(F.NET_SALES) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.FCT_SALES F
+    INNER JOIN MODULE2_ETL.GOLD.DIM_DAY DD
+        ON F.DAY_KY = DD.DAY_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_WEEK W
+        ON DD.WEEK_KY = W.WEEK_KY
+    INNER JOIN SELECTED_QUARTER Q
+        ON W.QUARTER_KY = Q.QUARTER_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_LOCATION L
+        ON F.LOCATION_KY = L.LOCATION_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_DISTRICT D
+        ON L.DISTRICT_KY = D.DISTRICT_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_STATE S
+        ON D.STATE_KY = S.STATE_KY
+    CROSS JOIN LATEST_BATCH B
+    WHERE DD.CALENDAR_DT <= B.LATEST_BATCH_DATE
+    GROUP BY
+        F.ITEM_KY,
+        S.STATE_NAME
+),
+
+ITEM_SALES AS (
+    SELECT
+        I.ITEM_KY,
+        G.STATE_NAME,
+        COALESCE(S.ITEM_NET_SALES, 0) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.DIM_ITEM I
+    CROSS JOIN STATE_LIST G
+    LEFT JOIN QUARTER_ITEM_STATE_SALES S
+        ON I.ITEM_KY = S.ITEM_KY
+       AND G.STATE_NAME = S.STATE_NAME
+),
+
+ITEM_PERCENTAGES AS (
+    SELECT
+        I.ITEM_KY,
+        I.STATE_NAME,
+        I.ITEM_NET_SALES,
+
+        COALESCE(
+            SUM(
+                CASE
+                    WHEN P.ITEM_NET_SALES > I.ITEM_NET_SALES
+                     AND P.ITEM_NET_SALES > 0
+                    THEN P.ITEM_NET_SALES
+                    ELSE 0
+                END
+            ),
+            0
+        ) AS PREVIOUS_RUNNING_SALES,
+
+        SUM(
+            CASE
+                WHEN I.ITEM_NET_SALES > 0
+                THEN I.ITEM_NET_SALES
+                ELSE 0
+            END
+        ) OVER (
+            PARTITION BY I.STATE_NAME
+        ) AS TOTAL_POSITIVE_SALES
+
+    FROM ITEM_SALES I
+    LEFT JOIN ITEM_SALES P
+        ON P.STATE_NAME = I.STATE_NAME
+       AND P.ITEM_NET_SALES > I.ITEM_NET_SALES
+       AND P.ITEM_NET_SALES > 0
+
+    GROUP BY
+        I.ITEM_KY,
+        I.STATE_NAME,
+        I.ITEM_NET_SALES
+),
+
+ITEM_BANDS AS (
+    SELECT
+        STATE_NAME,
+        ITEM_KY,
+        CASE
+            WHEN ITEM_NET_SALES <= 0 THEN 'D'
+
+            WHEN PREVIOUS_RUNNING_SALES
+                 / NULLIF(TOTAL_POSITIVE_SALES, 0) < 0.80
+                THEN 'A'
+
+            WHEN PREVIOUS_RUNNING_SALES
+                 / NULLIF(TOTAL_POSITIVE_SALES, 0) < 0.95
+                THEN 'B'
+
+            ELSE 'C'
+        END AS PERFORMANCE_BAND
+    FROM ITEM_PERCENTAGES
+),
+
+STATE_COUNTS AS (
+    SELECT
+        STATE_NAME,
+        COUNT(DISTINCT ITEM_KY) AS TOTAL_ITEMS,
+
+        COUNT(DISTINCT CASE
+            WHEN PERFORMANCE_BAND = 'A' THEN ITEM_KY
+        END) AS BAND_A_COUNT,
+
+        COUNT(DISTINCT CASE
+            WHEN PERFORMANCE_BAND = 'B' THEN ITEM_KY
+        END) AS BAND_B_COUNT,
+
+        COUNT(DISTINCT CASE
+            WHEN PERFORMANCE_BAND = 'C' THEN ITEM_KY
+        END) AS BAND_C_COUNT,
+
+        COUNT(DISTINCT CASE
+            WHEN PERFORMANCE_BAND = 'D' THEN ITEM_KY
+        END) AS BAND_D_COUNT
+
+    FROM ITEM_BANDS
+    GROUP BY STATE_NAME
+)
+
+SELECT
+    STATE_NAME,
+    TOTAL_ITEMS,
+
+    ROUND(BAND_A_COUNT * 100.0 / NULLIF(TOTAL_ITEMS, 0), 2)
+        AS BAND_A_PERCENT,
+
+    ROUND(BAND_B_COUNT * 100.0 / NULLIF(TOTAL_ITEMS, 0), 2)
+        AS BAND_B_PERCENT,
+
+    ROUND(BAND_C_COUNT * 100.0 / NULLIF(TOTAL_ITEMS, 0), 2)
+        AS BAND_C_PERCENT,
+
+    ROUND(BAND_D_COUNT * 100.0 / NULLIF(TOTAL_ITEMS, 0), 2)
+        AS BAND_D_PERCENT
+
+FROM STATE_COUNTS
+ORDER BY STATE_NAME;
+```
+
+![](./Evidence/SQLT30-32.png)
+![](./Evidence/BIT30-32.png)
+
+### T33-38 Districtwise Band Distribution Count
+
+**SQL Query**
+```sql
+WITH LATEST_BATCH AS (
+    SELECT MAX(BATCH_ID) AS LATEST_BATCH_DATE
+    FROM (
+        SELECT BATCH_ID
+        FROM MODULE2_ETL.CONTROL.C_BATCH_RECON
+        WHERE STATUS = 'PASSED'
+          AND SRC_FILE_NM IN (
+              'RECON:NET_SLS_WEEKLY',
+              'RECON:NET_SLS_BY_DATE',
+              'RECON:NET_SLS_FCT_VS_POS'
+          )
+        GROUP BY BATCH_ID
+        HAVING COUNT(DISTINCT SRC_FILE_NM) = 3
+    )
+),
+
+SELECTED_QUARTER AS (
+    SELECT QUARTER_KY
+    FROM MODULE2_ETL.GOLD.DIM_QUARTER
+    WHERE QUARTER_ID = 20263
+),
+
+DISTRICT_LIST AS (
+    SELECT DISTINCT DISTRICT_NAME
+    FROM MODULE2_ETL.GOLD.DIM_DISTRICT
+),
+
+QUARTER_ITEM_DISTRICT_SALES AS (
+    SELECT
+        F.ITEM_KY,
+        D.DISTRICT_NAME,
+        SUM(F.NET_SALES) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.FCT_SALES F
+    INNER JOIN MODULE2_ETL.GOLD.DIM_DAY DD
+        ON F.DAY_KY = DD.DAY_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_WEEK W
+        ON DD.WEEK_KY = W.WEEK_KY
+    INNER JOIN SELECTED_QUARTER Q
+        ON W.QUARTER_KY = Q.QUARTER_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_LOCATION L
+        ON F.LOCATION_KY = L.LOCATION_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_DISTRICT D
+        ON L.DISTRICT_KY = D.DISTRICT_KY
+    CROSS JOIN LATEST_BATCH B
+    WHERE DD.CALENDAR_DT <= B.LATEST_BATCH_DATE
+    GROUP BY
+        F.ITEM_KY,
+        D.DISTRICT_NAME
+),
+
+ITEM_SALES AS (
+    SELECT
+        I.ITEM_KY,
+        G.DISTRICT_NAME,
+        COALESCE(S.ITEM_NET_SALES, 0) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.DIM_ITEM I
+    CROSS JOIN DISTRICT_LIST G
+    LEFT JOIN QUARTER_ITEM_DISTRICT_SALES S
+        ON I.ITEM_KY = S.ITEM_KY
+       AND G.DISTRICT_NAME = S.DISTRICT_NAME
+),
+
+ITEM_PERCENTAGES AS (
+    SELECT
+        I.ITEM_KY,
+        I.DISTRICT_NAME,
+        I.ITEM_NET_SALES,
+
+        COALESCE(
+            SUM(
+                CASE
+                    WHEN P.ITEM_NET_SALES > I.ITEM_NET_SALES
+                     AND P.ITEM_NET_SALES > 0
+                    THEN P.ITEM_NET_SALES
+                    ELSE 0
+                END
+            ),
+            0
+        ) AS PREVIOUS_RUNNING_SALES,
+
+        SUM(
+            CASE
+                WHEN I.ITEM_NET_SALES > 0
+                THEN I.ITEM_NET_SALES
+                ELSE 0
+            END
+        ) OVER (
+            PARTITION BY I.DISTRICT_NAME
+        ) AS TOTAL_POSITIVE_SALES
+
+    FROM ITEM_SALES I
+    LEFT JOIN ITEM_SALES P
+        ON P.DISTRICT_NAME = I.DISTRICT_NAME
+       AND P.ITEM_NET_SALES > I.ITEM_NET_SALES
+       AND P.ITEM_NET_SALES > 0
+
+    GROUP BY
+        I.ITEM_KY,
+        I.DISTRICT_NAME,
+        I.ITEM_NET_SALES
+),
+
+ITEM_BANDS AS (
+    SELECT
+        DISTRICT_NAME,
+        ITEM_KY,
+        CASE
+            WHEN ITEM_NET_SALES <= 0 THEN 'D'
+
+            WHEN PREVIOUS_RUNNING_SALES
+                 / NULLIF(TOTAL_POSITIVE_SALES, 0) < 0.80
+                THEN 'A'
+
+            WHEN PREVIOUS_RUNNING_SALES
+                 / NULLIF(TOTAL_POSITIVE_SALES, 0) < 0.95
+                THEN 'B'
+
+            ELSE 'C'
+        END AS PERFORMANCE_BAND
+    FROM ITEM_PERCENTAGES
+)
+
+SELECT
+    DISTRICT_NAME,
+    COUNT(DISTINCT ITEM_KY) AS TOTAL_ITEMS,
+
+    COUNT(DISTINCT CASE
+        WHEN PERFORMANCE_BAND = 'A' THEN ITEM_KY
+    END) AS BAND_A_COUNT,
+
+    COUNT(DISTINCT CASE
+        WHEN PERFORMANCE_BAND = 'B' THEN ITEM_KY
+    END) AS BAND_B_COUNT,
+
+    COUNT(DISTINCT CASE
+        WHEN PERFORMANCE_BAND = 'C' THEN ITEM_KY
+    END) AS BAND_C_COUNT,
+
+    COUNT(DISTINCT CASE
+        WHEN PERFORMANCE_BAND = 'D' THEN ITEM_KY
+    END) AS BAND_D_COUNT
+
+FROM ITEM_BANDS
+GROUP BY DISTRICT_NAME
+ORDER BY DISTRICT_NAME;
+```
+
+![](./Evidence/SQLT33-38.png)
+![](./Evidence/BIT33-38.png)
+
+### T39-44 Districtwise Band Distribution %
+
+**SQL Query**
+
+```sql
+WITH LATEST_BATCH AS (
+    SELECT MAX(BATCH_ID) AS LATEST_BATCH_DATE
+    FROM (
+        SELECT BATCH_ID
+        FROM MODULE2_ETL.CONTROL.C_BATCH_RECON
+        WHERE STATUS = 'PASSED'
+          AND SRC_FILE_NM IN (
+              'RECON:NET_SLS_WEEKLY',
+              'RECON:NET_SLS_BY_DATE',
+              'RECON:NET_SLS_FCT_VS_POS'
+          )
+        GROUP BY BATCH_ID
+        HAVING COUNT(DISTINCT SRC_FILE_NM) = 3
+    )
+),
+
+SELECTED_QUARTER AS (
+    SELECT QUARTER_KY
+    FROM MODULE2_ETL.GOLD.DIM_QUARTER
+    WHERE QUARTER_ID = 20263
+),
+
+DISTRICT_LIST AS (
+    SELECT DISTINCT DISTRICT_NAME
+    FROM MODULE2_ETL.GOLD.DIM_DISTRICT
+),
+
+QUARTER_ITEM_DISTRICT_SALES AS (
+    SELECT
+        F.ITEM_KY,
+        D.DISTRICT_NAME,
+        SUM(F.NET_SALES) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.FCT_SALES F
+    INNER JOIN MODULE2_ETL.GOLD.DIM_DAY DD
+        ON F.DAY_KY = DD.DAY_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_WEEK W
+        ON DD.WEEK_KY = W.WEEK_KY
+    INNER JOIN SELECTED_QUARTER Q
+        ON W.QUARTER_KY = Q.QUARTER_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_LOCATION L
+        ON F.LOCATION_KY = L.LOCATION_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_DISTRICT D
+        ON L.DISTRICT_KY = D.DISTRICT_KY
+    CROSS JOIN LATEST_BATCH B
+    WHERE DD.CALENDAR_DT <= B.LATEST_BATCH_DATE
+    GROUP BY
+        F.ITEM_KY,
+        D.DISTRICT_NAME
+),
+
+ITEM_SALES AS (
+    SELECT
+        I.ITEM_KY,
+        G.DISTRICT_NAME,
+        COALESCE(S.ITEM_NET_SALES, 0) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.DIM_ITEM I
+    CROSS JOIN DISTRICT_LIST G
+    LEFT JOIN QUARTER_ITEM_DISTRICT_SALES S
+        ON I.ITEM_KY = S.ITEM_KY
+       AND G.DISTRICT_NAME = S.DISTRICT_NAME
+),
+
+ITEM_PERCENTAGES AS (
+    SELECT
+        I.ITEM_KY,
+        I.DISTRICT_NAME,
+        I.ITEM_NET_SALES,
+
+        COALESCE(
+            SUM(
+                CASE
+                    WHEN P.ITEM_NET_SALES > I.ITEM_NET_SALES
+                     AND P.ITEM_NET_SALES > 0
+                    THEN P.ITEM_NET_SALES
+                    ELSE 0
+                END
+            ),
+            0
+        ) AS PREVIOUS_RUNNING_SALES,
+
+        SUM(
+            CASE
+                WHEN I.ITEM_NET_SALES > 0
+                THEN I.ITEM_NET_SALES
+                ELSE 0
+            END
+        ) OVER (
+            PARTITION BY I.DISTRICT_NAME
+        ) AS TOTAL_POSITIVE_SALES
+
+    FROM ITEM_SALES I
+    LEFT JOIN ITEM_SALES P
+        ON P.DISTRICT_NAME = I.DISTRICT_NAME
+       AND P.ITEM_NET_SALES > I.ITEM_NET_SALES
+       AND P.ITEM_NET_SALES > 0
+
+    GROUP BY
+        I.ITEM_KY,
+        I.DISTRICT_NAME,
+        I.ITEM_NET_SALES
+),
+
+ITEM_BANDS AS (
+    SELECT
+        DISTRICT_NAME,
+        ITEM_KY,
+        CASE
+            WHEN ITEM_NET_SALES <= 0 THEN 'D'
+
+            WHEN PREVIOUS_RUNNING_SALES
+                 / NULLIF(TOTAL_POSITIVE_SALES, 0) < 0.80
+                THEN 'A'
+
+            WHEN PREVIOUS_RUNNING_SALES
+                 / NULLIF(TOTAL_POSITIVE_SALES, 0) < 0.95
+                THEN 'B'
+
+            ELSE 'C'
+        END AS PERFORMANCE_BAND
+    FROM ITEM_PERCENTAGES
+),
+
+DISTRICT_COUNTS AS (
+    SELECT
+        DISTRICT_NAME,
+        COUNT(DISTINCT ITEM_KY) AS TOTAL_ITEMS,
+
+        COUNT(DISTINCT CASE
+            WHEN PERFORMANCE_BAND = 'A' THEN ITEM_KY
+        END) AS BAND_A_COUNT,
+
+        COUNT(DISTINCT CASE
+            WHEN PERFORMANCE_BAND = 'B' THEN ITEM_KY
+        END) AS BAND_B_COUNT,
+
+        COUNT(DISTINCT CASE
+            WHEN PERFORMANCE_BAND = 'C' THEN ITEM_KY
+        END) AS BAND_C_COUNT,
+
+        COUNT(DISTINCT CASE
+            WHEN PERFORMANCE_BAND = 'D' THEN ITEM_KY
+        END) AS BAND_D_COUNT
+
+    FROM ITEM_BANDS
+    GROUP BY DISTRICT_NAME
+)
+
+SELECT
+    DISTRICT_NAME,
+    TOTAL_ITEMS,
+
+    ROUND(BAND_A_COUNT * 100.0 / NULLIF(TOTAL_ITEMS, 0), 2)
+        AS BAND_A_PERCENT,
+
+    ROUND(BAND_B_COUNT * 100.0 / NULLIF(TOTAL_ITEMS, 0), 2)
+        AS BAND_B_PERCENT,
+
+    ROUND(BAND_C_COUNT * 100.0 / NULLIF(TOTAL_ITEMS, 0), 2)
+        AS BAND_C_PERCENT,
+
+    ROUND(BAND_D_COUNT * 100.0 / NULLIF(TOTAL_ITEMS, 0), 2)
+        AS BAND_D_PERCENT
+
+FROM DISTRICT_COUNTS
+ORDER BY DISTRICT_NAME;
+``` 
+![](./Evidence/SQLT39-44.png)
+![](./Evidence/BIT39-44.png)
+
+### T45 Drill Down (Company -> Department -> Class -> Item)
+![](./Evidence/DD1.png)
+
+### T46 Drill Down (Department -> Class -> Item)
+![](./Evidence/DD2.png)
+
+### T47 Drill Down (Class -> Item)
+![](./Evidence/DD3.png)
+
+### T48 Net Sales and Units Mix %  
+
+**SQL Query**
+```sql
+
+WITH LATEST_BATCH AS (
+    SELECT MAX(BATCH_ID) AS LATEST_BATCH_DATE
+    FROM (
+        SELECT BATCH_ID
+        FROM MODULE2_ETL.CONTROL.C_BATCH_RECON
+        WHERE STATUS = 'PASSED'
+          AND SRC_FILE_NM IN (
+              'RECON:NET_SLS_WEEKLY',
+              'RECON:NET_SLS_BY_DATE',
+              'RECON:NET_SLS_FCT_VS_POS'
+          )
+        GROUP BY BATCH_ID
+        HAVING COUNT(DISTINCT SRC_FILE_NM) = 3
+    )
+),
+
+QUARTER_ITEM_SALES AS (
+    SELECT
+        F.ITEM_KY,
+        SUM(F.NET_SALES) AS ITEM_NET_SALES,
+        SUM(F.SLS_QTY) AS ITEM_UNITS
+    FROM MODULE2_ETL.GOLD.FCT_SALES F
+    INNER JOIN MODULE2_ETL.GOLD.DIM_DAY DD
+        ON F.DAY_KY = DD.DAY_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_WEEK DW
+        ON DD.WEEK_KY = DW.WEEK_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_QUARTER DQ
+        ON DW.QUARTER_KY = DQ.QUARTER_KY
+    CROSS JOIN LATEST_BATCH LB
+    WHERE DQ.QUARTER_ID = 20263
+      AND DD.CALENDAR_DT <= LB.LATEST_BATCH_DATE
+    GROUP BY
+        F.ITEM_KY
+),
+
+ITEM_SALES AS (
+    SELECT
+        I.ITEM_KY,
+        COALESCE(S.ITEM_NET_SALES, 0) AS ITEM_NET_SALES,
+        COALESCE(S.ITEM_UNITS, 0) AS ITEM_UNITS
+    FROM MODULE2_ETL.GOLD.DIM_ITEM I
+    LEFT JOIN QUARTER_ITEM_SALES S
+        ON I.ITEM_KY = S.ITEM_KY
+),
+
+ITEM_RUNNING_SALES AS (
+    SELECT
+        I.ITEM_KY,
+        I.ITEM_NET_SALES,
+        I.ITEM_UNITS,
+
+        COALESCE(
+            (
+                SELECT SUM(P.ITEM_NET_SALES)
+                FROM ITEM_SALES P
+                WHERE P.ITEM_NET_SALES > I.ITEM_NET_SALES
+                  AND P.ITEM_NET_SALES > 0
+            ),
+            0
+        ) AS PREVIOUS_RUNNING_SALES,
+
+        (
+            SELECT SUM(P.ITEM_NET_SALES)
+            FROM ITEM_SALES P
+            WHERE P.ITEM_NET_SALES > 0
+        ) AS TOTAL_POSITIVE_SALES
+
+    FROM ITEM_SALES I
+),
+
+ITEM_PERCENTAGES AS (
+    SELECT
+        ITEM_KY,
+        ITEM_NET_SALES,
+        ITEM_UNITS,
+        PREVIOUS_RUNNING_SALES,
+        TOTAL_POSITIVE_SALES,
+
+        PREVIOUS_RUNNING_SALES
+            / NULLIF(TOTAL_POSITIVE_SALES, 0)
+            AS PREVIOUS_RUNNING_SHARE
+
+    FROM ITEM_RUNNING_SALES
+),
+
+ITEM_BANDS AS (
+    SELECT
+        ITEM_KY,
+        ITEM_NET_SALES,
+        ITEM_UNITS,
+
+        CASE
+            WHEN ITEM_NET_SALES <= 0 THEN 'D'
+            WHEN PREVIOUS_RUNNING_SHARE < 0.80 THEN 'A'
+            WHEN PREVIOUS_RUNNING_SHARE < 0.95 THEN 'B'
+            ELSE 'C'
+        END AS PERFORMANCE_BAND
+
+    FROM ITEM_PERCENTAGES
+),
+
+BAND_AGGREGATES AS (
+    SELECT
+        PERFORMANCE_BAND,
+        COUNT(ITEM_KY) AS BAND_ITEM_COUNT,
+        SUM(ITEM_NET_SALES) AS BAND_NET_SALES,
+        SUM(ITEM_UNITS) AS BAND_UNITS
+    FROM ITEM_BANDS
+    GROUP BY
+        PERFORMANCE_BAND
+),
+
+TOTAL_UNITS AS (
+    SELECT
+        SUM(ITEM_UNITS) AS TOTAL_UNITS_SOLD
+    FROM ITEM_SALES
+),
+
+BAND_LIST AS (
+    SELECT COLUMN1 AS PERFORMANCE_BAND
+    FROM VALUES
+        ('A'),
+        ('B'),
+        ('C'),
+        ('D')
+)
+
+SELECT
+    B.PERFORMANCE_BAND,
+
+    COALESCE(A.BAND_ITEM_COUNT, 0) AS BAND_ITEM_COUNT,
+
+    COALESCE(A.BAND_NET_SALES, 0) AS BAND_NET_SALES,
+
+    COALESCE(A.BAND_UNITS, 0) AS BAND_UNITS,
+
+    ROUND(
+        COALESCE(A.BAND_UNITS, 0) * 100.0
+        / NULLIF(T.TOTAL_UNITS_SOLD, 0),
+        2
+    ) AS UNITS_MIX_PERCENTAGE
+
+FROM BAND_LIST B
+LEFT JOIN BAND_AGGREGATES A
+    ON B.PERFORMANCE_BAND = A.PERFORMANCE_BAND
+CROSS JOIN TOTAL_UNITS T
+
+ORDER BY
+    CASE B.PERFORMANCE_BAND
+        WHEN 'A' THEN 1
+        WHEN 'B' THEN 2
+        WHEN 'C' THEN 3
+        WHEN 'D' THEN 4
+    END;
+```
+
+![](./Evidence/SQLT48.png)
+![](./Evidence/BIT48.png)
+
+### T49 Band Count of Last 4 Quarters
+
+**SQL Query**
+```sql
+
+WITH LATEST_BATCH AS (
+    SELECT MAX(BATCH_ID) AS LATEST_BATCH_DATE
+    FROM (
+        SELECT BATCH_ID
+        FROM MODULE2_ETL.CONTROL.C_BATCH_RECON
+        WHERE STATUS = 'PASSED'
+          AND SRC_FILE_NM IN (
+              'RECON:NET_SLS_WEEKLY',
+              'RECON:NET_SLS_BY_DATE',
+              'RECON:NET_SLS_FCT_VS_POS'
+          )
+        GROUP BY BATCH_ID
+        HAVING COUNT(DISTINCT SRC_FILE_NM) = 3
+    )
+),
+
+SELECTED_QUARTERS AS (
+    SELECT
+        QUARTER_KY,
+        QUARTER_ID
+    FROM MODULE2_ETL.GOLD.DIM_QUARTER
+    WHERE QUARTER_ID IN (
+        20263,
+        20262,
+        20261,
+        20254
+    )
+),
+
+QUARTER_ITEM_SALES AS (
+    SELECT
+        Q.QUARTER_ID,
+        F.ITEM_KY,
+        SUM(F.NET_SALES) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.FCT_SALES F
+    INNER JOIN MODULE2_ETL.GOLD.DIM_DAY DD
+        ON F.DAY_KY = DD.DAY_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_WEEK W
+        ON DD.WEEK_KY = W.WEEK_KY
+    INNER JOIN SELECTED_QUARTERS Q
+        ON W.QUARTER_KY = Q.QUARTER_KY
+    CROSS JOIN LATEST_BATCH B
+    WHERE DD.CALENDAR_DT <= B.LATEST_BATCH_DATE
+    GROUP BY
+        Q.QUARTER_ID,
+        F.ITEM_KY
+),
+
+ITEM_SALES AS (
+    SELECT
+        Q.QUARTER_ID,
+        I.ITEM_KY,
+        COALESCE(S.ITEM_NET_SALES, 0) AS ITEM_NET_SALES
+    FROM SELECTED_QUARTERS Q
+    CROSS JOIN MODULE2_ETL.GOLD.DIM_ITEM I
+    LEFT JOIN QUARTER_ITEM_SALES S
+        ON Q.QUARTER_ID = S.QUARTER_ID
+       AND I.ITEM_KY = S.ITEM_KY
+),
+
+SALES_LEVELS AS (
+    SELECT
+        QUARTER_ID,
+        ITEM_NET_SALES,
+        COUNT(*) AS ITEMS_AT_LEVEL,
+        SUM(ITEM_NET_SALES) AS SALES_AT_LEVEL
+    FROM ITEM_SALES
+    GROUP BY
+        QUARTER_ID,
+        ITEM_NET_SALES
+),
+
+SALES_LEVELS_WITH_PREVIOUS AS (
+    SELECT
+        QUARTER_ID,
+        ITEM_NET_SALES,
+        SALES_AT_LEVEL,
+
+        COALESCE(
+            SUM(SALES_AT_LEVEL) OVER (
+                PARTITION BY QUARTER_ID
+                ORDER BY ITEM_NET_SALES DESC
+                ROWS BETWEEN UNBOUNDED PRECEDING
+                         AND 1 PRECEDING
+            ),
+            0
+        ) AS PREVIOUS_RUNNING_SALES,
+
+        SUM(
+            CASE
+                WHEN ITEM_NET_SALES > 0
+                THEN SALES_AT_LEVEL
+                ELSE 0
+            END
+        ) OVER (
+            PARTITION BY QUARTER_ID
+        ) AS TOTAL_POSITIVE_SALES
+
+    FROM SALES_LEVELS
+),
+
+ITEM_BANDS AS (
+    SELECT
+        I.QUARTER_ID,
+        I.ITEM_KY,
+
+        CASE
+            WHEN I.ITEM_NET_SALES <= 0
+                THEN 'D'
+
+            WHEN L.PREVIOUS_RUNNING_SALES
+                 / NULLIF(L.TOTAL_POSITIVE_SALES, 0) < 0.80
+                THEN 'A'
+
+            WHEN L.PREVIOUS_RUNNING_SALES
+                 / NULLIF(L.TOTAL_POSITIVE_SALES, 0) < 0.95
+                THEN 'B'
+
+            ELSE 'C'
+        END AS PERFORMANCE_BAND
+
+    FROM ITEM_SALES I
+    INNER JOIN SALES_LEVELS_WITH_PREVIOUS L
+        ON I.QUARTER_ID = L.QUARTER_ID
+       AND I.ITEM_NET_SALES = L.ITEM_NET_SALES
+)
+
+SELECT
+    QUARTER_ID AS QUARTER,
+
+    COUNT(DISTINCT CASE
+        WHEN PERFORMANCE_BAND = 'A' THEN ITEM_KY
+    END) AS BAND_A,
+
+    COUNT(DISTINCT CASE
+        WHEN PERFORMANCE_BAND = 'B' THEN ITEM_KY
+    END) AS BAND_B,
+
+    COUNT(DISTINCT CASE
+        WHEN PERFORMANCE_BAND = 'C' THEN ITEM_KY
+    END) AS BAND_C,
+
+    COUNT(DISTINCT CASE
+        WHEN PERFORMANCE_BAND = 'D' THEN ITEM_KY
+    END) AS BAND_D
+
+FROM ITEM_BANDS
+GROUP BY
+    QUARTER_ID
+ORDER BY
+    QUARTER_ID DESC;
+```
+![](./Evidence/SQLT49.png)
+![](./Evidence/BIT49.png)
+
+
+### T50 Band Count % of Last 4 Quarters
+
+**SQLQuery**
+```sql
+
+WITH LATEST_BATCH AS (
+    SELECT MAX(BATCH_ID) AS LATEST_BATCH_DATE
+    FROM (
+        SELECT BATCH_ID
+        FROM MODULE2_ETL.CONTROL.C_BATCH_RECON
+        WHERE STATUS = 'PASSED'
+          AND SRC_FILE_NM IN (
+              'RECON:NET_SLS_WEEKLY',
+              'RECON:NET_SLS_BY_DATE',
+              'RECON:NET_SLS_FCT_VS_POS'
+          )
+        GROUP BY BATCH_ID
+        HAVING COUNT(DISTINCT SRC_FILE_NM) = 3
+    )
+),
+
+SELECTED_QUARTERS AS (
+    SELECT
+        QUARTER_KY,
+        QUARTER_ID
+    FROM MODULE2_ETL.GOLD.DIM_QUARTER
+    WHERE QUARTER_ID IN (
+        20263,
+        20262,
+        20261,
+        20254
+    )
+),
+
+QUARTER_ITEM_SALES AS (
+    SELECT
+        Q.QUARTER_ID,
+        F.ITEM_KY,
+        SUM(F.NET_SALES) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.FCT_SALES F
+    INNER JOIN MODULE2_ETL.GOLD.DIM_DAY DD
+        ON F.DAY_KY = DD.DAY_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_WEEK W
+        ON DD.WEEK_KY = W.WEEK_KY
+    INNER JOIN SELECTED_QUARTERS Q
+        ON W.QUARTER_KY = Q.QUARTER_KY
+    CROSS JOIN LATEST_BATCH B
+    WHERE DD.CALENDAR_DT <= B.LATEST_BATCH_DATE
+    GROUP BY
+        Q.QUARTER_ID,
+        F.ITEM_KY
+),
+
+ITEM_SALES AS (
+    SELECT
+        Q.QUARTER_ID,
+        I.ITEM_KY,
+        COALESCE(S.ITEM_NET_SALES, 0) AS ITEM_NET_SALES
+    FROM SELECTED_QUARTERS Q
+    CROSS JOIN MODULE2_ETL.GOLD.DIM_ITEM I
+    LEFT JOIN QUARTER_ITEM_SALES S
+        ON Q.QUARTER_ID = S.QUARTER_ID
+       AND I.ITEM_KY = S.ITEM_KY
+),
+
+SALES_LEVELS AS (
+    SELECT
+        QUARTER_ID,
+        ITEM_NET_SALES,
+        COUNT(*) AS ITEMS_AT_LEVEL,
+        SUM(ITEM_NET_SALES) AS SALES_AT_LEVEL
+    FROM ITEM_SALES
+    GROUP BY
+        QUARTER_ID,
+        ITEM_NET_SALES
+),
+
+SALES_LEVELS_WITH_PREVIOUS AS (
+    SELECT
+        QUARTER_ID,
+        ITEM_NET_SALES,
+        SALES_AT_LEVEL,
+
+        COALESCE(
+            SUM(SALES_AT_LEVEL) OVER (
+                PARTITION BY QUARTER_ID
+                ORDER BY ITEM_NET_SALES DESC
+                ROWS BETWEEN UNBOUNDED PRECEDING
+                         AND 1 PRECEDING
+            ),
+            0
+        ) AS PREVIOUS_RUNNING_SALES,
+
+        SUM(
+            CASE
+                WHEN ITEM_NET_SALES > 0
+                THEN SALES_AT_LEVEL
+                ELSE 0
+            END
+        ) OVER (
+            PARTITION BY QUARTER_ID
+        ) AS TOTAL_POSITIVE_SALES
+
+    FROM SALES_LEVELS
+),
+
+ITEM_BANDS AS (
+    SELECT
+        I.QUARTER_ID,
+        I.ITEM_KY,
+
+        CASE
+            WHEN I.ITEM_NET_SALES <= 0
+                THEN 'D'
+
+            WHEN L.PREVIOUS_RUNNING_SALES
+                 / NULLIF(L.TOTAL_POSITIVE_SALES, 0) < 0.80
+                THEN 'A'
+
+            WHEN L.PREVIOUS_RUNNING_SALES
+                 / NULLIF(L.TOTAL_POSITIVE_SALES, 0) < 0.95
+                THEN 'B'
+
+            ELSE 'C'
+        END AS PERFORMANCE_BAND
+
+    FROM ITEM_SALES I
+    INNER JOIN SALES_LEVELS_WITH_PREVIOUS L
+        ON I.QUARTER_ID = L.QUARTER_ID
+       AND I.ITEM_NET_SALES = L.ITEM_NET_SALES
+),
+
+BAND_COUNTS AS (
+    SELECT
+        QUARTER_ID,
+        COUNT(DISTINCT ITEM_KY) AS TOTAL_ITEMS,
+
+        COUNT(DISTINCT CASE
+            WHEN PERFORMANCE_BAND = 'A' THEN ITEM_KY
+        END) AS BAND_A,
+
+        COUNT(DISTINCT CASE
+            WHEN PERFORMANCE_BAND = 'B' THEN ITEM_KY
+        END) AS BAND_B,
+
+        COUNT(DISTINCT CASE
+            WHEN PERFORMANCE_BAND = 'C' THEN ITEM_KY
+        END) AS BAND_C,
+
+        COUNT(DISTINCT CASE
+            WHEN PERFORMANCE_BAND = 'D' THEN ITEM_KY
+        END) AS BAND_D
+
+    FROM ITEM_BANDS
+    GROUP BY QUARTER_ID
+)
+
+SELECT
+    QUARTER_ID AS QUARTER,
+    TOTAL_ITEMS,
+
+    ROUND(BAND_A * 100.0 / NULLIF(TOTAL_ITEMS, 0), 2)
+        AS BAND_A_PERCENTAGE,
+
+    ROUND(BAND_B * 100.0 / NULLIF(TOTAL_ITEMS, 0), 2)
+        AS BAND_B_PERCENTAGE,
+
+    ROUND(BAND_C * 100.0 / NULLIF(TOTAL_ITEMS, 0), 2)
+        AS BAND_C_PERCENTAGE,
+
+    ROUND(BAND_D * 100.0 / NULLIF(TOTAL_ITEMS, 0), 2)
+        AS BAND_D_PERCENTAGE
+
+FROM BAND_COUNTS
+ORDER BY QUARTER_ID DESC;
+```
+
+![](./Evidence/SQLT50.png)
+![](./Evidence/BIT50.png)
+
+### T51 Items that changed Band in 4 Quarter Range
+
+**SQLQuery**
+```sql
+
+WITH LATEST_BATCH AS (
+    SELECT MAX(BATCH_ID) AS LATEST_BATCH_DATE
+    FROM (
+        SELECT BATCH_ID
+        FROM MODULE2_ETL.CONTROL.C_BATCH_RECON
+        WHERE STATUS = 'PASSED'
+          AND SRC_FILE_NM IN (
+              'RECON:NET_SLS_WEEKLY',
+              'RECON:NET_SLS_BY_DATE',
+              'RECON:NET_SLS_FCT_VS_POS'
+          )
+        GROUP BY BATCH_ID
+        HAVING COUNT(DISTINCT SRC_FILE_NM) = 3
+    )
+),
+
+SELECTED_QUARTERS AS (
+    SELECT
+        QUARTER_KY,
+        QUARTER_ID
+    FROM MODULE2_ETL.GOLD.DIM_QUARTER
+    WHERE QUARTER_ID IN (20254, 20263)
+),
+
+QUARTER_ITEM_SALES AS (
+    SELECT
+        Q.QUARTER_ID,
+        F.ITEM_KY,
+        SUM(F.NET_SALES) AS ITEM_NET_SALES
+    FROM MODULE2_ETL.GOLD.FCT_SALES F
+    INNER JOIN MODULE2_ETL.GOLD.DIM_DAY DD
+        ON F.DAY_KY = DD.DAY_KY
+    INNER JOIN MODULE2_ETL.GOLD.DIM_WEEK W
+        ON DD.WEEK_KY = W.WEEK_KY
+    INNER JOIN SELECTED_QUARTERS Q
+        ON W.QUARTER_KY = Q.QUARTER_KY
+    CROSS JOIN LATEST_BATCH B
+    WHERE DD.CALENDAR_DT <= B.LATEST_BATCH_DATE
+    GROUP BY
+        Q.QUARTER_ID,
+        F.ITEM_KY
+),
+
+ITEM_SALES AS (
+    SELECT
+        Q.QUARTER_ID,
+        I.ITEM_KY,
+        COALESCE(S.ITEM_NET_SALES, 0) AS ITEM_NET_SALES
+    FROM SELECTED_QUARTERS Q
+    CROSS JOIN MODULE2_ETL.GOLD.DIM_ITEM I
+    LEFT JOIN QUARTER_ITEM_SALES S
+        ON Q.QUARTER_ID = S.QUARTER_ID
+       AND I.ITEM_KY = S.ITEM_KY
+),
+
+SALES_LEVELS AS (
+    SELECT
+        QUARTER_ID,
+        ITEM_NET_SALES,
+        SUM(ITEM_NET_SALES) AS SALES_AT_LEVEL
+    FROM ITEM_SALES
+    GROUP BY
+        QUARTER_ID,
+        ITEM_NET_SALES
+),
+
+SALES_LEVELS_WITH_PREVIOUS AS (
+    SELECT
+        QUARTER_ID,
+        ITEM_NET_SALES,
+        SALES_AT_LEVEL,
+
+        COALESCE(
+            SUM(SALES_AT_LEVEL) OVER (
+                PARTITION BY QUARTER_ID
+                ORDER BY ITEM_NET_SALES DESC
+                ROWS BETWEEN UNBOUNDED PRECEDING
+                         AND 1 PRECEDING
+            ),
+            0
+        ) AS PREVIOUS_RUNNING_SALES,
+
+        SUM(
+            CASE
+                WHEN ITEM_NET_SALES > 0
+                THEN SALES_AT_LEVEL
+                ELSE 0
+            END
+        ) OVER (
+            PARTITION BY QUARTER_ID
+        ) AS TOTAL_POSITIVE_SALES
+
+    FROM SALES_LEVELS
+),
+
+ITEM_BANDS AS (
+    SELECT
+        I.QUARTER_ID,
+        I.ITEM_KY,
+
+        CASE
+            WHEN I.ITEM_NET_SALES <= 0
+                THEN 'D'
+
+            WHEN L.PREVIOUS_RUNNING_SALES
+                 / NULLIF(L.TOTAL_POSITIVE_SALES, 0) < 0.80
+                THEN 'A'
+
+            WHEN L.PREVIOUS_RUNNING_SALES
+                 / NULLIF(L.TOTAL_POSITIVE_SALES, 0) < 0.95
+                THEN 'B'
+
+            ELSE 'C'
+        END AS PERFORMANCE_BAND
+
+    FROM ITEM_SALES I
+    INNER JOIN SALES_LEVELS_WITH_PREVIOUS L
+        ON I.QUARTER_ID = L.QUARTER_ID
+       AND I.ITEM_NET_SALES = L.ITEM_NET_SALES
+),
+
+ITEM_BAND_COMPARISON AS (
+    SELECT
+        ITEM_KY,
+
+        MAX(
+            CASE
+                WHEN QUARTER_ID = 20254
+                THEN PERFORMANCE_BAND
+            END
+        ) AS FROM_BAND,
+
+        MAX(
+            CASE
+                WHEN QUARTER_ID = 20263
+                THEN PERFORMANCE_BAND
+            END
+        ) AS TO_BAND
+
+    FROM ITEM_BANDS
+    GROUP BY ITEM_KY
+)
+
+SELECT
+    I.ITEM_KY * 6 + 7 AS ITEM_NUMBER,
+
+    I.ITEM_NAME
+        || ' ('
+        || COALESCE(I.SIZE, 'No Size')
+        || ', '
+        || COALESCE(I.COLOR, 'No Color')
+        || ')' AS ITEM_NAME,
+
+    C.CLASS_NAME AS CLASS,
+    B.FROM_BAND,
+    B.TO_BAND
+
+FROM ITEM_BAND_COMPARISON B
+INNER JOIN MODULE2_ETL.GOLD.DIM_ITEM I
+    ON B.ITEM_KY = I.ITEM_KY
+INNER JOIN MODULE2_ETL.GOLD.DIM_CLASS C
+    ON I.CLASS_KY = C.CLASS_KY
+
+WHERE B.FROM_BAND <> B.TO_BAND
+
+ORDER BY ITEM_NUMBER
+LIMIT 10;
+```
+
+![](./Evidence/SQLT51.png)
+![](./Evidence/BIT51.png)
+
+### T52 - Drill Through Implementation
+![](./Evidence/DT1.png)![](./Evidence/DT2.png)
+
+### T53 - Measures checks in Item Sales Detail Page
+**SQL Query**
+
+```sql
+WITH COMPLETE_BATCHES AS (
+    SELECT BATCH_ID
+    FROM MODULE2_ETL.CONTROL.C_BATCH_RECON
+    WHERE STATUS = 'PASSED'
+      AND SRC_FILE_NM IN (
+          'RECON:NET_SLS_WEEKLY',
+          'RECON:NET_SLS_BY_DATE',
+          'RECON:NET_SLS_FCT_VS_POS'
+      )
+    GROUP BY BATCH_ID
+    HAVING COUNT(DISTINCT SRC_FILE_NM) = 3
+),
+
+LATEST_BATCH AS (
+    SELECT MAX(BATCH_ID) AS LATEST_LOADED_DATE
+    FROM COMPLETE_BATCHES
+),
+
+QUARTER_CALENDAR AS (
+    SELECT
+        Q.QUARTER_KY,
+        Q.QUARTER_ID,
+        Q.YEAR_KY,
+        Q.QUARTER_NUMBER,
+        MIN(D.CALENDAR_DT) AS QUARTER_START_DATE,
+        MAX(D.CALENDAR_DT) AS QUARTER_END_DATE
+    FROM MODULE2_ETL.GOLD.DIM_QUARTER Q
+    JOIN MODULE2_ETL.GOLD.DIM_WEEK W
+        ON Q.QUARTER_KY = W.QUARTER_KY
+    JOIN MODULE2_ETL.GOLD.DIM_DAY D
+        ON W.WEEK_KY = D.WEEK_KY
+    GROUP BY
+        Q.QUARTER_KY,
+        Q.QUARTER_ID,
+        Q.YEAR_KY,
+        Q.QUARTER_NUMBER
+),
+
+QUARTER_SEQUENCE AS (
+    SELECT
+        *,
+        ROW_NUMBER() OVER (
+            ORDER BY YEAR_KY, QUARTER_NUMBER
+        ) AS QUARTER_SEQUENCE_NUMBER
+    FROM QUARTER_CALENDAR
+),
+
+SELECTED_QUARTER AS (
+    SELECT *
+    FROM QUARTER_SEQUENCE
+    WHERE QUARTER_ID = 20263
+),
+
+QUARTERS_FOR_COMPARISON AS (
+    SELECT Q.*
+    FROM QUARTER_SEQUENCE Q
+    CROSS JOIN SELECTED_QUARTER S
+    WHERE Q.QUARTER_SEQUENCE_NUMBER BETWEEN
+          S.QUARTER_SEQUENCE_NUMBER - 3
+          AND S.QUARTER_SEQUENCE_NUMBER
+),
+
+QUARTER_ITEM_SALES AS (
+    SELECT
+        Q.QUARTER_ID,
+        F.ITEM_KY,
+        SUM(F.NET_SALES) AS ITEM_NET_SALES
+    FROM QUARTERS_FOR_COMPARISON Q
+    CROSS JOIN LATEST_BATCH L
+    JOIN MODULE2_ETL.GOLD.DIM_WEEK W
+        ON W.QUARTER_KY = Q.QUARTER_KY
+    JOIN MODULE2_ETL.GOLD.DIM_DAY D
+        ON D.WEEK_KY = W.WEEK_KY
+       AND D.CALENDAR_DT >= Q.QUARTER_START_DATE
+       AND D.CALENDAR_DT <= LEAST(
+            Q.QUARTER_END_DATE,
+            L.LATEST_LOADED_DATE
+       )
+    JOIN MODULE2_ETL.GOLD.FCT_SALES F
+        ON F.DAY_KY = D.DAY_KY
+    GROUP BY
+        Q.QUARTER_ID,
+        F.ITEM_KY
+),
+
+ITEM_SALES AS (
+    SELECT
+        Q.QUARTER_ID,
+        I.ITEM_KY,
+        I.ITEM_ID,
+        COALESCE(S.ITEM_NET_SALES, 0) AS ITEM_NET_SALES
+    FROM QUARTERS_FOR_COMPARISON Q
+    CROSS JOIN MODULE2_ETL.GOLD.DIM_ITEM I
+    LEFT JOIN QUARTER_ITEM_SALES S
+        ON S.QUARTER_ID = Q.QUARTER_ID
+       AND S.ITEM_KY = I.ITEM_KY
+),
+
+SALES_LEVELS AS (
+    SELECT
+        QUARTER_ID,
+        ITEM_NET_SALES,
+        SUM(ITEM_NET_SALES) AS SALES_AT_LEVEL
+    FROM ITEM_SALES
+    GROUP BY
+        QUARTER_ID,
+        ITEM_NET_SALES
+),
+
+SALES_LEVELS_WITH_PREVIOUS AS (
+    SELECT
+        QUARTER_ID,
+        ITEM_NET_SALES,
+        SALES_AT_LEVEL,
+
+        COALESCE(
+            SUM(SALES_AT_LEVEL) OVER (
+                PARTITION BY QUARTER_ID
+                ORDER BY ITEM_NET_SALES DESC
+                ROWS BETWEEN UNBOUNDED PRECEDING
+                         AND 1 PRECEDING
+            ),
+            0
+        ) AS PREVIOUS_RUNNING_SALES,
+
+        SUM(
+            CASE
+                WHEN ITEM_NET_SALES > 0
+                THEN SALES_AT_LEVEL
+                ELSE 0
+            END
+        ) OVER (
+            PARTITION BY QUARTER_ID
+        ) AS TOTAL_POSITIVE_SALES
+
+    FROM SALES_LEVELS
+),
+
+ITEM_BANDS AS (
+    SELECT
+        I.QUARTER_ID,
+        I.ITEM_KY,
+        I.ITEM_ID,
+        I.ITEM_NET_SALES,
+
+        CASE
+            WHEN I.ITEM_NET_SALES <= 0 THEN 'D'
+
+            WHEN
+                COALESCE(
+                    S.PREVIOUS_RUNNING_SALES
+                    / NULLIF(S.TOTAL_POSITIVE_SALES, 0),
+                    0
+                ) < 0.80
+            THEN 'A'
+
+            WHEN
+                COALESCE(
+                    S.PREVIOUS_RUNNING_SALES
+                    / NULLIF(S.TOTAL_POSITIVE_SALES, 0),
+                    0
+                ) < 0.95
+            THEN 'B'
+
+            ELSE 'C'
+        END AS PERFORMANCE_BAND
+
+    FROM ITEM_SALES I
+    JOIN SALES_LEVELS_WITH_PREVIOUS S
+        ON S.QUARTER_ID = I.QUARTER_ID
+       AND S.ITEM_NET_SALES = I.ITEM_NET_SALES
+),
+
+BAND_MOVEMENT AS (
+    SELECT
+        I.ITEM_ID,
+        MAX(
+            CASE
+                WHEN B.QUARTER_ID = (
+                    SELECT QUARTER_ID
+                    FROM QUARTERS_FOR_COMPARISON
+                    QUALIFY ROW_NUMBER() OVER (
+                        ORDER BY QUARTER_SEQUENCE_NUMBER
+                    ) = 1
+                )
+                THEN B.PERFORMANCE_BAND
+            END
+        ) AS FROM_BAND,
+
+        MAX(
+            CASE
+                WHEN B.QUARTER_ID = S.QUARTER_ID
+                THEN B.PERFORMANCE_BAND
+            END
+        ) AS TO_BAND
+
+    FROM MODULE2_ETL.GOLD.DIM_ITEM I
+    JOIN ITEM_BANDS B
+        ON B.ITEM_KY = I.ITEM_KY
+    CROSS JOIN SELECTED_QUARTER S
+    WHERE I.ITEM_ID = 50008
+    GROUP BY I.ITEM_ID
+),
+
+SELECTED_ITEM_METRICS AS (
+    SELECT
+        I.ITEM_ID,
+        SUM(F.NET_SALES) AS TOTAL_NET_SALES,
+        COUNT(DISTINCT F.TRANSACTION_ID) AS TOTAL_TRANSACTION_COUNT,
+        SUM(F.SLS_QTY) AS TOTAL_UNITS_SOLD
+    FROM MODULE2_ETL.GOLD.DIM_ITEM I
+    CROSS JOIN SELECTED_QUARTER Q
+    CROSS JOIN LATEST_BATCH L
+    LEFT JOIN MODULE2_ETL.GOLD.DIM_WEEK W
+        ON W.QUARTER_KY = Q.QUARTER_KY
+    LEFT JOIN MODULE2_ETL.GOLD.DIM_DAY D
+        ON D.WEEK_KY = W.WEEK_KY
+       AND D.CALENDAR_DT >= Q.QUARTER_START_DATE
+       AND D.CALENDAR_DT <= LEAST(
+            Q.QUARTER_END_DATE,
+            L.LATEST_LOADED_DATE
+       )
+    LEFT JOIN MODULE2_ETL.GOLD.FCT_SALES F
+        ON F.DAY_KY = D.DAY_KY
+       AND F.ITEM_KY = I.ITEM_KY
+    WHERE I.ITEM_ID = 50008
+    GROUP BY I.ITEM_ID
+)
+
+SELECT
+    M.TOTAL_NET_SALES AS "Total Net Sales",
+
+    M.TOTAL_TRANSACTION_COUNT AS "Total Transaction with Item",
+
+    M.TOTAL_UNITS_SOLD AS "Total Units Sold of Item",
+
+    BM.FROM_BAND || ' → ' || BM.TO_BAND AS "Band Movement of Item",
+
+    M.TOTAL_NET_SALES
+        / NULLIF(M.TOTAL_TRANSACTION_COUNT, 0)
+        AS "Average Sales / Transaction"
+
+FROM SELECTED_ITEM_METRICS M
+LEFT JOIN BAND_MOVEMENT BM
+    ON BM.ITEM_ID = M.ITEM_ID;
+```
+
+![](./Evidence/SQLT53.png)
+![](./Evidence/BIT53.png)

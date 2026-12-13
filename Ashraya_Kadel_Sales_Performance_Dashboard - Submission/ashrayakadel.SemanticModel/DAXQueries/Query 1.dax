@@ -1,0 +1,117 @@
+
+DEFINE 
+
+MEASURE FCT_SALES [Discount %] = DIVIDE(SUM(FCT_SALES[Discount]),SUM(FCT_SALES[SLS_AMT]),0)
+
+MEASURE FCT_SALES [Net Sales] = SUM(FCT_SALES[NET_SALES]) 
+
+MEASURE FCT_SALES [Units Sold] = SUM(FCT_SALES[SLS_QTY])
+
+MEASURE FCT_SALES [Transaction Count] = DISTINCTCOUNT(FCT_SALES[TRANSACTION_ID]) 
+
+MEASURE DIM_QUARTER [Dynamic Header Text] = 
+VAR SelectedQtr = 
+    IF(
+        ISFILTERED('DIM_QUARTER'[QUARTER_NAME]), 
+        SELECTEDVALUE('DIM_QUARTER'[QUARTER_NAME]), 
+        "All Quarters"
+    )
+VAR MinDate = FORMAT(MIN('DIM_DAY'[Calendar_DT]), "DD MMM YYYY")
+VAR MaxDate = FORMAT(MAX('DIM_DAY'[Calendar_DT]), "DD MMM YYYY")
+
+RETURN
+"Quarter to date | Selected quarter: " & SelectedQtr & " | " & MinDate & " - " & MaxDate
+
+
+MEASURE FCT_SALES [ABV] = DIVIDE([Net Sales], [Transaction Count])
+
+MEASURE FCT_SALES[PY Net Sales] = 
+	CALCULATE ( 
+    [Net Sales], 
+    REMOVEFILTERS ( 'DIM_DAY'[CALENDAR_DT] ), 
+    TREATAS ( VALUES ( 'DIM_DAY'[PY_DATE] ), 'DIM_DAY'[CALENDAR_DT]) 
+	)
+
+
+MEASURE FCT_SALES[Net Sales YoY Colour] =
+SWITCH(
+    TRUE(),
+    [Net Sales YoY%] > 0, "#008000",
+    [Net Sales YoY%] < 0, "#FF0000",
+    "#808080"
+)
+
+MEASURE FCT_SALES[Units Sold YoY Colour] =
+SWITCH(
+    TRUE(),
+    [Units Sold YoY%] > 0, "#008000",
+    [Units Sold YoY%] < 0, "#FF0000",
+    "#808080"
+)
+
+MEASURE FCT_SALES[Transaction Count YoY Colour] =
+SWITCH(
+    TRUE(),
+    [Transaction Count YoY%] > 0, "#008000",
+    [Transaction Count YoY%] < 0, "#FF0000",
+    "#808080"
+)
+
+MEASURE FCT_SALES[ABV YoY Colour] =
+SWITCH(
+    TRUE(),
+    [ABV YoY%] > 0, "#008000",
+    [ABV YoY%] < 0, "#FF0000",
+    "#808080"
+)
+
+MEASURE FCT_SALES[Discount YoY Colour] =
+SWITCH(
+    TRUE(),
+    [Discount YoY%] < 0, "#008000",
+    [Discount YoY%] > 0, "#FF0000",
+    "#808080"
+)
+
+measure FCT_SALES[YoY] = [Net Sales] - [PY Net Sales]
+            
+measure FCT_SALES[YoY Color] = 
+			IF(
+    			[YoY] <= 0,
+    			"#FF0000",
+    			"#008000"
+			)
+			
+measure FCT_SALES[YoY%] = DIVIDE([YoY],[PY Net Sales])
+
+
+measure FCT_SALES[YoY% Colour] =
+SWITCH(
+    TRUE(),
+    [YoY%] > 0, "#008000",
+    [YoY%] < 0, "#FF0000",
+    "#808080"
+)
+
+measure FCT_SALES[Latest Sales Date] =
+CALCULATE(
+    MAX(DIM_DAY[CALENDAR_DT]),
+    REMOVEFILTERS(DIM_DAY),
+    REMOVEFILTERS(DIM_QUARTER),
+    REMOVEFILTERS('Quarter Selector Table'),
+    FILTER(
+        ALL(FCT_SALES),
+        NOT ISBLANK(FCT_SALES[SLS_AMT])
+    )
+)
+
+MEASURE FCT_SALES[Show Available Dates] =
+VAR _LatestDate = [Latest Sales Date]
+VAR _CurrentDate = MAX(DIM_DAY[CALENDAR_DT])
+RETURN
+    IF(
+        NOT ISBLANK(_LatestDate)
+            && _CurrentDate <= _LatestDate,
+        1,
+        0
+    )

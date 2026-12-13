@@ -1,0 +1,163 @@
+table DIM_LOCATION
+	lineageTag: 6d0b4f81-ec09-4611-9429-2a4e68794904
+
+	column LOCATION_KY
+		dataType: double
+		lineageTag: 717b1be2-7d7b-4c7d-93a3-a6059619e826
+		summarizeBy: none
+		sourceColumn: LOCATION_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCATION_ID
+		dataType: double
+		lineageTag: f07cbe6f-2ab6-4611-9c79-8a4638b43ef6
+		summarizeBy: count
+		sourceColumn: LOCATION_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCATION_NAME
+		dataType: string
+		lineageTag: f12fbfef-80e8-47cc-a4ec-a03d7e4ae4ad
+		summarizeBy: none
+		sourceColumn: LOCATION_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADDRESS_LINE
+		dataType: string
+		lineageTag: 43831357-1d4b-4f33-934c-d14d23486319
+		summarizeBy: none
+		sourceColumn: ADDRESS_LINE
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOCATION_TYPE
+		dataType: string
+		lineageTag: ffa6581e-09ef-44c0-972c-0c9a50abaddf
+		summarizeBy: none
+		sourceColumn: LOCATION_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DISTRICT_KY
+		dataType: double
+		lineageTag: d39761cc-beeb-4556-b25d-d049824df1db
+		summarizeBy: none
+		sourceColumn: DISTRICT_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REC_INS_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e87a4007-b9a8-45b6-9385-9c8680f9ba58
+		summarizeBy: none
+		sourceColumn: REC_INS_TS
+
+		variation Variation
+			isDefault
+			relationship: cda3956c-139e-4585-80fe-5e7ceba76058
+			defaultHierarchy: LocalDateTable_21f3b295-ced5-4652-a513-388c5515ab4a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_UPDT_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 284dc817-7506-45e6-8347-7ba54abaa167
+		summarizeBy: none
+		sourceColumn: REC_UPDT_TS
+
+		variation Variation
+			isDefault
+			relationship: 681d983b-b8f2-443b-a975-41e2bf6a6a22
+			defaultHierarchy: LocalDateTable_e0e34513-e59f-4f6b-b72d-7ac30023cf66.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SRC_SYS_CD
+		dataType: string
+		lineageTag: 88f64e70-060f-4183-8842-ce63c2bfa7b6
+		summarizeBy: none
+		sourceColumn: SRC_SYS_CD
+
+		annotation SummarizationSetBy = Automatic
+
+	column BATCH_ID
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 72d6cd77-3d34-49fe-b943-14cec854d893
+		summarizeBy: none
+		sourceColumn: BATCH_ID
+
+		variation Variation
+			isDefault
+			relationship: 895fe67e-e4d7-43ef-bb16-eddf36d0ba20
+			defaultHierarchy: LocalDateTable_8700b2ba-6522-40bd-935f-a090830e4488.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_FROM_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 472d34c1-cf0b-4401-bb19-f112bde51cbb
+		summarizeBy: none
+		sourceColumn: EFF_FROM_DATE
+
+		variation Variation
+			isDefault
+			relationship: 4f2bc637-a9e2-4eb6-8c64-14b45f1ad8a1
+			defaultHierarchy: LocalDateTable_de3769ba-a962-4a06-8530-f4d02b481a68.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_TO_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ade87e5f-dc0a-4c45-ad9c-d782169017f6
+		summarizeBy: none
+		sourceColumn: EFF_TO_DATE
+
+		variation Variation
+			isDefault
+			relationship: a6557fb2-824f-4cb0-9696-f8fd7289825e
+			defaultHierarchy: LocalDateTable_24310462-9a59-4d61-ac24-771da4c21460.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CURR_FLG
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 77fa367f-6909-4d6b-8419-43e987f55ddc
+		summarizeBy: none
+		sourceColumn: CURR_FLG
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_LOCATION = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("UWXSRSS-VJ54584.snowflakecomputing.com","MODULE2_ETL",[Implementation="2.0"]),
+				    MODULE2_ETL_Database = Source{[Name="MODULE2_ETL",Kind="Database"]}[Data],
+				    GOLD_Schema = MODULE2_ETL_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    DIM_LOCATION_Table = GOLD_Schema{[Name="DIM_LOCATION",Kind="Table"]}[Data]
+				in
+				    DIM_LOCATION_Table
+
+	annotation PBI_ResultType = Table
+

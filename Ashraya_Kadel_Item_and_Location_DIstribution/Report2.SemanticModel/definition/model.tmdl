@@ -1,0 +1,122 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["DIM_CLASS","DIM_COMPANY","DIM_CUSTOMER","DIM_DAY","DIM_DEPARTMENT","DIM_DISTRICT","DIM_ITEM","DIM_LOCATION","DIM_QUARTER","DIM_STATE","DIM_WEEK","DIM_YEAR","FCT_SALES","C_BATCH_RECON"]
+
+ref table DIM_CLASS
+ref table DateTableTemplate_d49bde2c-9b9a-4980-b0a2-ad693c9977eb
+ref table LocalDateTable_a08db004-1cf0-400e-af11-bbcd2f4f363e
+ref table LocalDateTable_79b7af3e-6cde-40e6-99b2-b91986c66051
+ref table LocalDateTable_27e2158e-2ea7-40a1-a803-e033ae6aad64
+ref table LocalDateTable_00fb8cb3-c13c-4c68-977c-079876697750
+ref table LocalDateTable_9cccbfb8-a174-4b4b-8a43-fa0e3841cd61
+ref table DIM_COMPANY
+ref table LocalDateTable_11e7517c-bd26-4818-8ec1-b19de33326c8
+ref table LocalDateTable_736d74db-ccaf-4c11-837e-48d01d1f8353
+ref table LocalDateTable_73e2c298-f12f-4f23-85a7-f4969727b06e
+ref table LocalDateTable_1532cbb4-9568-4fd6-a7ab-9bb60cfe02d5
+ref table LocalDateTable_9eb0731b-8181-4d17-bcbf-66369e56893b
+ref table DIM_CUSTOMER
+ref table LocalDateTable_ee072b24-5d0a-4b50-9bb0-ca21041af274
+ref table LocalDateTable_15449fe6-1bc6-4d4d-bf60-75b69f1e17a9
+ref table LocalDateTable_dcccf2db-dd44-4434-8b9c-97ea6eeadea6
+ref table LocalDateTable_f22fc11a-732c-47b7-8fcf-ad8a30988aec
+ref table LocalDateTable_6475b0c7-63e1-4bbb-a194-376781b09026
+ref table DIM_DAY
+ref table LocalDateTable_3d99c3d0-ac95-44b6-95e8-a68f7c9afcc4
+ref table LocalDateTable_89686b06-bc0e-4c44-8f5b-6fab678687cf
+ref table LocalDateTable_89bf5e69-b8de-4901-8d66-647e254c7c2d
+ref table LocalDateTable_5696e67d-aaa9-4c59-811d-1fda7b476a36
+ref table LocalDateTable_553ef69f-1e65-4cfb-87a3-b2d970890cfb
+ref table LocalDateTable_9302725c-a198-43e9-a1c2-80fc8b383578
+ref table DIM_DEPARTMENT
+ref table LocalDateTable_98a68450-c30b-4cc0-99a3-edc84d069b3f
+ref table LocalDateTable_44e983c9-6bff-41d5-988d-569bb0b76387
+ref table LocalDateTable_81b7468e-d4f3-47c0-9874-99a869a06e7c
+ref table LocalDateTable_eab9da94-77cb-47ac-9a6e-2b059d24e721
+ref table LocalDateTable_e02fc96c-df97-4815-a03d-b3a27a81eb6a
+ref table DIM_DISTRICT
+ref table LocalDateTable_db59b978-7769-4866-862f-21f96655957f
+ref table LocalDateTable_830ee9f7-f3ce-4d34-a9af-c10f6203d86f
+ref table LocalDateTable_dd0ea7a6-1280-4a94-b881-bc1198fb031e
+ref table LocalDateTable_afa10e31-7fa3-4cc9-967c-29f946c74d5b
+ref table LocalDateTable_e92c2a0d-1c4d-485c-bae7-f85b22ed3307
+ref table DIM_ITEM
+ref table LocalDateTable_803dbdf0-ad19-4894-af39-f8f6a5108071
+ref table LocalDateTable_34dafd4c-799c-4bd4-a8c0-0cd599b74821
+ref table LocalDateTable_72c12686-4306-42fa-b5dd-e7c0028bce5e
+ref table LocalDateTable_6c799c4d-33eb-4a76-9d47-2106303e1453
+ref table LocalDateTable_3db9d33a-b5fa-4032-bdfb-65ca6344e46f
+ref table DIM_LOCATION
+ref table LocalDateTable_21f3b295-ced5-4652-a513-388c5515ab4a
+ref table LocalDateTable_e0e34513-e59f-4f6b-b72d-7ac30023cf66
+ref table LocalDateTable_8700b2ba-6522-40bd-935f-a090830e4488
+ref table LocalDateTable_de3769ba-a962-4a06-8530-f4d02b481a68
+ref table LocalDateTable_24310462-9a59-4d61-ac24-771da4c21460
+ref table DIM_QUARTER
+ref table LocalDateTable_1748b38e-4ea7-4320-91f4-b5cc89de53d4
+ref table LocalDateTable_4ba81756-01c6-4916-9c31-59c51aa6751b
+ref table LocalDateTable_db85ab13-f9b4-40e7-a505-e7f9c7e496eb
+ref table LocalDateTable_17504778-a5bb-463a-bedd-aec27506c068
+ref table LocalDateTable_b2e64a4d-fca9-41ad-9220-59ecc4d09fcc
+ref table LocalDateTable_a8510ea6-4add-4140-ad50-d85c5842c199
+ref table LocalDateTable_8674fa87-686d-4026-9f7a-100e85c203ac
+ref table DIM_STATE
+ref table LocalDateTable_94fe65ed-c783-4c39-9337-48b1e5120ac5
+ref table LocalDateTable_2f870e52-3add-4d2d-b5ad-e1dbc89008ef
+ref table LocalDateTable_106a23f2-c04e-4456-be46-b5fbc02c4d69
+ref table LocalDateTable_f39a9ae9-c988-4ba7-b7c0-b186a25e7520
+ref table LocalDateTable_9fb359a7-0ef2-4ed6-bd72-39e9469754c6
+ref table DIM_WEEK
+ref table LocalDateTable_3b66cb8e-a1d9-42d9-a829-7f9ebeddd74a
+ref table LocalDateTable_ce016e95-f435-435a-a5e9-b6840104e4b4
+ref table LocalDateTable_887a8ad4-b1e6-4a9f-b4fa-73e361f09e49
+ref table LocalDateTable_2fb3d537-9a21-4ac4-ad41-4f50c36859d1
+ref table LocalDateTable_b54510b1-966a-49c6-bd04-22d38d333a1d
+ref table LocalDateTable_fe65bd77-a148-44d4-8397-ceb47c0cedf4
+ref table LocalDateTable_748f58b6-e1c2-4452-a05c-1daf0385e82c
+ref table DIM_YEAR
+ref table LocalDateTable_f0768a96-03f4-423a-829c-95181ccfe551
+ref table LocalDateTable_4f17ee44-2e08-4a9d-b5c6-c587129fbe27
+ref table LocalDateTable_40a39299-6793-40d0-a003-27384035f80e
+ref table LocalDateTable_977467df-8e6a-488f-a610-14a378b5f7a9
+ref table LocalDateTable_6c9637e1-b145-48ee-a1a2-ada7040808cc
+ref table LocalDateTable_ddac474f-e202-496d-942c-e33ce6efa222
+ref table LocalDateTable_9f532541-1c4c-4959-9ce9-2554b2a3f739
+ref table FCT_SALES
+ref table LocalDateTable_634f14e2-77bd-4e6a-8b44-cb1b3c87bb5a
+ref table LocalDateTable_6f3c019b-372d-44a3-8e1c-b803269d5f34
+ref table LocalDateTable_ea016e3a-77fb-4509-b359-d73f20621f61
+ref table LocalDateTable_bf337d7d-ec91-4c94-935b-cb8e1d0709fa
+ref table 'Display Mode'
+ref table 'Year Selector'
+ref table 'Quarter Selector'
+ref table _Measures
+ref table C_BATCH_RECON
+ref table LocalDateTable_d26711fa-ff55-4a03-a0b0-42e079ce0d88
+ref table LocalDateTable_1944125f-39da-4c10-93ab-90212dc87910
+ref table 'Total Axis'
+ref table 'Dimension Parameter'
+ref table 'Performance Band Selector'
+ref table 'Display Measure Parameter'
+ref table 'Matrix Column Selector'
+ref table Parameter
+ref table 'Item Drill Parameter'
+ref table 'Universal Axis'
+ref table 'Universal Drill Parameter'
+ref table 'Drill Parameter Mapping'
+ref table 'Quarter Axis'
+ref table 'P2 Band Movement Type'
+
+ref cultureInfo en-US
+

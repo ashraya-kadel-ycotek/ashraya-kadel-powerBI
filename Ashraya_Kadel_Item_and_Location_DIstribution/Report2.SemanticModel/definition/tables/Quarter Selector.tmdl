@@ -1,0 +1,96 @@
+table 'Quarter Selector'
+	lineageTag: 25a75892-d531-4fb2-b5a7-1c31313827c7
+
+	column 'Quarter Name'
+		lineageTag: 65617900-7e3a-497f-a4ee-17fb3e3a7410
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter Name]
+		sortByColumn: 'Quarter Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUARTER_KY
+		lineageTag: 339e217b-b37f-4414-b88f-91d4ab51fa22
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [QUARTER_KY]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column YEAR_KY
+		lineageTag: aab5cfb6-4aee-4b5b-b400-25fe2d41e0a3
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [YEAR_KY]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Quarter Sort'
+		lineageTag: 636a16fa-e20d-40c9-b8f5-0158180e12b8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quarter Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUARTER_NUMBER
+		lineageTag: f87c3630-1dff-483d-becc-d49924fe105b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [QUARTER_NUMBER]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Year Quarter'
+		lineageTag: 4627811c-73c7-4992-a5e0-b0aff61c502e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Quarter]
+		sortByColumn: 'Quarter Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Quarter Selector' = calculated
+		mode: import
+		source =
+				
+				SELECTCOLUMNS(
+				    DIM_QUARTER,
+				
+				    "Quarter Name",
+				        "Q" & FORMAT(DIM_QUARTER[QUARTER_NUMBER], "0"),
+				
+				    "Year Quarter",
+				        FORMAT(
+				            LOOKUPVALUE(
+				                DIM_YEAR[ISO_YEAR_NUMBER],
+				                DIM_YEAR[YEAR_KY], DIM_QUARTER[YEAR_KY]
+				            ),
+				            "0"
+				        )
+				        & " Q"
+				        & FORMAT(DIM_QUARTER[QUARTER_NUMBER], "0"),
+				
+				    "QUARTER_NUMBER", DIM_QUARTER[QUARTER_NUMBER],
+				    "QUARTER_KY", DIM_QUARTER[QUARTER_KY],
+				    "YEAR_KY", DIM_QUARTER[YEAR_KY],
+				
+				    "Quarter Sort",
+				        LOOKUPVALUE(
+				            DIM_YEAR[ISO_YEAR_NUMBER],
+				            DIM_YEAR[YEAR_KY], DIM_QUARTER[YEAR_KY]
+				        ) * 10
+				        + DIM_QUARTER[QUARTER_NUMBER]
+				)
+
+	annotation PBI_Id = a7aa272b934f4260a9f95d9490286c0b
+

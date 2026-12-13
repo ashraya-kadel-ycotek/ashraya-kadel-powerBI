@@ -1,0 +1,1002 @@
+table FCT_SALES
+	lineageTag: 3550500d-5d45-4533-866e-b538800c7912
+
+	measure 'Transaction Count' = DISTINCTCOUNT(FCT_SALES[TRANSACTION_ID])
+		formatString: 0
+		lineageTag: 45a5066b-ae85-412d-8232-47fe386ebb90
+
+	measure 'Net Sales' = SUM(FCT_SALES[NET_SALES])
+		formatString: #,0.00
+		lineageTag: 5363fc28-1869-4f67-a6ca-93b0022dda3e
+
+	measure 'Units Sold' = SUM(FCT_SALES[SLS_QTY])
+		formatString: 0
+		lineageTag: 35bba14b-e7db-4c07-98be-98a292765292
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure ABV = DIVIDE([Net Sales], [Transaction Count])
+		lineageTag: 91e33972-56e1-4785-9d26-60d9f15be58f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Discount %' = DIVIDE(SUM(FCT_SALES[Discount]),SUM(FCT_SALES[SLS_AMT]),0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b319d289-1cdb-4050-97f1-237767205e2a
+
+	measure 'PY Net Sales' = ```
+			
+				CALCULATE ( 
+			    [Net Sales], 
+			    REMOVEFILTERS ( 'DIM_DAY'[CALENDAR_DT] ), 
+			    TREATAS ( VALUES ( 'DIM_DAY'[PY_DATE] ), 'DIM_DAY'[CALENDAR_DT]) 
+				)
+			```
+		lineageTag: dcddd84e-3ad5-420f-bf82-7d6fc29381fa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure YoY = [Net Sales] - [PY Net Sales]
+		lineageTag: 607f78cd-8deb-4e43-8f42-d2d8f6892874
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY Color' =
+			
+						IF(
+			    			[YoY] <= 0,
+			    			"#FF0000",
+			    			"#008000"
+						)
+		lineageTag: 0f3a485f-c598-48f0-b084-75055cb563cf
+
+	measure YoY% = DIVIDE([YoY],[PY Net Sales])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 24ce0b23-bceb-435e-b367-7979699c8f8e
+
+	measure 'YoY% Colour' =
+			
+			SWITCH(
+			    TRUE(),
+			    [YoY%] > 0, "#008000",
+			    [YoY%] < 0, "#FF0000",
+			    "#808080"
+			)
+		lineageTag: b50ec693-a31b-4713-be7d-5d5250183cec
+
+	measure 'Latest Sales Date' =
+			
+			CALCULATE(
+			    MAX(DIM_DAY[CALENDAR_DT]),
+			    REMOVEFILTERS(DIM_DAY),
+			    REMOVEFILTERS(DIM_QUARTER),
+			    REMOVEFILTERS('Quarter Selector Table'),
+			    FILTER(
+			        ALL(FCT_SALES),
+			        NOT ISBLANK(FCT_SALES[SLS_AMT])
+			    )
+			)
+		formatString: General Date
+		lineageTag: aabd6580-e517-4b4f-839b-95fc85f9ec3a
+
+	measure 'Show Available Dates' =
+			
+			VAR _LatestDate = [Latest Sales Date]
+			VAR _CurrentDate = MAX(DIM_DAY[CALENDAR_DT])
+			RETURN
+			    IF(
+			        NOT ISBLANK(_LatestDate)
+			            && _CurrentDate <= _LatestDate,
+			        1,
+			        0
+			    )
+		formatString: 0
+		lineageTag: ede49e2f-2547-4d8d-8e0b-7c8668bd3afd
+
+	measure 'PY Units Sold' = ```
+			
+			    CALCULATE(
+			    [Units Sold],
+			    REMOVEFILTERS(DIM_DAY[CALENDAR_DT]),
+			    TREATAS(
+			        VALUES(DIM_DAY[PY_DATE]),
+			        DIM_DAY[CALENDAR_DT]
+			    )
+			)
+			```
+		lineageTag: 8449613c-2703-43e5-9e2c-fccfdfcf7192
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PY Transaction Count' =
+			CALCULATE(
+			    [Transaction Count],
+			    REMOVEFILTERS(DIM_DAY[CALENDAR_DT]),
+			    TREATAS(
+			        VALUES(DIM_DAY[PY_DATE]),
+			        DIM_DAY[CALENDAR_DT]
+			    )
+			)
+		formatString: 0
+		lineageTag: 6083d357-634a-4ea1-b8f6-8e8c5632e0a7
+
+	measure 'PY ABV' =
+			CALCULATE(
+			    [ABV],
+			    REMOVEFILTERS(DIM_DAY[CALENDAR_DT]),
+			    TREATAS(
+			        VALUES(DIM_DAY[PY_DATE]),
+			        DIM_DAY[CALENDAR_DT]
+			    )
+			)
+		lineageTag: b3563f2c-c49c-482d-a84b-486ffc6d1e7b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PY Discount' =
+			CALCULATE(
+			    [Discount %],
+			    REMOVEFILTERS(DIM_DAY[CALENDAR_DT]),
+			    TREATAS(
+			        VALUES(DIM_DAY[PY_DATE]),
+			        DIM_DAY[CALENDAR_DT]
+			    )
+			)
+		lineageTag: 858bd07c-2e23-45c5-a282-7d5d5c7ce892
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Sales YoY Colour' =
+			
+			SWITCH(
+			    TRUE(),
+			    [Net Sales YoY%] > 0, "#008000",
+			    [Net Sales YoY%] < 0, "#FF0000",
+			    "#808080"
+			)
+		lineageTag: 18159d79-0df6-4d91-a400-ea9f63dfe3b9
+
+	measure 'Units Sold YoY Colour' =
+			
+			SWITCH(
+			    TRUE(),
+			    [Units Sold YoY%] > 0, "#008000",
+			    [Units Sold YoY%] < 0, "#FF0000",
+			    "#808080"
+			)
+		lineageTag: 92845036-c620-4874-994f-fd3200d2ccd2
+
+	measure 'Transaction Count YoY Colour' =
+			
+			SWITCH(
+			    TRUE(),
+			    [Transaction Count YoY%] > 0, "#008000",
+			    [Transaction Count YoY%] < 0, "#FF0000",
+			    "#808080"
+			)
+		lineageTag: 888687d5-cd82-46ea-8f8d-115b04ef0080
+
+	measure 'ABV YoY Colour' =
+			
+			SWITCH(
+			    TRUE(),
+			    [ABV YoY%] > 0, "#008000",
+			    [ABV YoY%] < 0, "#FF0000",
+			    "#808080"
+			)
+		lineageTag: 9d1d7587-edd0-4325-9a39-59604875c071
+
+	measure 'Discount YoY Colour' =
+			
+			SWITCH(
+			    TRUE(),
+			    [Discount YoY%] < 0, "#008000",
+			    [Discount YoY%] > 0, "#FF0000",
+			    "#808080"
+			)
+		lineageTag: e6418242-60d4-4f1a-97e3-34c9db410bde
+
+	measure 'Test NetSales_YoY_Color' =
+			
+			VAR SelectedTime =
+			    SELECTEDVALUE ( 'Time'[Time] )
+			
+			VAR CurrentValue =
+			    CALCULATE (
+			        [Net Sales],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "Current"
+			    )
+			
+			VAR PreviousYearValue =
+			    CALCULATE (
+			        [Net Sales],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "PY"
+			    )
+			
+			VAR Difference =
+			    CurrentValue - PreviousYearValue
+			
+			RETURN
+			    IF (
+			        SelectedTime <> "YoY"
+			            && SelectedTime <> "YoY%",
+			        BLANK(),
+			        SWITCH (
+			            TRUE(),
+			            ISBLANK ( CurrentValue )
+			                || ISBLANK ( PreviousYearValue ), BLANK(),
+			            Difference > 0, "#008000",
+			            Difference < 0, "#FF0000",
+			            "#808080"
+			        )
+			    )
+		lineageTag: a77652a2-e295-4fbd-b680-fdd20aed7ed8
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Test UnitsSold_YoY_Color' =
+			
+			VAR SelectedTime =
+			    SELECTEDVALUE ( 'Time'[Time] )
+			
+			VAR CurrentValue =
+			    CALCULATE (
+			        [Units Sold],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "Current"
+			    )
+			
+			VAR PreviousYearValue =
+			    CALCULATE (
+			        [Units Sold],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "PY"
+			    )
+			
+			VAR Difference =
+			    CurrentValue - PreviousYearValue
+			
+			RETURN
+			    IF (
+			        SelectedTime <> "YoY"
+			            && SelectedTime <> "YoY%",
+			        BLANK(),
+			        SWITCH (
+			            TRUE(),
+			            ISBLANK ( CurrentValue )
+			                || ISBLANK ( PreviousYearValue ), BLANK(),
+			            Difference > 0, "#008000",
+			            Difference < 0, "#FF0000",
+			            "#808080"
+			        )
+			    )
+		lineageTag: 0e23c7a0-6463-4990-9bf1-9ed7242bfbf5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Test TransactionCount_YoY_Color' =
+			
+			VAR SelectedTime =
+			    SELECTEDVALUE ( 'Time'[Time] )
+			
+			VAR CurrentValue =
+			    CALCULATE (
+			        [Transaction Count],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "Current"
+			    )
+			
+			VAR PreviousYearValue =
+			    CALCULATE (
+			        [Transaction Count],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "PY"
+			    )
+			
+			VAR Difference =
+			    CurrentValue - PreviousYearValue
+			
+			RETURN
+			    IF (
+			        SelectedTime <> "YoY"
+			            && SelectedTime <> "YoY%",
+			        BLANK(),
+			        SWITCH (
+			            TRUE(),
+			            ISBLANK ( CurrentValue )
+			                || ISBLANK ( PreviousYearValue ), BLANK(),
+			            Difference > 0, "#008000",
+			            Difference < 0, "#FF0000",
+			            "#808080"
+			        )
+			    )
+		lineageTag: 0c6bc646-61f1-45f3-85c0-9c98c239555e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Test ABV_YoY_Color' =
+			
+			VAR SelectedTime =
+			    SELECTEDVALUE ( 'Time'[Time] )
+			
+			VAR CurrentValue =
+			    CALCULATE (
+			        [ABV],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "Current"
+			    )
+			
+			VAR PreviousYearValue =
+			    CALCULATE (
+			        [ABV],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "PY"
+			    )
+			
+			VAR Difference =
+			    CurrentValue - PreviousYearValue
+			
+			RETURN
+			    IF (
+			        SelectedTime <> "YoY"
+			            && SelectedTime <> "YoY%",
+			        BLANK(),
+			        SWITCH (
+			            TRUE(),
+			            ISBLANK ( CurrentValue )
+			                || ISBLANK ( PreviousYearValue ), BLANK(),
+			            Difference > 0, "#008000",
+			            Difference < 0, "#FF0000",
+			            "#808080"
+			        )
+			    )
+		lineageTag: 6f150cf5-c341-4f2b-9e2d-c0ec2cd0d032
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Test Discount_YoY_Color' =
+			
+			VAR SelectedTime =
+			    SELECTEDVALUE ( 'Time'[Time] )
+			
+			VAR CurrentValue =
+			    CALCULATE (
+			        [Discount %],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "Current"
+			    )
+			
+			VAR PreviousYearValue =
+			    CALCULATE (
+			        [Discount %],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "PY"
+			    )
+			
+			VAR Difference =
+			    CurrentValue - PreviousYearValue
+			
+			RETURN
+			    IF (
+			        SelectedTime <> "YoY"
+			            && SelectedTime <> "YoY%",
+			        BLANK(),
+			        SWITCH (
+			            TRUE(),
+			            ISBLANK ( CurrentValue )
+			                || ISBLANK ( PreviousYearValue ), BLANK(),
+			            Difference > 0, "#FF0000",
+			            Difference < 0, "#008000",
+			            "#808080"
+			        )
+			    )
+		lineageTag: 081a8006-c051-49d7-827e-0d4f72a76a8e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Test NetSales_YoY_Reference' =
+			
+			VAR CurrentValue =
+			    CALCULATE (
+			        [Net Sales],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "Current"
+			    )
+			
+			VAR PreviousYearValue =
+			    CALCULATE (
+			        [Net Sales],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "PY"
+			    )
+			
+			VAR YoYPercentage =
+			    DIVIDE (
+			        CurrentValue - PreviousYearValue,
+			        PreviousYearValue
+			    )
+			
+			VAR Triangle =
+			    SWITCH (
+			        TRUE(),
+			        YoYPercentage > 0, UNICHAR ( 9650 ),
+			        YoYPercentage < 0, UNICHAR ( 9660 ),
+			        ""
+			    )
+			
+			RETURN
+			    IF (
+			        ISBLANK ( CurrentValue )
+			            || ISBLANK ( PreviousYearValue ),
+			        BLANK (),
+			        Triangle
+			            & " "
+			            & FORMAT ( YoYPercentage, "+0.00%;-0.00%;0.00%" )
+			            & " YoY"
+			    )
+		lineageTag: 32f1519b-705a-423d-aba7-fe832b655612
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Test NetSales_Card_YoY_Color' =
+			
+			VAR CurrentValue =
+			    CALCULATE (
+			        [Net Sales],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "Current"
+			    )
+			
+			VAR PreviousYearValue =
+			    CALCULATE (
+			        [Net Sales],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "PY"
+			    )
+			
+			VAR Difference =
+			    CurrentValue - PreviousYearValue
+			
+			RETURN
+			    SWITCH (
+			        TRUE(),
+			        ISBLANK ( CurrentValue )
+			            || ISBLANK ( PreviousYearValue ), BLANK(),
+			        Difference > 0, "#008000",
+			        Difference < 0, "#FF0000",
+			        "#808080"
+			    )
+		lineageTag: 5facb8f3-2e62-4aab-b262-398be3cca215
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Test UnitsSold_Card_YoY_Color' =
+			
+			VAR CurrentValue =
+			    CALCULATE (
+			        [Units Sold],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "Current"
+			    )
+			
+			VAR PreviousYearValue =
+			    CALCULATE (
+			        [Units Sold],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "PY"
+			    )
+			
+			VAR Difference =
+			    CurrentValue - PreviousYearValue
+			
+			RETURN
+			    SWITCH (
+			        TRUE(),
+			        ISBLANK ( CurrentValue )
+			            || ISBLANK ( PreviousYearValue ), BLANK(),
+			        Difference > 0, "#008000",
+			        Difference < 0, "#FF0000",
+			        "#808080"
+			    )
+		lineageTag: b0fca05f-6387-4e38-ae47-6b82b2682a0f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Test TransactionCount_Card_YoY_Color' =
+			
+			VAR CurrentValue =
+			    CALCULATE (
+			        [Transaction Count],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "Current"
+			    )
+			
+			VAR PreviousYearValue =
+			    CALCULATE (
+			        [Transaction Count],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "PY"
+			    )
+			
+			VAR Difference =
+			    CurrentValue - PreviousYearValue
+			
+			RETURN
+			    SWITCH (
+			        TRUE(),
+			        ISBLANK ( CurrentValue )
+			            || ISBLANK ( PreviousYearValue ), BLANK(),
+			        Difference > 0, "#008000",
+			        Difference < 0, "#FF0000",
+			        "#808080"
+			    )
+		lineageTag: 919dbac6-8e13-433b-86db-b0de1825b6e3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Test ABV_Card_YoY_Color' =
+			
+			VAR CurrentValue =
+			    CALCULATE (
+			        [ABV],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "Current"
+			    )
+			
+			VAR PreviousYearValue =
+			    CALCULATE (
+			        [ABV],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "PY"
+			    )
+			
+			VAR Difference =
+			    CurrentValue - PreviousYearValue
+			
+			RETURN
+			    SWITCH (
+			        TRUE(),
+			        ISBLANK ( CurrentValue )
+			            || ISBLANK ( PreviousYearValue ), BLANK(),
+			        Difference > 0, "#008000",
+			        Difference < 0, "#FF0000",
+			        "#808080"
+			    )
+		lineageTag: 6cd708aa-8561-4a2f-aa55-658ae828b8d4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Test Discount_Card_YoY_Color' =
+			
+			VAR CurrentValue =
+			    CALCULATE (
+			        [Discount %],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "Current"
+			    )
+			
+			VAR PreviousYearValue =
+			    CALCULATE (
+			        [Discount %],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "PY"
+			    )
+			
+			VAR Difference =
+			    CurrentValue - PreviousYearValue
+			
+			RETURN
+			    SWITCH (
+			        TRUE(),
+			        ISBLANK ( CurrentValue )
+			            || ISBLANK ( PreviousYearValue ), BLANK(),
+			        Difference < 0, "#FF0000",
+			        Difference > 0, "#008000",
+			        "#808080"
+			    )
+		lineageTag: e7272814-cba3-485f-83e6-d9a4ba94544e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Test UnitsSold_YoY_Reference' =
+			
+			VAR CurrentValue =
+			    CALCULATE (
+			        [Units Sold],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "Current"
+			    )
+			
+			VAR PreviousYearValue =
+			    CALCULATE (
+			        [Units Sold],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "PY"
+			    )
+			
+			VAR YoYPercentage =
+			    DIVIDE (
+			        CurrentValue - PreviousYearValue,
+			        PreviousYearValue
+			    )
+			
+			VAR Triangle =
+			    SWITCH (
+			        TRUE(),
+			        YoYPercentage > 0, UNICHAR ( 9650 ),
+			        YoYPercentage < 0, UNICHAR ( 9660 ),
+			        ""
+			    )
+			
+			RETURN
+			    IF (
+			        ISBLANK ( CurrentValue )
+			            || ISBLANK ( PreviousYearValue ),
+			        BLANK (),
+			        Triangle & " "
+			            & FORMAT ( YoYPercentage, "+0.00%;-0.00%;0.00%" )
+			            & " YoY"
+			    )
+		lineageTag: 2376e2a7-4d07-4ac5-8b0f-c03ef94ba257
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Test TransactionCount_YoY_Reference' =
+			
+			VAR CurrentValue =
+			    CALCULATE (
+			        [Transaction Count],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "Current"
+			    )
+			
+			VAR PreviousYearValue =
+			    CALCULATE (
+			        [Transaction Count],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "PY"
+			    )
+			
+			VAR YoYPercentage =
+			    DIVIDE (
+			        CurrentValue - PreviousYearValue,
+			        PreviousYearValue
+			    )
+			
+			VAR Triangle =
+			    SWITCH (
+			        TRUE(),
+			        YoYPercentage > 0, UNICHAR ( 9650 ),
+			        YoYPercentage < 0, UNICHAR ( 9660 ),
+			        ""
+			    )
+			
+			RETURN
+			    IF (
+			        ISBLANK ( CurrentValue )
+			            || ISBLANK ( PreviousYearValue ),
+			        BLANK (),
+			        Triangle & " "
+			            & FORMAT ( YoYPercentage, "+0.00%;-0.00%;0.00%" )
+			            & " YoY"
+			    )
+		lineageTag: f7ce279d-caca-48bf-8354-18113d3543e4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Test ABV_YoY_Reference' =
+			
+			VAR CurrentValue =
+			    CALCULATE (
+			        [ABV],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "Current"
+			    )
+			
+			VAR PreviousYearValue =
+			    CALCULATE (
+			        [ABV],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "PY"
+			    )
+			
+			VAR YoYPercentage =
+			    DIVIDE (
+			        CurrentValue - PreviousYearValue,
+			        PreviousYearValue
+			    )
+			
+			VAR Triangle =
+			    SWITCH (
+			        TRUE(),
+			        YoYPercentage > 0, UNICHAR ( 9650 ),
+			        YoYPercentage < 0, UNICHAR ( 9660 ),
+			        ""
+			    )
+			
+			RETURN
+			    IF (
+			        ISBLANK ( CurrentValue )
+			            || ISBLANK ( PreviousYearValue ),
+			        BLANK (),
+			        Triangle & " "
+			            & FORMAT ( YoYPercentage, "+0.00%;-0.00%;0.00%" )
+			            & " YoY"
+			    )
+		lineageTag: 8a08e16a-a1e2-4e69-a6f5-73e011c2888b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Test Discount_YoY_Reference' =
+			
+			VAR CurrentValue =
+			    CALCULATE (
+			        [Discount %],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "Current"
+			    )
+			
+			VAR PreviousYearValue =
+			    CALCULATE (
+			        [Discount %],
+			        REMOVEFILTERS ( 'Time' ),
+			        'Time'[Time] = "PY"
+			    )
+			
+			VAR YoYPercentage =
+			    DIVIDE (
+			        CurrentValue - PreviousYearValue,
+			        PreviousYearValue
+			    )
+			
+			VAR Triangle =
+			    SWITCH (
+			        TRUE(),
+			        YoYPercentage > 0, UNICHAR ( 9650 ),
+			        YoYPercentage < 0, UNICHAR ( 9660 ),
+			        ""
+			    )
+			
+			RETURN
+			    IF (
+			        ISBLANK ( CurrentValue )
+			            || ISBLANK ( PreviousYearValue ),
+			        BLANK (),
+			        Triangle & " "
+			            & FORMAT ( YoYPercentage, "+0.00%;-0.00%;0.00%" )
+			            & " YoY"
+			    )
+		lineageTag: 3396d487-25e4-416a-b19a-cebd0919818b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SALES_KY
+		dataType: double
+		lineageTag: 3b6bb190-a7c2-4fdb-a8f8-32aab435c01b
+		summarizeBy: sum
+		sourceColumn: SALES_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TRANSACTION_ID
+		dataType: double
+		lineageTag: a604c909-e52a-4ea0-937a-a3a162ecb116
+		summarizeBy: count
+		sourceColumn: TRANSACTION_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TRANSACTION_LINE_NUMBER
+		dataType: double
+		lineageTag: 466abaaf-b498-4c64-b791-cfcd9fd745c6
+		summarizeBy: sum
+		sourceColumn: TRANSACTION_LINE_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SALES_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 64825f2b-5a2c-4a62-9868-855fa8cae9ca
+		summarizeBy: none
+		sourceColumn: SALES_DT
+
+		variation Variation
+			isDefault
+			relationship: 76180562-6618-481e-8315-a752a2599442
+			defaultHierarchy: LocalDateTable_4193c86f-515d-43d5-ab07-4dc7f999624d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ITEM_ID
+		dataType: double
+		lineageTag: b860e768-9534-412f-9c85-66a0a4722348
+		summarizeBy: none
+		sourceColumn: ITEM_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCATION_ID
+		dataType: double
+		lineageTag: 94fbf962-af04-4c6e-ade4-dae314a13ea4
+		summarizeBy: count
+		sourceColumn: LOCATION_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CUSTOMER_ID
+		dataType: double
+		lineageTag: df1292cb-46f3-4692-b908-6213b618c63d
+		summarizeBy: none
+		sourceColumn: CUSTOMER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DAY_KY
+		dataType: double
+		lineageTag: 05e70e44-4389-4d87-b3d9-4a60899e68fe
+		summarizeBy: none
+		sourceColumn: DAY_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ITEM_KY
+		dataType: double
+		lineageTag: 200bd321-7375-42d4-80d2-3fcdb412346a
+		summarizeBy: sum
+		sourceColumn: ITEM_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCATION_KY
+		dataType: double
+		lineageTag: 50a0fa64-5f18-447d-ad02-db9df3f43a48
+		summarizeBy: none
+		sourceColumn: LOCATION_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CUSTOMER_KY
+		dataType: double
+		lineageTag: 1e1dd2e5-4acd-487e-aa54-fbac56224800
+		summarizeBy: sum
+		sourceColumn: CUSTOMER_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SLS_QTY
+		dataType: double
+		lineageTag: ff1d77c8-ca61-4aac-b6ad-906e250e0c5a
+		summarizeBy: sum
+		sourceColumn: SLS_QTY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SLS_AMT
+		dataType: double
+		lineageTag: 7246f3ba-98b0-4274-b44b-c5c8ca62fbbe
+		summarizeBy: sum
+		sourceColumn: SLS_AMT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DISCOUNT
+		dataType: double
+		lineageTag: 28d06d1c-c16a-4240-a397-2860c2e2c957
+		summarizeBy: sum
+		sourceColumn: DISCOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NET_SALES
+		dataType: double
+		lineageTag: 8910a5f8-8ea7-4a46-bb8d-fcf13a22834c
+		summarizeBy: sum
+		sourceColumn: NET_SALES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RETURNED_FLG
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8aa786ad-9a98-428e-873f-8154bb0efa64
+		summarizeBy: none
+		sourceColumn: RETURNED_FLG
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_INS_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 11960b6b-4135-4a2e-9d8f-e5f8258784b7
+		summarizeBy: none
+		sourceColumn: REC_INS_TS
+
+		variation Variation
+			isDefault
+			relationship: d7e6385f-7d76-4760-a6b1-693a48391a64
+			defaultHierarchy: LocalDateTable_25ffd409-5609-46bc-b624-d2c08f146873.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_UPDT_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e732e8bc-8542-4112-8ec7-9a42d2b75816
+		summarizeBy: none
+		sourceColumn: REC_UPDT_TS
+
+		variation Variation
+			isDefault
+			relationship: 1dc41d65-2efc-45a2-8cc1-fc6d876e71c7
+			defaultHierarchy: LocalDateTable_545aa8a6-b960-4874-b669-94a069831c4f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SRC_SYS_CD
+		dataType: string
+		lineageTag: 7d057922-ba4b-418b-898b-4c0b819a1ca9
+		summarizeBy: none
+		sourceColumn: SRC_SYS_CD
+
+		annotation SummarizationSetBy = Automatic
+
+	column BATCH_ID
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 17be65ac-af7b-447e-92d9-00d21f7e4967
+		summarizeBy: none
+		sourceColumn: BATCH_ID
+
+		variation Variation
+			isDefault
+			relationship: 4491f0e9-67ab-4f73-bbd1-5d1b84765023
+			defaultHierarchy: LocalDateTable_f85f5ac0-0f29-4239-b87d-e5fbd2b48c10.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FCT_SALES = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("UWXSRSS-VJ54584.snowflakecomputing.com","MODULE2_ETL",[Implementation="2.0"]),
+				    MODULE2_ETL_Database = Source{[Name="MODULE2_ETL",Kind="Database"]}[Data],
+				    GOLD_Schema = MODULE2_ETL_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    FCT_SALES_Table = GOLD_Schema{[Name="FCT_SALES",Kind="Table"]}[Data]
+				in
+				    FCT_SALES_Table
+

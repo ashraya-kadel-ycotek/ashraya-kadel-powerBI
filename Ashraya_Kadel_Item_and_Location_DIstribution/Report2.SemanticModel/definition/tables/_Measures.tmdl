@@ -1,0 +1,2641 @@
+table _Measures
+	lineageTag: a6bd7f84-a4e5-4e0e-b4ad-c353e160b492
+
+	measure 'Net Sales' =
+			
+			SUM(FCT_SALES[NET_SALES])
+		lineageTag: 13847669-3ef6-4eee-b7b6-544dc2190dd9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Items' =
+			
+			DISTINCTCOUNT(DIM_ITEM[ITEM_KY])
+		formatString: 0
+		lineageTag: 18990c56-f295-4759-9d8b-4c7b355d40fc
+
+	measure 'Total Units Sold' =
+			
+			SUM(FCT_SALES[SLS_QTY])
+		lineageTag: df368932-2f25-4c9c-bd0a-65aa9a3c2007
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Transactions' =
+			
+			DISTINCTCOUNT(FCT_SALES[TRANSACTION_ID])
+		formatString: 0
+		lineageTag: 703c5a7d-dbb5-47bd-a1ff-09abdb52b9ff
+
+	measure 'Total Sales Amount' =
+			
+			SUM(FCT_SALES[SLS_AMT])
+		lineageTag: 49f23bcb-4159-4629-8462-2bff13adeedf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Discount' =
+			
+			SUM(FCT_SALES[DISCOUNT])
+		lineageTag: 5a6df93c-de34-4aca-8737-3ace9fc8b434
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Items with Positive Net Sales' =
+			
+			COUNTROWS(
+			    FILTER(
+			        VALUES(DIM_ITEM[ITEM_KY]),
+			        [Net Sales] > 0
+			    )
+			)
+		formatString: 0
+		lineageTag: 212a9ed7-4a5d-491a-a47b-1975448cd339
+
+	measure 'Items with Zero Net Sales' =
+			
+			COUNTROWS(
+			    FILTER(
+			        VALUES(DIM_ITEM[ITEM_KY]),
+			        [Net Sales] = 0
+			    )
+			)
+		formatString: 0
+		lineageTag: a2464325-a8c6-49a3-8012-2e9bb6545c86
+
+	measure 'Items with Negative Net Sales' =
+			
+			COUNTROWS(
+			    FILTER(
+			        VALUES(DIM_ITEM[ITEM_KY]),
+			        [Net Sales] < 0
+			    )
+			)
+		formatString: 0
+		lineageTag: 8e0f5393-97ac-4d3f-90c0-804d2bc46de7
+
+	measure 'Net Sales - Selected Period' =
+			
+			VAR SelectedYears =
+			    VALUES('Year Selector'[YEAR_KY])
+			
+			VAR SelectedQuarters =
+			    VALUES('Quarter Selector'[QUARTER_NUMBER])
+			
+			VAR SelectedQuarterKeys =
+			    CALCULATETABLE(
+			        VALUES(DIM_QUARTER[QUARTER_KY]),
+			        TREATAS(SelectedYears, DIM_QUARTER[YEAR_KY]),
+			        TREATAS(SelectedQuarters, DIM_QUARTER[QUARTER_NUMBER])
+			    )
+			
+			RETURN
+			    CALCULATE(
+			        [Net Sales],
+			        TREATAS(SelectedQuarterKeys, DIM_QUARTER[QUARTER_KY])
+			    )
+		lineageTag: 03994da2-dc53-4a9f-a894-e0d86befa4aa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Latest Successfully Loaded Sales Date' = ```
+			
+			VAR RequiredChecks =
+			    {
+			        "NET_SLS_WEEKLY",
+			        "NET_SLS_BY_DATE",
+			        "NET_SLS_FCT_VS_POS"
+			    }
+			
+			VAR BatchDates =
+			    CALCULATETABLE(
+			        VALUES(C_BATCH_RECON[BATCH_ID]),
+			        REMOVEFILTERS(C_BATCH_RECON)
+			    )
+			
+			VAR CompleteBatchDates =
+			    FILTER(
+			        BatchDates,
+			        VAR CurrentBatchDate =
+			            C_BATCH_RECON[BATCH_ID]
+			
+			        VAR PassedChecks =
+			            CALCULATE(
+			                DISTINCTCOUNT(C_BATCH_RECON[CHECK_NAME]),
+			                REMOVEFILTERS(C_BATCH_RECON),
+			                C_BATCH_RECON[BATCH_ID] = CurrentBatchDate,
+			                C_BATCH_RECON[STATUS] = "PASSED",
+			                C_BATCH_RECON[CHECK_NAME] IN RequiredChecks
+			            )
+			
+			        RETURN
+			            PassedChecks = 3
+			    )
+			
+			RETURN
+			    MAXX(
+			        CompleteBatchDates,
+			        C_BATCH_RECON[BATCH_ID]
+			    )
+			
+			```
+		formatString: dd/mm/yyyy
+		lineageTag: f8b793a5-5d35-4984-8d5b-6c1bebda1e61
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'Net Sales - Capped Period' = ```
+			
+			VAR LatestLoadedDate =
+			    [Latest Successfully Loaded Sales Date]
+			
+			VAR SelectedYears =
+			    VALUES('Year Selector'[YEAR_KY])
+			
+			VAR SelectedQuarters =
+			    VALUES('Quarter Selector'[QUARTER_NUMBER])
+			
+			VAR SelectedQuarterKeys =
+			    CALCULATETABLE(
+			        VALUES(DIM_QUARTER[QUARTER_KY]),
+			        TREATAS(
+			            SelectedYears,
+			            DIM_QUARTER[YEAR_KY]
+			        ),
+			        TREATAS(
+			            SelectedQuarters,
+			            DIM_QUARTER[QUARTER_NUMBER]
+			        )
+			    )
+			
+			VAR SelectedDates =
+			    CALCULATETABLE(
+			        VALUES(DIM_DAY[CALENDAR_DT]),
+			        TREATAS(
+			            SelectedQuarterKeys,
+			            DIM_QUARTER[QUARTER_KY]
+			        ),
+			        DIM_DAY[CALENDAR_DT] <= LatestLoadedDate
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(LatestLoadedDate),
+			        BLANK(),
+			        CALCULATE(
+			            [Net Sales],
+			            TREATAS(
+			                SelectedDates,
+			                DIM_DAY[CALENDAR_DT]
+			            )
+			        )
+			    )
+			
+			```
+		lineageTag: 8a09be3d-607f-4968-9cd3-d81dffb53510
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PY Net Sales - Capped Period' = ```
+			
+			VAR LatestLoadedDate =
+			    [Latest Successfully Loaded Sales Date]
+			
+			VAR SelectedYears =
+			    VALUES('Year Selector'[YEAR_KY])
+			
+			VAR SelectedQuarters =
+			    VALUES('Quarter Selector'[QUARTER_NUMBER])
+			
+			VAR SelectedQuarterKeys =
+			    CALCULATETABLE(
+			        VALUES(DIM_QUARTER[QUARTER_KY]),
+			        TREATAS(
+			            SelectedYears,
+			            DIM_QUARTER[YEAR_KY]
+			        ),
+			        TREATAS(
+			            SelectedQuarters,
+			            DIM_QUARTER[QUARTER_NUMBER]
+			        )
+			    )
+			
+			RETURN
+			IF(
+			    ISBLANK(LatestLoadedDate),
+			    BLANK(),
+			
+			    SUMX(
+			        SelectedQuarterKeys,
+			
+			        VAR CurrentQuarterKey =
+			            DIM_QUARTER[QUARTER_KY]
+			
+			        VAR CurrentYearKey =
+			            LOOKUPVALUE(
+			                DIM_QUARTER[YEAR_KY],
+			                DIM_QUARTER[QUARTER_KY],
+			                CurrentQuarterKey
+			            )
+			
+			        VAR CurrentQuarterNumber =
+			            LOOKUPVALUE(
+			                DIM_QUARTER[QUARTER_NUMBER],
+			                DIM_QUARTER[QUARTER_KY],
+			                CurrentQuarterKey
+			            )
+			
+			        VAR CurrentISOYear =
+			            LOOKUPVALUE(
+			                DIM_YEAR[ISO_YEAR_NUMBER],
+			                DIM_YEAR[YEAR_KY],
+			                CurrentYearKey
+			            )
+			
+			        VAR PriorYearKey =
+			            CALCULATE(
+			                MAX(DIM_YEAR[YEAR_KY]),
+			                FILTER(
+			                    ALL(DIM_YEAR),
+			                    DIM_YEAR[ISO_YEAR_NUMBER] = CurrentISOYear - 1
+			                )
+			            )
+			
+			        VAR PriorQuarterKey =
+			            CALCULATE(
+			            MAX(DIM_QUARTER[QUARTER_KY]),
+			            FILTER(
+			                ALL(DIM_QUARTER),
+			                DIM_QUARTER[YEAR_KY] = PriorYearKey
+			                    &&
+			                DIM_QUARTER[QUARTER_NUMBER] = CurrentQuarterNumber
+			            )
+			        )
+			
+			        VAR QuarterStart =
+			            LOOKUPVALUE(
+			                DIM_QUARTER[QUARTER_START_DT],
+			                DIM_QUARTER[QUARTER_KY],
+			                CurrentQuarterKey
+			            )
+			
+			        VAR QuarterEnd =
+			            LOOKUPVALUE(
+			                DIM_QUARTER[QUARTER_END_DT],
+			                DIM_QUARTER[QUARTER_KY],
+			                CurrentQuarterKey
+			            )
+			
+			        VAR EffectiveEndDate =
+			            MIN(
+			                LatestLoadedDate,
+			                QuarterEnd
+			            )
+			
+			        VAR CutoffWeekKey =
+			            LOOKUPVALUE(
+			                DIM_DAY[WEEK_KY],
+			                DIM_DAY[CALENDAR_DT],
+			                EffectiveEndDate
+			            )
+			
+			        VAR CutoffWeekNumber =
+			            LOOKUPVALUE(
+			                DIM_WEEK[WEEK_OF_QUARTER_NUMBER],
+			                DIM_WEEK[WEEK_KY],
+			                CutoffWeekKey
+			            )
+			
+			        VAR CutoffDayNumber =
+			            LOOKUPVALUE(
+			                DIM_DAY[DAY_OF_WEEK_NUMBER],
+			                DIM_DAY[CALENDAR_DT],
+			                EffectiveEndDate
+			            )
+			
+			        VAR PriorDates =
+			            FILTER(
+			                ALL(DIM_DAY),
+			                VAR ThisWeekKey =
+			                    DIM_DAY[WEEK_KY]
+			
+			                VAR ThisWeekNumber =
+			                    LOOKUPVALUE(
+			                        DIM_WEEK[WEEK_OF_QUARTER_NUMBER],
+			                        DIM_WEEK[WEEK_KY],
+			                        ThisWeekKey
+			                    )
+			
+			                VAR ThisQuarterKey =
+			                    LOOKUPVALUE(
+			                        DIM_WEEK[QUARTER_KY],
+			                        DIM_WEEK[WEEK_KY],
+			                        ThisWeekKey
+			                    )
+			
+			                RETURN
+			                    ThisQuarterKey = PriorQuarterKey
+			                        &&
+			                    (
+			                        ThisWeekNumber < CutoffWeekNumber
+			                        ||
+			                        (
+			                            ThisWeekNumber = CutoffWeekNumber
+			                                &&
+			                            DIM_DAY[DAY_OF_WEEK_NUMBER]
+			                                <= CutoffDayNumber
+			                        )
+			                    )
+			            )
+			
+			        RETURN
+			            IF(
+			                ISBLANK(PriorQuarterKey)
+			                    || EffectiveEndDate < QuarterStart
+			                    || ISBLANK(CutoffWeekNumber),
+			                BLANK(),
+			
+			                CALCULATE(
+			                    [Net Sales],
+			                    REMOVEFILTERS(DIM_YEAR),
+			                    REMOVEFILTERS(DIM_QUARTER),
+			                    REMOVEFILTERS(DIM_WEEK),
+			                    REMOVEFILTERS(DIM_DAY),
+			                    TREATAS(
+			                        SELECTCOLUMNS(
+			                            PriorDates,
+			                            "CalendarDate",
+			                            DIM_DAY[CALENDAR_DT]
+			                        ),
+			                        DIM_DAY[CALENDAR_DT]
+			                    )
+			                )
+			            )
+			    )
+			)
+			
+			```
+		lineageTag: 78afe3c9-639a-4e2a-b164-c730db4d10fe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Item Net Sales' =
+			
+			COALESCE(
+			    [Net Sales - Capped Period],
+			    0
+			)
+		lineageTag: b21bf04d-0d1f-4d96-912d-2c31e9187a1a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Item Sales Rank' =
+			
+			VAR CurrentItemSales =
+			    [Item Net Sales]
+			
+			RETURN
+			    IF(
+			        ISBLANK(CurrentItemSales)
+			            || CurrentItemSales <= 0,
+			        BLANK(),
+			        RANKX(
+			            FILTER(
+			                ALLSELECTED(DIM_ITEM),
+			                CALCULATE([Item Net Sales]) > 0
+			            ),
+			            [Item Net Sales],
+			            ,
+			            DESC,
+			            DENSE
+			        )
+			    )
+		formatString: 0
+		lineageTag: ea62bc6f-4bbf-41b9-adad-903908410e66
+
+	measure 'Running Net Sales' =
+			
+			VAR CurrentItemSales =
+			    [Item Net Sales]
+			
+			RETURN
+			    IF(
+			        ISBLANK(CurrentItemSales)
+			            || CurrentItemSales <= 0,
+			        BLANK(),
+			        SUMX(
+			            FILTER(
+			                ALLSELECTED(DIM_ITEM),
+			                CALCULATE([Item Net Sales]) >= CurrentItemSales
+			                    &&
+			                CALCULATE([Item Net Sales]) > 0
+			            ),
+			            CALCULATE([Item Net Sales])
+			        )
+			    )
+		lineageTag: 2a5147f2-399a-4cd4-b382-4eebf8180161
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Running Sales %' =
+			
+			DIVIDE(
+			    [Running Net Sales],
+			    CALCULATE(
+			        [Net Sales - Capped Period],
+			        FILTER(
+			            ALLSELECTED(DIM_ITEM),
+			            CALCULATE([Item Net Sales]) > 0
+			        )
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2781571a-6608-4bf2-ac8c-4c9d7476cb16
+
+	measure 'Previous Running Sales %' =
+			
+			VAR CurrentItemSales =
+			    [Item Net Sales]
+			
+			VAR ItemSalesTable =
+			    ADDCOLUMNS(
+			        ALLSELECTED(DIM_ITEM),
+			        "@ItemSales",
+			            CALCULATE([Item Net Sales])
+			    )
+			
+			VAR PreviousRunningSales =
+			    SUMX(
+			        FILTER(
+			            ItemSalesTable,
+			            [@ItemSales] > CurrentItemSales
+			                &&
+			            [@ItemSales] > 0
+			        ),
+			        [@ItemSales]
+			    )
+			
+			VAR TotalPositiveSales =
+			    SUMX(
+			        FILTER(
+			            ItemSalesTable,
+			            [@ItemSales] > 0
+			        ),
+			        [@ItemSales]
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(CurrentItemSales)
+			            || CurrentItemSales <= 0,
+			        BLANK(),
+			        DIVIDE(
+			            PreviousRunningSales,
+			            TotalPositiveSales
+			        )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a79cd005-052f-4bfe-a806-8b2aa244529a
+
+	measure 'Performance Band' =
+			
+			VAR CurrentItemSales =
+			    [Item Net Sales]
+			
+			VAR PreviousShare =
+			    [Previous Running Sales %]
+			
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			
+			        ISBLANK(CurrentItemSales),
+			            BLANK(),
+			
+			        CurrentItemSales <= 0,
+			            "D",
+			
+			        PreviousShare < 0.80,
+			            "A",
+			
+			        PreviousShare < 0.95,
+			            "B",
+			
+			        "C"
+			    )
+		lineageTag: 72734090-a5f6-477f-b567-bbb765cdb456
+
+	measure 'Band Item Count' =
+			
+			VAR SelectedBand =
+			    SELECTEDVALUE(
+			        'Performance Band Selector'[Band]
+			    )
+			
+			VAR ItemCount =
+			    COUNTROWS(
+			        FILTER(
+			            VALUES(DIM_ITEM[ITEM_KY]),
+			            [Performance Band] = SelectedBand
+			        )
+			    )
+			
+			RETURN
+			    COALESCE(ItemCount, 0)
+		formatString: 0
+		lineageTag: 329ff683-2287-4469-81a8-4a2848155e93
+
+	measure 'Item Transaction Rows - Capped Period' =
+			
+			VAR LatestLoadedDate =
+			    [Latest Successfully Loaded Sales Date]
+			
+			VAR SelectedYears =
+			    VALUES('Year Selector'[YEAR_KY])
+			
+			VAR SelectedQuarters =
+			    VALUES('Quarter Selector'[QUARTER_NUMBER])
+			
+			VAR SelectedQuarterKeys =
+			    CALCULATETABLE(
+			        VALUES(DIM_QUARTER[QUARTER_KY]),
+			        TREATAS(
+			            SelectedYears,
+			            DIM_QUARTER[YEAR_KY]
+			        ),
+			        TREATAS(
+			            SelectedQuarters,
+			            DIM_QUARTER[QUARTER_NUMBER]
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(LatestLoadedDate),
+			        BLANK(),
+			        CALCULATE(
+			            COUNTROWS(FCT_SALES),
+			            TREATAS(
+			                SelectedQuarterKeys,
+			                DIM_QUARTER[QUARTER_KY]
+			            ),
+			            DIM_DAY[CALENDAR_DT] <= LatestLoadedDate
+			        )
+			    )
+		formatString: 0
+		lineageTag: 10fbf6a3-4c0a-4bd0-9ea2-96d5ac11e4c8
+
+	measure 'Band Item %' =
+			
+			DIVIDE(
+			    [Band Item Count],
+			    CALCULATE(
+			        [Total Items],
+			        REMOVEFILTERS('Performance Band Selector')
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 61d85129-7a37-404b-bb07-1fa06bf07cd5
+
+	measure 'Total Band Percentage' =
+			
+			CALCULATE(
+			    SUMX(
+			        VALUES('Performance Band Selector'[Band]),
+			        [Band Item %]
+			    ),
+			    REMOVEFILTERS('Performance Band Selector')
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b14cc07b-41c1-4dfc-bf7f-9c3e7ba56c06
+
+	measure 'Discounted Net Sales' =
+			
+			CALCULATE(
+			    [Net Sales - Capped Period],
+			    KEEPFILTERS(
+			        FCT_SALES[DISCOUNT] > 0
+			    )
+			)
+		lineageTag: 97ce7039-5763-4648-bfae-05c4e35d15f6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Discount Penetration %' =
+			
+			VAR SelectedBand =
+			    SELECTEDVALUE(
+			        'Performance Band Selector'[Band]
+			    )
+			
+			VAR ItemSalesTable =
+			    ADDCOLUMNS(
+			        ALLSELECTED(DIM_ITEM),
+			        "@ItemSales",
+			            CALCULATE([Item Net Sales])
+			    )
+			
+			VAR SalesLevels =
+			    GROUPBY(
+			        ItemSalesTable,
+			        [@ItemSales],
+			        "@SalesAtLevel",
+			            SUMX(
+			                CURRENTGROUP(),
+			                [@ItemSales]
+			            )
+			    )
+			
+			VAR TotalPositiveSales =
+			    SUMX(
+			        FILTER(
+			            SalesLevels,
+			            [@ItemSales] > 0
+			        ),
+			        [@SalesAtLevel]
+			    )
+			
+			VAR ItemsInSelectedBand =
+			    FILTER(
+			        ItemSalesTable,
+			        VAR CurrentItemSales = [@ItemSales]
+			
+			        VAR PreviousSales =
+			            SUMX(
+			                FILTER(
+			                    SalesLevels,
+			                    [@ItemSales] > CurrentItemSales
+			                        && [@ItemSales] > 0
+			                ),
+			                [@SalesAtLevel]
+			            )
+			
+			        VAR PreviousShare =
+			            DIVIDE(
+			                PreviousSales,
+			                TotalPositiveSales
+			            )
+			
+			        RETURN
+			            SWITCH(
+			                TRUE(),
+			                CurrentItemSales <= 0, SelectedBand = "D",
+			                PreviousShare < 0.80, SelectedBand = "A",
+			                PreviousShare < 0.95, SelectedBand = "B",
+			                SelectedBand = "C"
+			            )
+			    )
+			
+			VAR BandItemKeys =
+			    SELECTCOLUMNS(
+			        ItemsInSelectedBand,
+			        "ITEM_KY", DIM_ITEM[ITEM_KY]
+			    )
+			
+			VAR DiscountedNetSalesForBand =
+			    CALCULATE(
+			        [Discounted Net Sales],
+			        KEEPFILTERS(
+			            TREATAS(
+			                BandItemKeys,
+			                DIM_ITEM[ITEM_KY]
+			            )
+			        )
+			    )
+			
+			VAR TotalNetSalesForBand =
+			    CALCULATE(
+			        [Net Sales - Capped Period],
+			        KEEPFILTERS(
+			            TREATAS(
+			                BandItemKeys,
+			                DIM_ITEM[ITEM_KY]
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(SelectedBand),
+			        BLANK(),
+			        DIVIDE(
+			            DiscountedNetSalesForBand,
+			            TotalNetSalesForBand
+			        )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 665c89dd-8c52-4d9d-87bc-a4af67501695
+
+	measure 'Net Sales - Selected Band' =
+			
+			VAR SelectedBand =
+			    SELECTEDVALUE(
+			        'Performance Band Selector'[Band]
+			    )
+			
+			VAR ItemsInSelectedBand =
+			    FILTER(
+			        VALUES(DIM_ITEM[ITEM_KY]),
+			        [Performance Band] = SelectedBand
+			    )
+			
+			RETURN
+			    CALCULATE(
+			        [Net Sales - Capped Period],
+			        KEEPFILTERS(ItemsInSelectedBand)
+			    )
+		lineageTag: 6296522b-27ef-4e6e-b097-6580eb9453ee
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Units Mix %' =
+			
+			VAR SelectedBand =
+			    SELECTEDVALUE(
+			        'Performance Band Selector'[Band]
+			    )
+			
+			VAR ItemSalesTable =
+			    ADDCOLUMNS(
+			        ALLSELECTED(DIM_ITEM),
+			        "@ItemSales",
+			            CALCULATE([Item Net Sales])
+			    )
+			
+			VAR TotalPositiveSales =
+			    SUMX(
+			        FILTER(
+			            ItemSalesTable,
+			            [@ItemSales] > 0
+			        ),
+			        [@ItemSales]
+			    )
+			
+			VAR ItemsInSelectedBand =
+			    FILTER(
+			        ItemSalesTable,
+			        VAR CurrentItemSales = [@ItemSales]
+			
+			        VAR PreviousSales =
+			            SUMX(
+			                FILTER(
+			                    ItemSalesTable,
+			                    [@ItemSales] > CurrentItemSales
+			                        &&
+			                    [@ItemSales] > 0
+			                ),
+			                [@ItemSales]
+			            )
+			
+			        VAR PreviousShare =
+			            DIVIDE(
+			                PreviousSales,
+			                TotalPositiveSales
+			            )
+			
+			        RETURN
+			            SWITCH(
+			                TRUE(),
+			                CurrentItemSales <= 0, SelectedBand = "D",
+			                PreviousShare < 0.80, SelectedBand = "A",
+			                PreviousShare < 0.95, SelectedBand = "B",
+			                SelectedBand = "C"
+			            )
+			    )
+			
+			VAR BandItemKeys =
+			    SELECTCOLUMNS(
+			        ItemsInSelectedBand,
+			        "ITEM_KY", DIM_ITEM[ITEM_KY]
+			    )
+			
+			VAR UnitsForBand =
+			    CALCULATE(
+			        [Total Units Sold],
+			        KEEPFILTERS(
+			            TREATAS(
+			                BandItemKeys,
+			                DIM_ITEM[ITEM_KY]
+			            )
+			        )
+			    )
+			
+			VAR TotalUnitsForDimension =
+			    CALCULATE(
+			        [Total Units Sold],
+			        REMOVEFILTERS(
+			            'Performance Band Selector'
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(SelectedBand),
+			        BLANK(),
+			        DIVIDE(
+			            UnitsForBand,
+			            TotalUnitsForDimension
+			        )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 86327ac2-c54b-4a8f-b84d-27aa015c1b25
+
+	measure 'Sales Mix %' = ```
+			
+			VAR SelectedBand =
+			    SELECTEDVALUE(
+			        'Performance Band Selector'[Band]
+			    )
+			
+			VAR ItemSalesTable =
+			    ADDCOLUMNS(
+			        ALLSELECTED(DIM_ITEM),
+			        "@ItemSales",
+			            CALCULATE([Item Net Sales])
+			    )
+			
+			VAR SalesLevels =
+			    GROUPBY(
+			        ItemSalesTable,
+			        [@ItemSales],
+			        "@SalesAtLevel",
+			            SUMX(
+			                CURRENTGROUP(),
+			                [@ItemSales]
+			            )
+			    )
+			
+			VAR TotalPositiveSales =
+			    SUMX(
+			        FILTER(
+			            SalesLevels,
+			            [@ItemSales] > 0
+			        ),
+			        [@SalesAtLevel]
+			    )
+			
+			VAR SalesLevelsWithPreviousShare =
+			    ADDCOLUMNS(
+			        SalesLevels,
+			        "@PreviousShare",
+			            VAR CurrentSales = [@ItemSales]
+			            VAR PreviousSales =
+			                SUMX(
+			                    FILTER(
+			                        SalesLevels,
+			                        [@ItemSales] > CurrentSales
+			                            && [@ItemSales] > 0
+			                    ),
+			                    [@SalesAtLevel]
+			                )
+			            RETURN
+			                DIVIDE(
+			                    PreviousSales,
+			                    TotalPositiveSales
+			                )
+			    )
+			
+			VAR BandNetSales =
+			    SUMX(
+			        FILTER(
+			            SalesLevelsWithPreviousShare,
+			            VAR CurrentSales = [@ItemSales]
+			            VAR PreviousShare = [@PreviousShare]
+			            RETURN
+			                SWITCH(
+			                    TRUE(),
+			                    CurrentSales <= 0, SelectedBand = "D",
+			                    PreviousShare < 0.80, SelectedBand = "A",
+			                    PreviousShare < 0.95, SelectedBand = "B",
+			                    SelectedBand = "C"
+			                )
+			        ),
+			        [@SalesAtLevel]
+			    )
+			
+			VAR TotalNetSales =
+			    SUMX(
+			        ItemSalesTable,
+			        [@ItemSales]
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(SelectedBand),
+			        BLANK(),
+			        DIVIDE(
+			            BandNetSales,
+			            TotalNetSales
+			        )
+			    )
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 03a767fc-8609-4398-be1d-cf45d5014a5a
+
+	measure 'Band Table Value' =
+			
+			VAR SelectedDisplay =
+			    MAX(
+			        'Display Measure Parameter'[Display Measure Parameter Order]
+			    )
+			
+			RETURN
+			    SWITCH(
+			        SelectedDisplay,
+			        0, [Band Item Count],
+			        1, [Band Item %],
+			        BLANK()
+			    )
+		lineageTag: db8fcedb-61ab-4875-8664-727203969a4d
+
+		formatStringDefinition =
+				VAR SelectedDisplay =
+				    MAX(
+				        'Display Measure Parameter'[Display Measure Parameter Order]
+				    )
+				
+				RETURN
+				    SWITCH(
+				        SelectedDisplay,
+				        0, "#,##0",
+				        1, "0.00%",
+				        "#,##0"
+				    )
+
+	measure 'Band Display' =
+			
+			VAR SelectedColumn =
+			    SELECTEDVALUE(
+			        'Matrix Column Selector'[Column Name]
+			    )
+			
+			VAR SelectedDisplay =
+			    MAX(
+			        'Display Measure Parameter'[Display Measure Parameter Order]
+			    )
+			
+			VAR BandCode =
+			    SWITCH(
+			        SelectedColumn,
+			        "Band A", "A",
+			        "Band B", "B",
+			        "Band C", "C",
+			        "Band D", "D"
+			    )
+			
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			
+			        SelectedColumn IN {
+			            "Band A",
+			            "Band B",
+			            "Band C",
+			            "Band D"
+			        },
+			            COALESCE(
+			                CALCULATE(
+			                    IF(
+			                        SelectedDisplay = 0,
+			                        [Band Item Count],
+			                        [Band Item %]
+			                    ),
+			                    'Performance Band Selector'[Band] = BandCode
+			                ),
+			                0
+			            ),
+			
+			        SelectedColumn = "Total",
+			            COALESCE(
+			                IF(
+			                    SelectedDisplay = 0,
+			                    [Total Items],
+			                    1
+			                ),
+			                0
+			            ),
+			
+			        SelectedColumn = "Sales Mix %",
+			            COALESCE(
+			                [Dimension Sales Mix %],
+			                0
+			            ),
+			
+			        BLANK()
+			    )
+		lineageTag: 222408b5-a6df-4498-8861-cbffef054a42
+
+		formatStringDefinition =
+				VAR SelectedColumn =
+				    SELECTEDVALUE(
+				        'Matrix Column Selector'[Column Name]
+				    )
+				
+				VAR SelectedDisplay =
+				    MAX(
+				        'Display Measure Parameter'[Display Measure Parameter Order]
+				    )
+				
+				RETURN
+				    SWITCH(
+				        TRUE(),
+				        SelectedColumn = "Sales Mix %",
+				            "0.00%",
+				        SelectedDisplay = 0,
+				            "#,##0",
+				        "0.00%"
+				    )
+
+	measure 'Dimension Sales Mix %' =
+			
+			DIVIDE(
+			    [Net Sales - Capped Period],
+			    CALCULATE(
+			        [Net Sales - Capped Period],
+			        ALLSELECTED()
+			    )
+			)
+		lineageTag: 15da1464-05f7-4028-af32-299ec878efe1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Page Title' = ```
+			VAR SelectedDisplay = 
+			    MAX(
+			        'Display Measure Parameter'[Display Measure Parameter Order]
+			    )
+			
+			RETURN
+			    "Item Performance Distribution - "
+			        & SWITCH(
+			            SelectedDisplay,
+			            0, "Count",
+			            1, "%",
+			            "Count"
+			        )
+			```
+		lineageTag: 91b9fe09-6a95-4b75-85eb-0b7249a147db
+
+	measure 'Selected Dimension Order' =
+			
+			SELECTEDVALUE(
+			    'Dimension Parameter'[Dimension Parameter Order],
+			    0
+			)
+		formatString: 0
+		lineageTag: 37fe1362-8b19-4531-974a-34799a9dbb4c
+
+	measure 'Selected Drill Path Order' =
+			
+			[Selected Dimension Order]
+		formatString: 0
+		lineageTag: 720cbb4b-e1a1-497c-9879-706739c92a33
+
+	measure 'Show Dimension With Sales' =
+			
+			VAR NetSales =
+			    [Net Sales - Capped Period]
+			RETURN
+			    IF(
+			        COALESCE(NetSales, 0) <> 0,
+			        1,
+			        0
+			    )
+		formatString: 0
+		lineageTag: 95084a55-9517-42b0-a832-bc1cdf273d75
+
+	measure 'Clustered Column Title' =
+			
+			VAR SelectedDimension =
+			    MAXX(
+			        SUMMARIZE(
+			            'Dimension Parameter',
+			            'Dimension Parameter'[Dimension Parameter],
+			            'Dimension Parameter'[Dimension Parameter Fields]
+			        ),
+			        'Dimension Parameter'[Dimension Parameter]
+			    )
+			
+			VAR SelectedView =
+			    MAXX(
+			        SUMMARIZE(
+			            'Display Measure Parameter',
+			            'Display Measure Parameter'[Display Measure Parameter],
+			            'Display Measure Parameter'[Display Measure Parameter Fields]
+			        ),
+			        'Display Measure Parameter'[Display Measure Parameter]
+			    )
+			
+			VAR ViewLabel =
+			    SWITCH(
+			        TRUE(),
+			        CONTAINSSTRING(SelectedView, "%")
+			            || CONTAINSSTRING(SelectedView, "Percent"), "%",
+			        CONTAINSSTRING(SelectedView, "Count"), "Count",
+			        "Count"
+			    )
+			
+			RETURN
+			    "Clustered Column - "
+			        & COALESCE(SelectedDimension, "Total")
+			        & " vs Performance Band ("
+			        & ViewLabel
+			        & ")"
+		lineageTag: a267f51a-3654-4ffd-9ae6-567b78436fa3
+
+	measure 'Matrix Title' =
+			
+			VAR SelectedDimension =
+			    MAXX(
+			        SUMMARIZE(
+			            'Dimension Parameter',
+			            'Dimension Parameter'[Dimension Parameter],
+			            'Dimension Parameter'[Dimension Parameter Fields]
+			        ),
+			        'Dimension Parameter'[Dimension Parameter]
+			    )
+			
+			VAR SelectedView =
+			    MAXX(
+			        SUMMARIZE(
+			            'Display Measure Parameter',
+			            'Display Measure Parameter'[Display Measure Parameter],
+			            'Display Measure Parameter'[Display Measure Parameter Fields]
+			        ),
+			        'Display Measure Parameter'[Display Measure Parameter]
+			    )
+			
+			VAR ViewLabel =
+			    SWITCH(
+			        TRUE(),
+			        CONTAINSSTRING(SelectedView, "%")
+			            || CONTAINSSTRING(SelectedView, "Percent"), "%",
+			        CONTAINSSTRING(SelectedView, "Count"), "Count",
+			        "Count"
+			    )
+			
+			RETURN
+			    "Matrix - "
+			        & COALESCE(SelectedDimension, "Total")
+			        & " vs Performance Band ("
+			        & ViewLabel
+			        & ")"
+		lineageTag: 7245213a-3800-4d43-a4b2-ad0f15909930
+
+	measure 'P2 - Band Item Count' =
+			
+			VAR AxisYearKY =
+			    SELECTEDVALUE('Quarter Axis'[YEAR_KY])
+			
+			VAR AxisQuarterNumber =
+			    SELECTEDVALUE('Quarter Axis'[QUARTER_NUMBER])
+			
+			VAR SelectedBand =
+			    SELECTEDVALUE('Performance Band Selector'[Band])
+			
+			VAR ItemSalesTable =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(
+			            ALLSELECTED(DIM_ITEM),
+			            "@Sales", CALCULATE([Item Net Sales])
+			        ),
+			        REMOVEFILTERS('Quarter Selector'),
+			        REMOVEFILTERS('Year Selector'),
+			        TREATAS(
+			            { AxisYearKY },
+			            'Year Selector'[YEAR_KY]
+			        ),
+			        TREATAS(
+			            { AxisQuarterNumber },
+			            'Quarter Selector'[QUARTER_NUMBER]
+			        )
+			    )
+			
+			VAR TotalPositiveSales =
+			    SUMX(
+			        FILTER(ItemSalesTable, [@Sales] > 0),
+			        [@Sales]
+			    )
+			
+			VAR BandCount =
+			    COUNTROWS(
+			        FILTER(
+			            ItemSalesTable,
+			
+			            VAR CurrentSales = [@Sales]
+			
+			            VAR PreviousRunningSales =
+			                SUMX(
+			                    FILTER(
+			                        ItemSalesTable,
+			                        [@Sales] > CurrentSales
+			                            && [@Sales] > 0
+			                    ),
+			                    [@Sales]
+			                )
+			
+			            VAR PreviousShare =
+			                DIVIDE(
+			                    PreviousRunningSales,
+			                    TotalPositiveSales
+			                )
+			
+			            VAR CalculatedBand =
+			                SWITCH(
+			                    TRUE(),
+			                    CurrentSales <= 0, "D",
+			                    PreviousShare < 0.80, "A",
+			                    PreviousShare < 0.95, "B",
+			                    "C"
+			                )
+			
+			            RETURN
+			                CalculatedBand = SelectedBand
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(AxisYearKY)
+			            || ISBLANK(AxisQuarterNumber)
+			            || ISBLANK(SelectedBand),
+			        BLANK(),
+			        COALESCE(BandCount, 0)
+			    )
+		formatString: 0
+		lineageTag: b28caf37-e5d2-4bd9-b94c-0b14ce91030f
+
+	measure 'P2 - Show Quarter' =
+			
+			VAR AxisYearKY =
+			    SELECTEDVALUE('Quarter Axis'[YEAR_KY])
+			
+			VAR AxisQuarterNumber =
+			    SELECTEDVALUE('Quarter Axis'[QUARTER_NUMBER])
+			
+			VAR SelectedYearKY =
+			    SELECTEDVALUE('Quarter Selector'[YEAR_KY])
+			
+			VAR SelectedQuarterNumber =
+			    SELECTEDVALUE('Quarter Selector'[QUARTER_NUMBER])
+			
+			VAR AxisISOYear =
+			    LOOKUPVALUE(
+			        DIM_YEAR[ISO_YEAR_NUMBER],
+			        DIM_YEAR[YEAR_KY], AxisYearKY
+			    )
+			
+			VAR SelectedISOYear =
+			    LOOKUPVALUE(
+			        DIM_YEAR[ISO_YEAR_NUMBER],
+			        DIM_YEAR[YEAR_KY], SelectedYearKY
+			    )
+			
+			VAR AxisQuarterIndex =
+			    AxisISOYear * 4 + AxisQuarterNumber
+			
+			VAR SelectedQuarterIndex =
+			    SelectedISOYear * 4 + SelectedQuarterNumber
+			
+			VAR QuarterNetSales =
+			    CALCULATE(
+			        [Net Sales - Capped Period],
+			        REMOVEFILTERS('Quarter Selector'),
+			        REMOVEFILTERS('Year Selector'),
+			        TREATAS(
+			            { AxisYearKY },
+			            'Year Selector'[YEAR_KY]
+			        ),
+			        TREATAS(
+			            { AxisQuarterNumber },
+			            'Quarter Selector'[QUARTER_NUMBER]
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        NOT ISBLANK(SelectedQuarterIndex)
+			            && NOT ISBLANK(AxisQuarterIndex)
+			            && AxisQuarterIndex <= SelectedQuarterIndex
+			            && AxisQuarterIndex >= SelectedQuarterIndex - 3
+			            && NOT ISBLANK(QuarterNetSales),
+			        1,
+			        BLANK()
+			    )
+		formatString: 0
+		lineageTag: 4cca4539-c899-435f-9f4b-23f8efe62567
+
+	measure 'P2 - Band Item %' =
+			
+			VAR TotalItems =
+			    COUNTROWS(
+			        ALLSELECTED(DIM_ITEM)
+			    )
+			
+			RETURN
+			    DIVIDE(
+			        [P2 - Band Item Count],
+			        TotalItems
+			    )
+		lineageTag: 930eac0f-bb5c-4c46-80c7-6bdf22957c21
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P2 - Band Chart Value' =
+			
+			VAR SelectedView =
+			    MAXX(
+			        SUMMARIZE(
+			            'Display Measure Parameter',
+			            'Display Measure Parameter'[Display Measure Parameter],
+			            'Display Measure Parameter'[Display Measure Parameter Fields]
+			        ),
+			        'Display Measure Parameter'[Display Measure Parameter]
+			    )
+			
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        CONTAINSSTRING(SelectedView, "%")
+			            || CONTAINSSTRING(SelectedView, "Percent"),
+			            [P2 - Band Item %],
+			
+			        CONTAINSSTRING(SelectedView, "Count"),
+			            [P2 - Band Item Count],
+			
+			        [P2 - Band Item Count]
+			    )
+		lineageTag: e8eff004-3f17-490f-b79a-b7565416cac6
+
+		formatStringDefinition =
+				VAR SelectedView =
+				    MAXX(
+				        SUMMARIZE(
+				            'Display Measure Parameter',
+				            'Display Measure Parameter'[Display Measure Parameter],
+				            'Display Measure Parameter'[Display Measure Parameter Fields]
+				        ),
+				        'Display Measure Parameter'[Display Measure Parameter]
+				    )
+				RETURN
+				    SWITCH(
+				        TRUE(),
+				        CONTAINSSTRING(SelectedView, "%")
+				            || CONTAINSSTRING(SelectedView, "Percent"),
+				            "0.00%",
+				        CONTAINSSTRING(SelectedView, "Count"),
+				            "#,##0",
+				        "#,##0"
+				    )
+
+	measure 'P2 - Selected Quarter Title' =
+			
+			VAR SelectedQuarter =
+			    SELECTEDVALUE(
+			        'Quarter Selector'[Year Quarter]
+			    )
+			RETURN
+			    "Selected Quarter - "
+			        & COALESCE(SelectedQuarter, "Select a Quarter")
+		lineageTag: 0d00cf6b-3805-49d1-8abd-22dbc640b046
+
+	measure 'P2 - Selected Quarter Items' =
+			
+			VAR SelectedYearKY =
+			    SELECTEDVALUE('Quarter Selector'[YEAR_KY])
+			
+			VAR SelectedQuarterNumber =
+			    SELECTEDVALUE('Quarter Selector'[QUARTER_NUMBER])
+			
+			VAR SelectedBand =
+			    SELECTEDVALUE('Performance Band Selector'[Band])
+			
+			VAR ItemSalesTable =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(
+			            ALLSELECTED(DIM_ITEM),
+			            "@Sales", CALCULATE([Item Net Sales])
+			        ),
+			        REMOVEFILTERS('Quarter Selector'),
+			        REMOVEFILTERS('Year Selector'),
+			        TREATAS(
+			            { SelectedYearKY },
+			            'Year Selector'[YEAR_KY]
+			        ),
+			        TREATAS(
+			            { SelectedQuarterNumber },
+			            'Quarter Selector'[QUARTER_NUMBER]
+			        )
+			    )
+			
+			VAR TotalPositiveSales =
+			    SUMX(
+			        FILTER(ItemSalesTable, [@Sales] > 0),
+			        [@Sales]
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(SelectedYearKY)
+			            || ISBLANK(SelectedQuarterNumber)
+			            || ISBLANK(SelectedBand),
+			        BLANK(),
+			        COUNTROWS(
+			            FILTER(
+			                ItemSalesTable,
+			                VAR CurrentSales = [@Sales]
+			
+			                VAR PreviousRunningSales =
+			                    SUMX(
+			                        FILTER(
+			                            ItemSalesTable,
+			                            [@Sales] > CurrentSales
+			                                && [@Sales] > 0
+			                        ),
+			                        [@Sales]
+			                    )
+			
+			                VAR PreviousShare =
+			                    DIVIDE(
+			                        PreviousRunningSales,
+			                        TotalPositiveSales
+			                    )
+			
+			                VAR CalculatedBand =
+			                    SWITCH(
+			                        TRUE(),
+			                        CurrentSales <= 0, "D",
+			                        PreviousShare < 0.80, "A",
+			                        PreviousShare < 0.95, "B",
+			                        "C"
+			                    )
+			
+			                RETURN
+			                    CalculatedBand = SelectedBand
+			            )
+			        )
+			    )
+		formatString: 0
+		lineageTag: bf7b690a-47ed-487d-9653-423b36d10642
+
+	measure 'P2 - Selected Quarter %Items' =
+			
+			DIVIDE(
+			    [P2 - Selected Quarter Items],
+			    [P2 - Selected Quarter Total Items]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 72cbb5d4-a434-4d2a-ad66-bc3b449d08e4
+
+	measure 'P2 - Selected Quarter Total Items' =
+			
+			VAR SelectedYearKY =
+			    SELECTEDVALUE('Quarter Selector'[YEAR_KY])
+			
+			VAR SelectedQuarterNumber =
+			    SELECTEDVALUE('Quarter Selector'[QUARTER_NUMBER])
+			
+			VAR ItemSalesTable =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(
+			            ALLSELECTED(DIM_ITEM),
+			            "@Sales", CALCULATE([Item Net Sales])
+			        ),
+			        REMOVEFILTERS('Quarter Selector'),
+			        REMOVEFILTERS('Year Selector'),
+			        TREATAS(
+			            { SelectedYearKY },
+			            'Year Selector'[YEAR_KY]
+			        ),
+			        TREATAS(
+			            { SelectedQuarterNumber },
+			            'Quarter Selector'[QUARTER_NUMBER]
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(SelectedYearKY)
+			            || ISBLANK(SelectedQuarterNumber),
+			        BLANK(),
+			        COUNTROWS(ItemSalesTable)
+			    )
+		formatString: 0
+		lineageTag: a7e8f066-89a5-4fcc-82d9-16a508a9ffb4
+
+	measure 'P2 - Selected Quarter NetSales' =
+			
+			VAR SelectedYearKY =
+			    SELECTEDVALUE('Quarter Selector'[YEAR_KY])
+			
+			VAR SelectedQuarterNumber =
+			    SELECTEDVALUE('Quarter Selector'[QUARTER_NUMBER])
+			
+			VAR SelectedBand =
+			    SELECTEDVALUE('Performance Band Selector'[Band])
+			
+			VAR ItemSalesTable =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(
+			            ALLSELECTED(DIM_ITEM),
+			            "@Sales", CALCULATE([Item Net Sales])
+			        ),
+			        REMOVEFILTERS('Quarter Selector'),
+			        REMOVEFILTERS('Year Selector'),
+			        TREATAS(
+			            { SelectedYearKY },
+			            'Year Selector'[YEAR_KY]
+			        ),
+			        TREATAS(
+			            { SelectedQuarterNumber },
+			            'Quarter Selector'[QUARTER_NUMBER]
+			        )
+			    )
+			
+			VAR TotalPositiveSales =
+			    SUMX(
+			        FILTER(ItemSalesTable, [@Sales] > 0),
+			        [@Sales]
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(SelectedYearKY)
+			            || ISBLANK(SelectedQuarterNumber)
+			            || ISBLANK(SelectedBand),
+			        BLANK(),
+			        SUMX(
+			            FILTER(
+			                ItemSalesTable,
+			                VAR CurrentSales = [@Sales]
+			
+			                VAR PreviousSales =
+			                    SUMX(
+			                        FILTER(
+			                            ItemSalesTable,
+			                            [@Sales] > CurrentSales
+			                                && [@Sales] > 0
+			                        ),
+			                        [@Sales]
+			                    )
+			
+			                VAR PreviousShare =
+			                    DIVIDE(
+			                        PreviousSales,
+			                        TotalPositiveSales
+			                    )
+			
+			                VAR CalculatedBand =
+			                    SWITCH(
+			                        TRUE(),
+			                        CurrentSales <= 0, "D",
+			                        PreviousShare < 0.80, "A",
+			                        PreviousShare < 0.95, "B",
+			                        "C"
+			                    )
+			
+			                RETURN
+			                    CalculatedBand = SelectedBand
+			            ),
+			            [@Sales]
+			        )
+			    )
+		lineageTag: 137c2722-5ede-4f38-93aa-1c5570e4782c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P2 - Selected Quarter UnitsMix%' =
+			
+			VAR SelectedQuarterKY =
+			    SELECTEDVALUE('Quarter Selector'[QUARTER_KY])
+			
+			VAR LatestLoadedDate =
+			    [Latest Successfully Loaded Sales Date]
+			
+			VAR SelectedWeekKeys =
+			    CALCULATETABLE(
+			        VALUES(DIM_WEEK[WEEK_KY]),
+			        TREATAS(
+			            { SelectedQuarterKY },
+			            DIM_WEEK[QUARTER_KY]
+			        )
+			    )
+			
+			VAR SelectedDates =
+			    CALCULATETABLE(
+			        VALUES(DIM_DAY[CALENDAR_DT]),
+			        TREATAS(
+			            SelectedWeekKeys,
+			            DIM_DAY[WEEK_KY]
+			        ),
+			        DIM_DAY[CALENDAR_DT] <= LatestLoadedDate
+			    )
+			
+			VAR SelectedBand =
+			    SELECTEDVALUE('Performance Band Selector'[Band])
+			
+			VAR ItemSalesTable =
+			    ADDCOLUMNS(
+			        ALLSELECTED(DIM_ITEM),
+			        "@Sales",
+			            CALCULATE(
+			                [Net Sales],
+			                TREATAS(
+			                    SelectedDates,
+			                    DIM_DAY[CALENDAR_DT]
+			                )
+			            )
+			    )
+			
+			VAR TotalPositiveSales =
+			    SUMX(
+			        FILTER(
+			            ItemSalesTable,
+			            [@Sales] > 0
+			        ),
+			        [@Sales]
+			    )
+			
+			VAR BandItemKeys =
+			    SELECTCOLUMNS(
+			        FILTER(
+			            ItemSalesTable,
+			            VAR CurrentSales =
+			                [@Sales]
+			
+			            VAR PreviousSales =
+			                SUMX(
+			                    FILTER(
+			                        ItemSalesTable,
+			                        [@Sales] > CurrentSales
+			                            && [@Sales] > 0
+			                    ),
+			                    [@Sales]
+			                )
+			
+			            VAR PreviousShare =
+			                DIVIDE(
+			                    PreviousSales,
+			                    TotalPositiveSales
+			                )
+			
+			            VAR CalculatedBand =
+			                SWITCH(
+			                    TRUE(),
+			                    CurrentSales <= 0, "D",
+			                    PreviousShare < 0.80, "A",
+			                    PreviousShare < 0.95, "B",
+			                    "C"
+			                )
+			
+			            RETURN
+			                CalculatedBand = SelectedBand
+			        ),
+			        "ITEM_KY", DIM_ITEM[ITEM_KY]
+			    )
+			
+			VAR UnitsForBand =
+			    CALCULATE(
+			        [Total Units Sold],
+			        TREATAS(
+			            SelectedDates,
+			            DIM_DAY[CALENDAR_DT]
+			        ),
+			        KEEPFILTERS(
+			            TREATAS(
+			                BandItemKeys,
+			                DIM_ITEM[ITEM_KY]
+			            )
+			        )
+			    )
+			
+			VAR TotalUnits =
+			    CALCULATE(
+			        [Total Units Sold],
+			        TREATAS(
+			            SelectedDates,
+			            DIM_DAY[CALENDAR_DT]
+			        ),
+			        REMOVEFILTERS('Performance Band Selector')
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(SelectedQuarterKY)
+			            || ISBLANK(SelectedBand),
+			        BLANK(),
+			        COALESCE(
+			            DIVIDE(
+			                UnitsForBand,
+			                TotalUnits
+			            ),
+			            0
+			        )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b4009dae-3c58-4fbd-bb7d-8802d7d3e200
+
+	measure 'P2 - Band Movement Title' =
+			
+			VAR SelectedYearKY =
+			    SELECTEDVALUE('Quarter Selector'[YEAR_KY])
+			
+			VAR SelectedQuarterNumber =
+			    SELECTEDVALUE('Quarter Selector'[QUARTER_NUMBER])
+			
+			VAR SelectedISOYear =
+			    LOOKUPVALUE(
+			        DIM_YEAR[ISO_YEAR_NUMBER],
+			        DIM_YEAR[YEAR_KY], SelectedYearKY
+			    )
+			
+			VAR SelectedQuarterIndex =
+			    SelectedISOYear * 4 + SelectedQuarterNumber
+			
+			VAR FirstQuarterIndex =
+			    SelectedQuarterIndex - 3
+			
+			VAR FirstISOYear =
+			    INT(DIVIDE(FirstQuarterIndex - 1, 4))
+			
+			VAR FirstQuarterNumber =
+			    MOD(FirstQuarterIndex - 1, 4) + 1
+			
+			VAR FirstQuarterLabel =
+			    FORMAT(FirstISOYear, "0")
+			        & " Q"
+			        & FORMAT(FirstQuarterNumber, "0")
+			
+			VAR LastQuarterLabel =
+			    FORMAT(SelectedISOYear, "0")
+			        & " Q"
+			        & FORMAT(SelectedQuarterNumber, "0")
+			
+			RETURN
+			    IF(
+			        ISBLANK(SelectedYearKY)
+			            || ISBLANK(SelectedQuarterNumber),
+			        "Items That Moved Bands",
+			        "Items That Moved Bands from "
+			            & FirstQuarterLabel
+			            & " to "
+			            & LastQuarterLabel
+			    )
+		lineageTag: d43b1c0c-4b30-4c06-a503-e1748b6a887a
+
+	measure 'P2 - First Quarter Band' =
+			
+			VAR SelectedYearKY =
+			    SELECTEDVALUE('Quarter Selector'[YEAR_KY])
+			
+			VAR SelectedQuarterNumber =
+			    SELECTEDVALUE('Quarter Selector'[QUARTER_NUMBER])
+			
+			VAR SelectedISOYear =
+			    LOOKUPVALUE(
+			        DIM_YEAR[ISO_YEAR_NUMBER],
+			        DIM_YEAR[YEAR_KY], SelectedYearKY
+			    )
+			
+			VAR SelectedQuarterIndex =
+			    SelectedISOYear * 4 + SelectedQuarterNumber
+			
+			VAR FirstQuarterIndex =
+			    SelectedQuarterIndex - 3
+			
+			VAR FirstISOYear =
+			    INT(DIVIDE(FirstQuarterIndex - 1, 4))
+			
+			VAR FirstQuarterNumber =
+			    MOD(FirstQuarterIndex - 1, 4) + 1
+			
+			VAR FirstYearKY =
+			    LOOKUPVALUE(
+			        DIM_YEAR[YEAR_KY],
+			        DIM_YEAR[ISO_YEAR_NUMBER], FirstISOYear
+			    )
+			
+			VAR CurrentItemKey =
+			    SELECTEDVALUE(DIM_ITEM[ITEM_KY])
+			
+			VAR ItemSalesTable =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(
+			            ALLSELECTED(DIM_ITEM),
+			            "@Sales", CALCULATE([Item Net Sales])
+			        ),
+			        REMOVEFILTERS('Quarter Selector'),
+			        REMOVEFILTERS('Year Selector'),
+			        TREATAS(
+			            { FirstYearKY },
+			            'Year Selector'[YEAR_KY]
+			        ),
+			        TREATAS(
+			            { FirstQuarterNumber },
+			            'Quarter Selector'[QUARTER_NUMBER]
+			        )
+			    )
+			
+			VAR CurrentItemSales =
+			    MAXX(
+			        FILTER(
+			            ItemSalesTable,
+			            DIM_ITEM[ITEM_KY] = CurrentItemKey
+			        ),
+			        [@Sales]
+			    )
+			
+			VAR TotalPositiveSales =
+			    SUMX(
+			        FILTER(
+			            ItemSalesTable,
+			            [@Sales] > 0
+			        ),
+			        [@Sales]
+			    )
+			
+			VAR PreviousRunningSales =
+			    SUMX(
+			        FILTER(
+			            ItemSalesTable,
+			            [@Sales] > CurrentItemSales
+			                && [@Sales] > 0
+			        ),
+			        [@Sales]
+			    )
+			
+			VAR PreviousShare =
+			    DIVIDE(
+			        PreviousRunningSales,
+			        TotalPositiveSales
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(SelectedYearKY)
+			            || ISBLANK(SelectedQuarterNumber)
+			            || ISBLANK(CurrentItemKey),
+			        BLANK(),
+			        SWITCH(
+			            TRUE(),
+			            CurrentItemSales <= 0, "D",
+			            PreviousShare < 0.80, "A",
+			            PreviousShare < 0.95, "B",
+			            "C"
+			        )
+			    )
+		lineageTag: 05946878-e9cd-4fd5-935f-a108f9c70b56
+
+	measure 'P2 - Last Quarter Band' =
+			
+			VAR SelectedYearKY =
+			    SELECTEDVALUE('Quarter Selector'[YEAR_KY])
+			
+			VAR SelectedQuarterNumber =
+			    SELECTEDVALUE('Quarter Selector'[QUARTER_NUMBER])
+			
+			VAR ItemSalesTable =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(
+			            ALLSELECTED(DIM_ITEM),
+			            "@Sales", CALCULATE([Item Net Sales])
+			        ),
+			        REMOVEFILTERS('Quarter Selector'),
+			        REMOVEFILTERS('Year Selector'),
+			        TREATAS(
+			            { SelectedYearKY },
+			            'Year Selector'[YEAR_KY]
+			        ),
+			        TREATAS(
+			            { SelectedQuarterNumber },
+			            'Quarter Selector'[QUARTER_NUMBER]
+			        )
+			    )
+			
+			VAR CurrentItemSales =
+			    CALCULATE(
+			        [Item Net Sales],
+			        REMOVEFILTERS('Quarter Selector'),
+			        REMOVEFILTERS('Year Selector'),
+			        TREATAS(
+			            { SelectedYearKY },
+			            'Year Selector'[YEAR_KY]
+			        ),
+			        TREATAS(
+			            { SelectedQuarterNumber },
+			            'Quarter Selector'[QUARTER_NUMBER]
+			        )
+			    )
+			
+			VAR TotalPositiveSales =
+			    SUMX(
+			        FILTER(ItemSalesTable, [@Sales] > 0),
+			        [@Sales]
+			    )
+			
+			VAR PreviousRunningSales =
+			    SUMX(
+			        FILTER(
+			            ItemSalesTable,
+			            [@Sales] > CurrentItemSales
+			                && [@Sales] > 0
+			        ),
+			        [@Sales]
+			    )
+			
+			VAR PreviousShare =
+			    DIVIDE(
+			        PreviousRunningSales,
+			        TotalPositiveSales
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(SelectedYearKY)
+			            || ISBLANK(SelectedQuarterNumber),
+			        BLANK(),
+			        SWITCH(
+			            TRUE(),
+			            CurrentItemSales <= 0, "D",
+			            PreviousShare < 0.80, "A",
+			            PreviousShare < 0.95, "B",
+			            "C"
+			        )
+			    )
+		lineageTag: 8e44e91a-42fc-4d98-bd8b-00c2f3511aa6
+
+	measure 'P2 - Band Changed' =
+			
+			VAR FirstBand =
+			    [P2 - First Quarter Band]
+			
+			VAR LastBand =
+			    [P2 - Last Quarter Band]
+			
+			RETURN
+			    IF(
+			        NOT ISBLANK(FirstBand)
+			            && NOT ISBLANK(LastBand)
+			            && FirstBand <> LastBand,
+			        1,
+			        BLANK()
+			    )
+		formatString: 0
+		lineageTag: 950898c6-e2b1-4e77-aed6-61b396abb2b0
+
+	measure 'P2 - Band Movement' =
+			
+			VAR SelectedYearKY =
+			    SELECTEDVALUE('Quarter Selector'[YEAR_KY])
+			
+			VAR SelectedQuarterNumber =
+			    SELECTEDVALUE('Quarter Selector'[QUARTER_NUMBER])
+			
+			VAR SelectedISOYear =
+			    LOOKUPVALUE(
+			        DIM_YEAR[ISO_YEAR_NUMBER],
+			        DIM_YEAR[YEAR_KY], SelectedYearKY
+			    )
+			
+			VAR SelectedQuarterIndex =
+			    SelectedISOYear * 4 + SelectedQuarterNumber
+			
+			VAR FirstQuarterIndex =
+			    SelectedQuarterIndex - 3
+			
+			VAR FirstISOYear =
+			    INT(DIVIDE(FirstQuarterIndex - 1, 4))
+			
+			VAR FirstQuarterNumber =
+			    MOD(FirstQuarterIndex - 1, 4) + 1
+			
+			VAR FirstYearKY =
+			    LOOKUPVALUE(
+			        DIM_YEAR[YEAR_KY],
+			        DIM_YEAR[ISO_YEAR_NUMBER], FirstISOYear
+			    )
+			
+			VAR ItemSalesTable =
+			    ADDCOLUMNS(
+			        ALLSELECTED(DIM_ITEM),
+			
+			        "@FirstSales",
+			            CALCULATE(
+			                [Item Net Sales],
+			                REMOVEFILTERS('Quarter Selector'),
+			                REMOVEFILTERS('Year Selector'),
+			                TREATAS(
+			                    { FirstYearKY },
+			                    'Year Selector'[YEAR_KY]
+			                ),
+			                TREATAS(
+			                    { FirstQuarterNumber },
+			                    'Quarter Selector'[QUARTER_NUMBER]
+			                )
+			            ),
+			
+			        "@LastSales",
+			            CALCULATE(
+			                [Item Net Sales],
+			                REMOVEFILTERS('Quarter Selector'),
+			                REMOVEFILTERS('Year Selector'),
+			                TREATAS(
+			                    { SelectedYearKY },
+			                    'Year Selector'[YEAR_KY]
+			                ),
+			                TREATAS(
+			                    { SelectedQuarterNumber },
+			                    'Quarter Selector'[QUARTER_NUMBER]
+			                )
+			            )
+			    )
+			
+			VAR CurrentFirstSales =
+			    CALCULATE(
+			        [Item Net Sales],
+			        REMOVEFILTERS('Quarter Selector'),
+			        REMOVEFILTERS('Year Selector'),
+			        TREATAS(
+			            { FirstYearKY },
+			            'Year Selector'[YEAR_KY]
+			        ),
+			        TREATAS(
+			            { FirstQuarterNumber },
+			            'Quarter Selector'[QUARTER_NUMBER]
+			        )
+			    )
+			
+			VAR CurrentLastSales =
+			    CALCULATE(
+			        [Item Net Sales],
+			        REMOVEFILTERS('Quarter Selector'),
+			        REMOVEFILTERS('Year Selector'),
+			        TREATAS(
+			            { SelectedYearKY },
+			            'Year Selector'[YEAR_KY]
+			        ),
+			        TREATAS(
+			            { SelectedQuarterNumber },
+			            'Quarter Selector'[QUARTER_NUMBER]
+			        )
+			    )
+			
+			VAR FirstTotalPositiveSales =
+			    SUMX(
+			        FILTER(
+			            ItemSalesTable,
+			            [@FirstSales] > 0
+			        ),
+			        [@FirstSales]
+			    )
+			
+			VAR LastTotalPositiveSales =
+			    SUMX(
+			        FILTER(
+			            ItemSalesTable,
+			            [@LastSales] > 0
+			        ),
+			        [@LastSales]
+			    )
+			
+			VAR FirstPreviousSales =
+			    SUMX(
+			        FILTER(
+			            ItemSalesTable,
+			            [@FirstSales] > CurrentFirstSales
+			                && [@FirstSales] > 0
+			        ),
+			        [@FirstSales]
+			    )
+			
+			VAR LastPreviousSales =
+			    SUMX(
+			        FILTER(
+			            ItemSalesTable,
+			            [@LastSales] > CurrentLastSales
+			                && [@LastSales] > 0
+			        ),
+			        [@LastSales]
+			    )
+			
+			VAR FirstShare =
+			    DIVIDE(
+			        FirstPreviousSales,
+			        FirstTotalPositiveSales
+			    )
+			
+			VAR LastShare =
+			    DIVIDE(
+			        LastPreviousSales,
+			        LastTotalPositiveSales
+			    )
+			
+			VAR FirstBand =
+			    SWITCH(
+			        TRUE(),
+			        CurrentFirstSales <= 0, "D",
+			        FirstShare < 0.80, "A",
+			        FirstShare < 0.95, "B",
+			        "C"
+			    )
+			
+			VAR LastBand =
+			    SWITCH(
+			        TRUE(),
+			        CurrentLastSales <= 0, "D",
+			        LastShare < 0.80, "A",
+			        LastShare < 0.95, "B",
+			        "C"
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(SelectedYearKY)
+			            || ISBLANK(SelectedQuarterNumber)
+			            || ISBLANK(CurrentFirstSales)
+			            || ISBLANK(CurrentLastSales)
+			            || FirstBand = LastBand,
+			        BLANK(),
+			        FirstBand & " → " & LastBand
+			    )
+		lineageTag: 038465b7-2716-4214-a29e-e1118b37888f
+
+	measure 'P2 - From Band' =
+			
+			VAR Movement =
+			    [P2 - Band Movement]
+			RETURN
+			    IF(
+			        NOT ISBLANK(Movement),
+			        LEFT(Movement, 1),
+			        BLANK()
+			    )
+		lineageTag: 58b3e5e7-67e7-4d53-9fa8-daf8802303b2
+
+	measure 'P2 - To Band' =
+			
+			VAR Movement =
+			    [P2 - Band Movement]
+			RETURN
+			    IF(
+			        NOT ISBLANK(Movement),
+			        RIGHT(Movement, 1),
+			        BLANK()
+			    )
+		lineageTag: 5ba56dc8-f9c3-4319-b6c0-e91d84b980fc
+
+	measure 'P2 - Band Movement Display' =
+			
+			VAR SelectedType =
+			    SELECTEDVALUE(
+			        'P2 Band Movement Type'[Movement Type]
+			    )
+			
+			VAR Movement =
+			    [P2 - Band Movement]
+			
+			VAR ItemDisplayName =
+			    SELECTEDVALUE(
+			        DIM_ITEM[ITEM_DISPLAY_NAME]
+			    )
+			
+			VAR ItemClassKey =
+			    SELECTEDVALUE(
+			        DIM_ITEM[CLASS_KY]
+			    )
+			
+			VAR ItemClassName =
+			    LOOKUPVALUE(
+			        DIM_CLASS[CLASS_NAME],
+			        DIM_CLASS[CLASS_KY], ItemClassKey
+			    )
+			
+			RETURN
+			    SWITCH(
+			        SelectedType,
+			
+			        "Item Name",
+			            IF(
+			                ISBLANK(Movement),
+			                BLANK(),
+			                ItemDisplayName
+			            ),
+			
+			        "Class",
+			            IF(
+			                ISBLANK(Movement),
+			                BLANK(),
+			                ItemClassName
+			            ),
+			
+			        "From Band",
+			            IF(
+			                ISBLANK(Movement),
+			                BLANK(),
+			                LEFT(Movement, 1)
+			            ),
+			
+			        "To Band",
+			            IF(
+			                ISBLANK(Movement),
+			                BLANK(),
+			                RIGHT(Movement, 1)
+			            ),
+			
+			        BLANK()
+			    )
+		lineageTag: abfe58d5-a875-4126-843e-a4523ea3225d
+
+	measure 'P3 - Total Net Sales' = ```
+			
+			VAR LatestLoadedDate =
+			    [Latest Successfully Loaded Sales Date]
+			
+			VAR SelectedYears =
+			    VALUES('Quarter Selector'[YEAR_KY])
+			
+			VAR SelectedQuarters =
+			    VALUES('Quarter Selector'[QUARTER_NUMBER])
+			
+			VAR SelectedQuarterKeys =
+			    CALCULATETABLE(
+			        VALUES(DIM_QUARTER[QUARTER_KY]),
+			        TREATAS(
+			            SelectedYears,
+			            DIM_QUARTER[YEAR_KY]
+			        ),
+			        TREATAS(
+			            SelectedQuarters,
+			            DIM_QUARTER[QUARTER_NUMBER]
+			        )
+			    )
+			
+			VAR SelectedDates =
+			    CALCULATETABLE(
+			        VALUES(DIM_DAY[CALENDAR_DT]),
+			        TREATAS(
+			            SelectedQuarterKeys,
+			            DIM_QUARTER[QUARTER_KY]
+			        ),
+			        DIM_DAY[CALENDAR_DT] <= LatestLoadedDate
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(LatestLoadedDate),
+			        BLANK(),
+			        CALCULATE(
+			            [Net Sales],
+			            TREATAS(
+			                SelectedDates,
+			                DIM_DAY[CALENDAR_DT]
+			            )
+			        )
+			    )
+			
+			```
+		lineageTag: 1877add5-a473-4a87-b6fa-7f8beafad451
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P3 - Transaction Count' =
+			
+			VAR LatestLoadedDate =
+			    [Latest Successfully Loaded Sales Date]
+			
+			VAR SelectedYears =
+			    VALUES('Quarter Selector'[YEAR_KY])
+			
+			VAR SelectedQuarters =
+			    VALUES('Quarter Selector'[QUARTER_NUMBER])
+			
+			VAR SelectedQuarterKeys =
+			    CALCULATETABLE(
+			        VALUES(DIM_QUARTER[QUARTER_KY]),
+			        TREATAS(
+			            SelectedYears,
+			            DIM_QUARTER[YEAR_KY]
+			        ),
+			        TREATAS(
+			            SelectedQuarters,
+			            DIM_QUARTER[QUARTER_NUMBER]
+			        )
+			    )
+			
+			VAR SelectedDates =
+			    CALCULATETABLE(
+			        VALUES(DIM_DAY[CALENDAR_DT]),
+			        TREATAS(
+			            SelectedQuarterKeys,
+			            DIM_QUARTER[QUARTER_KY]
+			        ),
+			        DIM_DAY[CALENDAR_DT] <= LatestLoadedDate
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(LatestLoadedDate),
+			        BLANK(),
+			        CALCULATE(
+			            [Total Transactions],
+			            TREATAS(
+			                SelectedDates,
+			                DIM_DAY[CALENDAR_DT]
+			            )
+			        )
+			    )
+		formatString: 0
+		lineageTag: 0f9ea205-0bbb-4f40-aaa6-45534d0c6bb7
+
+	measure 'P3 - Units Sold' = ```
+			
+			VAR LatestLoadedDate =
+			    [Latest Successfully Loaded Sales Date]
+			
+			VAR SelectedYears =
+			    VALUES('Quarter Selector'[YEAR_KY])
+			
+			VAR SelectedQuarters =
+			    VALUES('Quarter Selector'[QUARTER_NUMBER])
+			
+			VAR SelectedQuarterKeys =
+			    CALCULATETABLE(
+			        VALUES(DIM_QUARTER[QUARTER_KY]),
+			        TREATAS(
+			            SelectedYears,
+			            DIM_QUARTER[YEAR_KY]
+			        ),
+			        TREATAS(
+			            SelectedQuarters,
+			            DIM_QUARTER[QUARTER_NUMBER]
+			        )
+			    )
+			
+			VAR SelectedDates =
+			    CALCULATETABLE(
+			        VALUES(DIM_DAY[CALENDAR_DT]),
+			        TREATAS(
+			            SelectedQuarterKeys,
+			            DIM_QUARTER[QUARTER_KY]
+			        ),
+			        DIM_DAY[CALENDAR_DT] <= LatestLoadedDate
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(LatestLoadedDate),
+			        BLANK(),
+			        CALCULATE(
+			            [Total Units Sold],
+			            TREATAS(
+			                SelectedDates,
+			                DIM_DAY[CALENDAR_DT]
+			            )
+			        )
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: fcc47bee-f3f5-4431-85df-d18c9a6fc4cc
+
+	measure 'P3 - Band Movement Summary' =
+			
+			VAR SelectedItemKey =
+			    SELECTEDVALUE(DIM_ITEM[ITEM_KY])
+			
+			VAR SelectedYearKY =
+			    SELECTEDVALUE('Quarter Selector'[YEAR_KY])
+			
+			VAR SelectedQuarterNumber =
+			    SELECTEDVALUE('Quarter Selector'[QUARTER_NUMBER])
+			
+			VAR SelectedISOYear =
+			    LOOKUPVALUE(
+			        DIM_YEAR[ISO_YEAR_NUMBER],
+			        DIM_YEAR[YEAR_KY], SelectedYearKY
+			    )
+			
+			VAR SelectedQuarterIndex =
+			    SelectedISOYear * 4 + SelectedQuarterNumber
+			
+			VAR FirstQuarterIndex =
+			    SelectedQuarterIndex - 3
+			
+			VAR FirstISOYear =
+			    INT(DIVIDE(FirstQuarterIndex - 1, 4))
+			
+			VAR FirstQuarterNumber =
+			    MOD(FirstQuarterIndex - 1, 4) + 1
+			
+			VAR FirstYearKY =
+			    LOOKUPVALUE(
+			        DIM_YEAR[YEAR_KY],
+			        DIM_YEAR[ISO_YEAR_NUMBER], FirstISOYear
+			    )
+			
+			VAR PeerItems =
+			    CALCULATETABLE(
+			        VALUES(DIM_ITEM[ITEM_KY]),
+			        REMOVEFILTERS(DIM_ITEM)
+			    )
+			
+			VAR PeerItemSalesTable =
+			    ADDCOLUMNS(
+			        PeerItems,
+			
+			        "@FirstSales",
+			            VAR PeerItemKey = DIM_ITEM[ITEM_KY]
+			            RETURN
+			                CALCULATE(
+			                    [Item Net Sales],
+			                    REMOVEFILTERS(DIM_ITEM),
+			                    TREATAS(
+			                        { PeerItemKey },
+			                        DIM_ITEM[ITEM_KY]
+			                    ),
+			                    REMOVEFILTERS('Quarter Selector'),
+			                    REMOVEFILTERS('Year Selector'),
+			                    TREATAS(
+			                        { FirstYearKY },
+			                        'Year Selector'[YEAR_KY]
+			                    ),
+			                    TREATAS(
+			                        { FirstQuarterNumber },
+			                        'Quarter Selector'[QUARTER_NUMBER]
+			                    )
+			                ),
+			
+			        "@LastSales",
+			            VAR PeerItemKey = DIM_ITEM[ITEM_KY]
+			            RETURN
+			                CALCULATE(
+			                    [Item Net Sales],
+			                    REMOVEFILTERS(DIM_ITEM),
+			                    TREATAS(
+			                        { PeerItemKey },
+			                        DIM_ITEM[ITEM_KY]
+			                    ),
+			                    REMOVEFILTERS('Quarter Selector'),
+			                    REMOVEFILTERS('Year Selector'),
+			                    TREATAS(
+			                        { SelectedYearKY },
+			                        'Year Selector'[YEAR_KY]
+			                    ),
+			                    TREATAS(
+			                        { SelectedQuarterNumber },
+			                        'Quarter Selector'[QUARTER_NUMBER]
+			                    )
+			                )
+			    )
+			
+			VAR CurrentFirstSales =
+			    CALCULATE(
+			        [Item Net Sales],
+			        REMOVEFILTERS(DIM_ITEM),
+			        TREATAS(
+			            { SelectedItemKey },
+			            DIM_ITEM[ITEM_KY]
+			        ),
+			        REMOVEFILTERS('Quarter Selector'),
+			        REMOVEFILTERS('Year Selector'),
+			        TREATAS(
+			            { FirstYearKY },
+			            'Year Selector'[YEAR_KY]
+			        ),
+			        TREATAS(
+			            { FirstQuarterNumber },
+			            'Quarter Selector'[QUARTER_NUMBER]
+			        )
+			    )
+			
+			VAR CurrentLastSales =
+			    CALCULATE(
+			        [Item Net Sales],
+			        REMOVEFILTERS(DIM_ITEM),
+			        TREATAS(
+			            { SelectedItemKey },
+			            DIM_ITEM[ITEM_KY]
+			        ),
+			        REMOVEFILTERS('Quarter Selector'),
+			        REMOVEFILTERS('Year Selector'),
+			        TREATAS(
+			            { SelectedYearKY },
+			            'Year Selector'[YEAR_KY]
+			        ),
+			        TREATAS(
+			            { SelectedQuarterNumber },
+			            'Quarter Selector'[QUARTER_NUMBER]
+			        )
+			    )
+			
+			VAR FirstTotalPositiveSales =
+			    SUMX(
+			        FILTER(
+			            PeerItemSalesTable,
+			            [@FirstSales] > 0
+			        ),
+			        [@FirstSales]
+			    )
+			
+			VAR LastTotalPositiveSales =
+			    SUMX(
+			        FILTER(
+			            PeerItemSalesTable,
+			            [@LastSales] > 0
+			        ),
+			        [@LastSales]
+			    )
+			
+			VAR FirstPreviousSales =
+			    SUMX(
+			        FILTER(
+			            PeerItemSalesTable,
+			            [@FirstSales] > CurrentFirstSales
+			                && [@FirstSales] > 0
+			        ),
+			        [@FirstSales]
+			    )
+			
+			VAR LastPreviousSales =
+			    SUMX(
+			        FILTER(
+			            PeerItemSalesTable,
+			            [@LastSales] > CurrentLastSales
+			                && [@LastSales] > 0
+			        ),
+			        [@LastSales]
+			    )
+			
+			VAR FirstShare =
+			    DIVIDE(
+			        FirstPreviousSales,
+			        FirstTotalPositiveSales
+			    )
+			
+			VAR LastShare =
+			    DIVIDE(
+			        LastPreviousSales,
+			        LastTotalPositiveSales
+			    )
+			
+			VAR FirstBand =
+			    SWITCH(
+			        TRUE(),
+			        CurrentFirstSales <= 0, "D",
+			        FirstShare < 0.80, "A",
+			        FirstShare < 0.95, "B",
+			        "C"
+			    )
+			
+			VAR LastBand =
+			    SWITCH(
+			        TRUE(),
+			        CurrentLastSales <= 0, "D",
+			        LastShare < 0.80, "A",
+			        LastShare < 0.95, "B",
+			        "C"
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(SelectedItemKey)
+			            || ISBLANK(SelectedYearKY)
+			            || ISBLANK(SelectedQuarterNumber)
+			            || FirstBand = LastBand,
+			        BLANK(),
+			        FirstBand & " → " & LastBand
+			    )
+		lineageTag: 709df3fb-22a8-484d-a7c1-377570ca0189
+
+	measure 'P3 - Average Sales per Transaction' =
+			
+			DIVIDE(
+			    [P3 - Total Net Sales],
+			    [P3 - Transaction Count]
+			)
+		lineageTag: e20f721a-5753-4622-94b5-fec861409ea2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Placeholder
+		lineageTag: 999b1454-9676-468e-9775-f6e699f14c01
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Placeholder", STRING,
+				    {
+				        {"Measures"}
+				    }
+				)
+
+	annotation PBI_Id = 38b2e0f1d96d48e89177e6b2ee23363a
+

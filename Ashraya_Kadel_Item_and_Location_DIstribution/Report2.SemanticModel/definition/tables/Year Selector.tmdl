@@ -1,0 +1,37 @@
+table 'Year Selector'
+	lineageTag: b5715c00-a5d0-4c20-aa05-cd8a17281f4d
+
+	column Year
+		dataType: int64
+		lineageTag: 6e5dcd7a-74f2-4489-b382-2c68312a1a4d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+		sortByColumn: YEAR_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column YEAR_KY
+		lineageTag: cf6abec1-51f6-43a3-ac31-a40e92fbbe6a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [YEAR_KY]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Year Selector' = calculated
+		mode: import
+		source =
+				
+				SELECTCOLUMNS(
+				    DIM_YEAR,
+				    "Year", DIM_YEAR[ISO_YEAR_NUMBER],
+				    "YEAR_KY", DIM_YEAR[YEAR_KY]
+				)
+
+	annotation PBI_Id = 974550bf4e3546d888d364d50953afb4
+

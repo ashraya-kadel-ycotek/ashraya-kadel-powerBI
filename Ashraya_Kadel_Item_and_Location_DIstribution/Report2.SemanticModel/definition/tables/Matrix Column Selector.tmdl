@@ -1,0 +1,41 @@
+table 'Matrix Column Selector'
+	lineageTag: 192a324b-6086-4b1d-99df-74e009f21a50
+
+	column 'Column Name'
+		lineageTag: df878544-b90c-429f-a08c-903a27636c1f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Column Name]
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Order'
+		formatString: 0
+		lineageTag: 94f8a63c-6c38-498b-b13a-7c4a34f0bdbe
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Matrix Column Selector' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Column Name", STRING,
+				    "Sort Order", INTEGER,
+				    {
+				        {"Band A", 1},
+				        {"Band B", 2},
+				        {"Band C", 3},
+				        {"Band D", 4},
+				        {"Total", 5},
+				        {"Sales Mix %", 6},
+				        {"Units Mix %", 7}
+				    }
+				)
+
+	annotation PBI_Id = 20bdd00e37ad4d38a7932c9557503cc6
+

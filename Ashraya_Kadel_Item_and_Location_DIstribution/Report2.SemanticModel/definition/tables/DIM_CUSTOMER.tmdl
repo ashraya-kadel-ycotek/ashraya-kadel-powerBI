@@ -1,0 +1,151 @@
+table DIM_CUSTOMER
+	lineageTag: 64980165-f767-479e-abf3-687b8778b186
+
+	column CUSTOMER_KY
+		dataType: double
+		lineageTag: 549c61da-763f-4436-a4e6-74b44fbba209
+		summarizeBy: none
+		sourceColumn: CUSTOMER_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CUSTOMER_ID
+		dataType: double
+		lineageTag: adcb9691-eb0f-4b7a-86e9-48143fd17625
+		summarizeBy: count
+		sourceColumn: CUSTOMER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CUSTOMER_NAME
+		dataType: string
+		lineageTag: ea63379b-2740-4818-834a-ebcbbb945137
+		summarizeBy: none
+		sourceColumn: CUSTOMER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_EMAIL
+		dataType: string
+		lineageTag: fc666070-2e0a-48a3-8b2f-656c0e233f03
+		summarizeBy: none
+		sourceColumn: CUSTOMER_EMAIL
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_PHONE
+		dataType: string
+		lineageTag: f63595a6-2446-4154-b522-194bdcd90062
+		summarizeBy: none
+		sourceColumn: CUSTOMER_PHONE
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_INS_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1ca8f9ab-2e50-4edc-97d3-1bb1d0b5d9bb
+		summarizeBy: none
+		sourceColumn: REC_INS_TS
+
+		variation Variation
+			isDefault
+			relationship: da1b4b15-13b9-49d4-9a60-df5081514d27
+			defaultHierarchy: LocalDateTable_ee072b24-5d0a-4b50-9bb0-ca21041af274.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_UPDT_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 98ee96df-e516-46a3-ba1a-e9b612b8f325
+		summarizeBy: none
+		sourceColumn: REC_UPDT_TS
+
+		variation Variation
+			isDefault
+			relationship: 320c9760-a571-47a6-8fe5-02170a6d3a9f
+			defaultHierarchy: LocalDateTable_15449fe6-1bc6-4d4d-bf60-75b69f1e17a9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SRC_SYS_CD
+		dataType: string
+		lineageTag: 3ceb24b7-aa60-4a41-a7c2-d59f644e3aac
+		summarizeBy: none
+		sourceColumn: SRC_SYS_CD
+
+		annotation SummarizationSetBy = Automatic
+
+	column BATCH_ID
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9db8d0eb-9fa6-4a88-ad4e-a573f5fe0270
+		summarizeBy: none
+		sourceColumn: BATCH_ID
+
+		variation Variation
+			isDefault
+			relationship: ea2fdeb7-4060-4f7c-97ba-24fe2387c9fa
+			defaultHierarchy: LocalDateTable_dcccf2db-dd44-4434-8b9c-97ea6eeadea6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_FROM_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 04cb5410-78a9-4c3c-ae1f-8dcd5e018609
+		summarizeBy: none
+		sourceColumn: EFF_FROM_DATE
+
+		variation Variation
+			isDefault
+			relationship: 15215662-71ab-4ed5-b440-9cb1e3b5e09c
+			defaultHierarchy: LocalDateTable_f22fc11a-732c-47b7-8fcf-ad8a30988aec.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_TO_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5027aba5-64d9-472c-bbf7-0149d8315a13
+		summarizeBy: none
+		sourceColumn: EFF_TO_DATE
+
+		variation Variation
+			isDefault
+			relationship: 9931ab9e-ba5f-41f1-a591-14e6f0d2f7a6
+			defaultHierarchy: LocalDateTable_6475b0c7-63e1-4bbb-a194-376781b09026.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CURR_FLG
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 70f1be35-e36b-419c-b1a9-98e83e6bc937
+		summarizeBy: none
+		sourceColumn: CURR_FLG
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_CUSTOMER = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("UWXSRSS-VJ54584.snowflakecomputing.com","MODULE2_ETL",[Implementation="2.0"]),
+				    MODULE2_ETL_Database = Source{[Name="MODULE2_ETL",Kind="Database"]}[Data],
+				    GOLD_Schema = MODULE2_ETL_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    DIM_CUSTOMER_Table = GOLD_Schema{[Name="DIM_CUSTOMER",Kind="Table"]}[Data]
+				in
+				    DIM_CUSTOMER_Table
+

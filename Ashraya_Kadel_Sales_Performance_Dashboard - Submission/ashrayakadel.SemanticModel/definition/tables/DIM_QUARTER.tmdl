@@ -1,0 +1,264 @@
+table DIM_QUARTER
+	lineageTag: 78b49e3b-6ce3-47ec-a838-6be398bf7ce5
+
+	measure 'Dynamic Header Text' =
+			
+			VAR SelectedQtr =
+			    SELECTEDVALUE(
+			        'Quarter Selector Table'[QUARTER NAME],
+			        "All Quarters"
+			    )
+			
+			VAR QuarterStart =
+			    LOOKUPVALUE(
+			        'DIM_QUARTER'[QUARTER_START_DT],
+			        'DIM_QUARTER'[QUARTER_NAME], SelectedQtr
+			    )
+			
+			VAR QuarterEnd =
+			    LOOKUPVALUE(
+			        'DIM_QUARTER'[QUARTER_END_DT],
+			        'DIM_QUARTER'[QUARTER_NAME], SelectedQtr
+			    )
+			
+			VAR MinDate =
+			    MAX(
+			        QuarterStart,
+			        CALCULATE(
+			            MIN('DIM_DAY'[CALENDAR_DT])
+			        )
+			    )
+			
+			VAR MaxDate =
+			    MIN(
+			        QuarterEnd,
+			        CALCULATE(
+			            MAX('DIM_DAY'[CALENDAR_DT])
+			        )
+			    )
+			
+			RETURN
+			    "Quarter to date | Selected quarter: "
+			        & SelectedQtr
+			        & " | "
+			        & FORMAT(MinDate, "DD MMM YYYY")
+			        & " - "
+			        & FORMAT(MaxDate, "DD MMM YYYY")
+		lineageTag: 9b0353ec-1296-464a-959f-684f0065407a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUARTER_KY
+		dataType: double
+		lineageTag: 3454ad6c-e7d6-439b-b003-0a0e3cbcad13
+		summarizeBy: none
+		sourceColumn: QUARTER_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUARTER_ID
+		dataType: double
+		lineageTag: 998428c3-ce88-42b6-a2b4-1822b839433e
+		summarizeBy: count
+		sourceColumn: QUARTER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUARTER_NUMBER
+		dataType: double
+		lineageTag: a5e7dbf5-e75b-4384-9297-172e1a452ef3
+		summarizeBy: sum
+		sourceColumn: QUARTER_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUARTER_NAME
+		dataType: string
+		lineageTag: bc5a5e8f-4d90-4ebf-b08b-5b40ad380942
+		summarizeBy: none
+		sourceColumn: QUARTER_NAME
+		sortByColumn: 'Quarter Selector'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUARTER_START_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cab9efff-6484-43ac-a3ac-a1e335dd5551
+		summarizeBy: none
+		sourceColumn: QUARTER_START_DT
+
+		variation Variation
+			isDefault
+			relationship: 3d0e135c-8f56-4ac5-a252-4c2e199dd075
+			defaultHierarchy: LocalDateTable_6344eadc-2f36-4b47-b817-538c3a306eef.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column QUARTER_END_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 87d0e972-21ba-478b-ad99-bc709953d0d7
+		summarizeBy: none
+		sourceColumn: QUARTER_END_DT
+
+		variation Variation
+			isDefault
+			relationship: 6e9b1e2e-2519-4244-b612-02435716fa63
+			defaultHierarchy: LocalDateTable_078b4a9c-f7e2-427c-bd55-d933edf8b49f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column WEEKS_IN_QUARTER_NUMBER
+		dataType: double
+		lineageTag: 02e8d0bc-fadf-4c3b-abc8-de7d82dc3824
+		summarizeBy: sum
+		sourceColumn: WEEKS_IN_QUARTER_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column YEAR_KY
+		dataType: double
+		lineageTag: d91c8bf6-5430-4079-b248-d70b833e205b
+		summarizeBy: none
+		sourceColumn: YEAR_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REC_INS_TS
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: f95daccc-b36c-41a8-8aff-7f3c2864a429
+		summarizeBy: none
+		sourceColumn: REC_INS_TS
+
+		variation Variation
+			isDefault
+			relationship: 4bcb6b75-3924-43b5-881c-18dfddeb8986
+			defaultHierarchy: LocalDateTable_ea795646-d85e-4951-8676-daa2fd548e5b.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_UPDT_TS
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: e8df645c-7751-4fd4-9166-a773abb1e65d
+		summarizeBy: none
+		sourceColumn: REC_UPDT_TS
+
+		variation Variation
+			isDefault
+			relationship: 9ebaedd4-10cc-4479-878d-013a1adeb90d
+			defaultHierarchy: LocalDateTable_08afe725-eaea-46aa-95df-0396dd2bc1dd.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SRC_SYS_CD
+		dataType: string
+		isHidden
+		lineageTag: 1be90eed-6f2e-45e4-beb1-038d675dd452
+		summarizeBy: none
+		sourceColumn: SRC_SYS_CD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column BATCH_ID
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 28a89acb-d179-4351-9446-c032df9235ff
+		summarizeBy: none
+		sourceColumn: BATCH_ID
+
+		variation Variation
+			isDefault
+			relationship: 3e6dec00-d5f2-498c-bf06-09fb4c6aa941
+			defaultHierarchy: LocalDateTable_9d4cb0eb-0095-4f4b-bfbb-414f2c956f38.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_FROM_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1e3dfc24-d41a-4f68-8cc1-aa47ede78156
+		summarizeBy: none
+		sourceColumn: EFF_FROM_DATE
+
+		variation Variation
+			isDefault
+			relationship: 937289af-6f6d-4ca7-bc5c-ad6ca22e14d7
+			defaultHierarchy: LocalDateTable_66dfc2de-61f1-4250-8622-b6c690cb25d4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_TO_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fd6ee5b1-6a86-4e6f-b053-f40c81926ef7
+		summarizeBy: none
+		sourceColumn: EFF_TO_DATE
+
+		variation Variation
+			isDefault
+			relationship: 3b089932-5018-4bb3-a350-57f55c50600b
+			defaultHierarchy: LocalDateTable_16dc957a-c2a4-4e02-bc01-28b7afb60494.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CURR_FLG
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8148481a-281c-4cfb-9873-caeebb7e191c
+		summarizeBy: none
+		sourceColumn: CURR_FLG
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter Selector' = DIM_QUARTER[YEAR_KY] * 10 + DIM_QUARTER[QUARTER_KY]
+		dataType: int64
+		lineageTag: 604adfc6-0e48-4ecd-966b-8a0094c1f3ab
+		summarizeBy: none
+
+	partition DIM_QUARTER = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("UWXSRSS-VJ54584.snowflakecomputing.com","MODULE2_ETL",[Implementation="2.0"]),
+				    MODULE2_ETL_Database = Source{[Name="MODULE2_ETL",Kind="Database"]}[Data],
+				    GOLD_Schema = MODULE2_ETL_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    DIM_QUARTER_Table = GOLD_Schema{[Name="DIM_QUARTER",Kind="Table"]}[Data]
+				in
+				    DIM_QUARTER_Table
+

@@ -1,0 +1,25 @@
+table 'Total Axis'
+	lineageTag: 8a782896-f948-45cf-a1da-e87f88881a44
+
+	column Total
+		lineageTag: df900b9e-7d2c-4e53-a4a6-60a0c87505aa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Total]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Total Axis' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Total",
+				    STRING,
+				    {
+				        {"Total"}
+				    }
+				)
+
+	annotation PBI_Id = 330dc1f902784ff38c28986ce47106fa
+

@@ -1,0 +1,68 @@
+table 'Quarter Axis'
+	lineageTag: 47cf9e57-7e5a-45c3-8211-6b7d72a62f76
+
+	column 'Year Quarter'
+		lineageTag: cffcc54a-9822-45b1-a96f-c4347e733b98
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Quarter]
+		sortByColumn: 'Quarter Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUARTER_KY
+		lineageTag: 2324fe46-d72f-468c-a61c-5a82580573a6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [QUARTER_KY]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column YEAR_KY
+		lineageTag: b40795f4-2a74-457c-a42f-bb003a5b4615
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [YEAR_KY]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUARTER_NUMBER
+		lineageTag: a31bcdcb-46ed-4f22-9aca-0d4e467f3b6d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [QUARTER_NUMBER]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Quarter Sort'
+		lineageTag: 5cd51d55-1702-4b83-a5b5-bb813c5f9990
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quarter Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Quarter Axis' = calculated
+		mode: import
+		source =
+				
+				SELECTCOLUMNS(
+				    'Quarter Selector',
+				
+				    "Year Quarter", 'Quarter Selector'[Year Quarter],
+				    "QUARTER_KY", 'Quarter Selector'[QUARTER_KY],
+				    "YEAR_KY", 'Quarter Selector'[YEAR_KY],
+				    "QUARTER_NUMBER", 'Quarter Selector'[QUARTER_NUMBER],
+				    "Quarter Sort", 'Quarter Selector'[Quarter Sort]
+				)
+
+	annotation PBI_Id = f07fb40fcd864d65996a16946c0e103a
+

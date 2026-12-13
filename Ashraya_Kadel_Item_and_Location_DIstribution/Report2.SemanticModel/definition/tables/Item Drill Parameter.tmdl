@@ -1,0 +1,50 @@
+table 'Item Drill Parameter'
+	lineageTag: 8e1424df-fa83-4b49-a0d0-541b4527b1e6
+
+	column 'Item Drill Parameter'
+		lineageTag: 52444911-355d-4bce-9eeb-25cc0d1a961b
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Item Drill Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Item Drill Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Drill Parameter Fields'
+		isHidden
+		lineageTag: c656b5ed-9f0e-4c46-8f0e-73732a5de781
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Item Drill Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Drill Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: a2d8fbba-78ac-4bc1-b967-b98d9d52e5bb
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Item Drill Parameter' = calculated
+		mode: import
+		source =
+				{
+				    ("COMPANY_NAME", NAMEOF('DIM_COMPANY'[COMPANY_NAME]), 0),
+				    ("DEPARTMENT_NAME", NAMEOF('DIM_DEPARTMENT'[DEPARTMENT_NAME]), 1),
+				    ("CLASS_NAME", NAMEOF('DIM_CLASS'[CLASS_NAME]), 2),
+				    ("ITEM_NAME", NAMEOF('DIM_ITEM'[ITEM_NAME]), 3)
+				}
+
+	annotation PBI_Id = 5b3539594f1c402ea682280a5a397468
+
